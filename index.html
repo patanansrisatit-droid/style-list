@@ -209,15 +209,6 @@ a { color: inherit; }
 .rail-item.is-active .rail-pick { background: var(--u-accent); color: var(--u-accent-ink); }
 .rail-item.is-active .rail-pick:hover { background: var(--u-accent-hover); }
 .rail-item.is-active .rail-pick:focus-visible { outline-color: var(--u-accent-ink); outline-offset: -5px; }
-.rail-lock { position: absolute; top: 7px; right: 7px; z-index: 2; width: 24px; height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 50%; background: transparent; color: var(--u-muted); transition: background-color 0.16s, color 0.16s; }
-.rail-lock .ico { width: 13px; height: 13px; }
-.rail-lock:hover { background: rgba(243, 238, 226, 0.1); color: var(--u-text); }
-.rail-lock[aria-pressed="true"] { background: rgba(245, 196, 81, 0.14); color: var(--u-accent); }
-.rail-lock:focus-visible { outline-width: 2px; outline-offset: 1px; }
-.rail-item.is-active .rail-lock { color: var(--u-accent-ink); }
-.rail-item.is-active .rail-lock:hover { background: rgba(17, 33, 42, 0.12); color: var(--u-accent-ink); }
-.rail-item.is-active .rail-lock[aria-pressed="true"] { background: var(--u-accent-ink); color: var(--u-accent); }
-.rail-item.is-active .rail-lock:focus-visible { outline-color: var(--u-accent-ink); }
 .rail-foot { flex: none; margin-top: auto; padding: 13px 12px 15px; color: var(--u-muted); font-family: var(--u-mono); font-size: 0.58rem; letter-spacing: 0.08em; line-height: 1.6; text-transform: uppercase; }
 .rail-foot b { color: var(--u-text); font-weight: 600; }
 
@@ -245,17 +236,40 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 .custom-badge { display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border: 1px solid var(--u-line-strong); border-radius: 5px; color: var(--u-muted); font-family: "Noto Sans Thai", "Bricolage Grotesque", sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .panel-title { margin: 9px 0 0; color: var(--u-text); font-family: "Bricolage Grotesque", "Noto Sans Thai", sans-serif; font-size: 1.82rem; font-weight: 700; letter-spacing: -0.042em; line-height: 1.03; font-variation-settings: "wdth" 94, "opsz" 32; text-wrap: balance; }
 .panel-sub { margin: 7px 0 0; color: var(--u-muted); font-size: 0.79rem; line-height: 1.45; }
-.lock-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--u-line); border-radius: 8px; background: var(--u-panel); color: var(--u-muted); font-family: var(--u-font); font-size: 0.7rem; font-weight: 500; line-height: 1; white-space: nowrap; transition: background-color 0.16s, border-color 0.16s, color 0.16s; }
-.lock-btn .ico { width: 14px; height: 14px; }
-.lock-btn:hover { border-color: var(--u-accent); color: var(--u-accent); }
-.lock-btn[aria-pressed="true"] { background: rgba(245, 196, 81, 0.12); border-color: rgba(245, 196, 81, 0.48); color: var(--u-accent); }
-.lock-btn:focus-visible { outline-offset: 2px; }
-.panel-locknote { display: flex; align-items: flex-start; gap: 6px; margin: 8px 0 0; padding: 6px 9px; border: 1px solid rgba(245, 196, 81, 0.3); border-radius: 8px; background: rgba(245, 196, 81, 0.07); color: var(--u-muted); font-size: 0.65rem; line-height: 1.45; }
+.panel-locknote { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 5px 6px; margin: 8px 0 0; padding: 6px 9px; border: 1px solid rgba(245, 196, 81, 0.3); border-radius: 8px; background: rgba(245, 196, 81, 0.07); color: var(--u-muted); font-size: 0.65rem; line-height: 1.45; }
 .panel-locknote .ico { flex: none; width: 12px; height: 12px; margin-top: 2px; color: var(--u-accent); }
 .panel-locknote b { color: var(--u-accent); font-weight: 600; }
 .panel-locknote em { color: var(--u-muted); font-style: normal; }
+.panel-lockclear { flex: none; margin-left: auto; min-height: 26px; padding: 0 8px; border: 1px solid rgba(245, 196, 81, 0.42); border-radius: 6px; background: rgba(245, 196, 81, 0.08); color: var(--u-accent); font-family: var(--u-font); font-size: 0.6rem; font-weight: 500; line-height: 1; white-space: nowrap; }
+.panel-lockclear:hover { background: rgba(245, 196, 81, 0.18); }
+.panel-lockclear:focus-visible { outline-width: 2px; outline-offset: 1px; }
 .panel-holdhint { margin: 7px 0 0; color: var(--u-faint); font-size: 0.6rem; line-height: 1.45; }
-.is-field-locked { position: relative; outline: 2px solid var(--u-accent) !important; outline-offset: 1px; }
+/* Per-element / per-choice lock buttons */
+.field-lock { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; min-width: 28px; padding: 0; border: 1px solid var(--u-line); border-radius: 8px; background: var(--u-panel); color: var(--u-muted); cursor: pointer; transition: background-color 0.16s, border-color 0.16s, color 0.16s; }
+.field-lock .ico { width: 13px; height: 13px; pointer-events: none; }
+.field-lock:hover { border-color: var(--u-accent); background: var(--u-panel-2); color: var(--u-accent); }
+.field-lock[aria-pressed="true"], .field-lock.is-on { background: rgba(245, 196, 81, 0.14); border-color: var(--u-accent); color: var(--u-accent); }
+.field-lock:focus-visible { outline-width: 2px; outline-offset: 1px; }
+.field-lock--head { width: 26px; height: 26px; min-width: 26px; margin-left: 2px; border-radius: 7px; }
+.field-lock--head .ico, .field-lock--row .ico { width: 12px; height: 12px; }
+.field-lock--row { width: 26px; height: 26px; min-width: 26px; border-radius: 7px; }
+.field-lock--corner { position: absolute; right: 5px; bottom: 5px; z-index: 4; width: 24px; height: 24px; min-width: 24px; border-radius: 7px; background: var(--u-panel); }
+.field-lock--corner .ico { width: 11px; height: 11px; }
+.seg-line { display: flex; align-items: center; gap: 6px; }
+.seg-line > .seg { flex: 1 1 auto; min-width: 0; }
+.seg-line--wrap { align-items: flex-start; }
+.seg-line--wrap .field-lock { margin-top: 3px; }
+.switch-line { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.switch-line > .switch-row { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+.mode-row { display: flex; align-items: center; gap: 6px; }
+.mode-row > .mode-card { flex: 1 1 auto; min-width: 0; width: auto; }
+.three-mode-row { display: flex; align-items: center; gap: 6px; }
+.three-mode-row > .three-mode-card { flex: 1 1 auto; min-width: 0; width: auto; }
+.three-place-cell { position: relative; display: flex; min-width: 0; }
+.three-place-cell > .three-place-btn { flex: 1 1 auto; min-width: 0; width: 100%; padding-bottom: 34px; }
+.is-field-locked { position: relative; outline: 2px solid var(--u-accent) !important; outline-offset: 1px; border-radius: 8px; }
+.seg.is-locked-choice, .seg-btn.is-locked-choice, .preset-card.is-locked-choice, .mode-card.is-locked-choice, .three-mode-card.is-locked-choice, .three-place-btn.is-locked-choice { box-shadow: inset 0 0 0 2px var(--u-accent); }
+.seg-btn.is-locked-choice { background: var(--u-panel-2); color: var(--u-text); }
 .is-field-locked::after { content: ""; position: absolute; top: -5px; right: -5px; z-index: 3; width: 13px; height: 13px; border-radius: 50%; background: var(--u-accent); box-shadow: 0 0 0 2px var(--u-bg); -webkit-mask: none; }
 .is-field-locked::before { content: ""; position: absolute; top: -1px; right: -1px; z-index: 4; width: 5px; height: 5px; border-radius: 50%; background: var(--u-accent-ink); pointer-events: none; }
 .ctl.is-field-locked, .switch-row.is-field-locked { outline-offset: 3px; border-radius: 8px; }
@@ -338,9 +352,9 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 .lib-card { min-height: 108px; }
 .lib-rows { display: flex; flex-direction: column; gap: 11px; }
 .lib-row { display: flex; flex-direction: column; gap: 6px; }
-.lib-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.lib-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 .lib-row-label { color: var(--u-text); font-size: 0.76rem; font-weight: 600; line-height: 1.3; white-space: nowrap; }
-.lib-row-th { color: var(--u-muted); font-size: 0.65rem; line-height: 1.35; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-row-th { flex: 1 1 auto; min-width: 0; color: var(--u-muted); font-size: 0.65rem; line-height: 1.35; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lib-row .seg { width: 100%; }
 .lib-row .seg-btn { padding: 0 4px; font-size: 0.68rem; letter-spacing: -0.01em; }
 .three-lock-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 9px 10px; border: 1px solid var(--u-line); border-radius: 10px; background: var(--u-panel); }
@@ -349,7 +363,9 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 /* Sliders & controls */
 .ctl { margin-top: 13px; }
 .ctl:first-child { margin-top: 0; }
-.ctl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+.ctl-head { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-bottom: 5px; }
+.ctl-head .ctl-label { flex: 1 1 auto; min-width: 0; }
+.ctl-head .ctl-val { flex: none; }
 .ctl-label { display: inline-flex; align-items: center; gap: 6px; color: var(--u-text); font-size: 0.78rem; font-weight: 500; line-height: 1.35; }
 .ctl-val { color: var(--u-accent); font-family: var(--u-mono); font-size: 0.67rem; font-weight: 600; line-height: 1.3; text-align: right; white-space: nowrap; }
 .ctl-hint { margin: 4px 0 0; color: var(--u-muted); font-size: 0.65rem; line-height: 1.4; }
@@ -988,7 +1004,6 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
   .rail-ico { display: none; }
   .rail-num { font-size: 0.54rem; }
   .rail-name { font-size: 0.67rem; letter-spacing: 0; }
-  .rail-lock { display: none; }
   .rail-pick:focus-visible { outline-offset: -3px; }
   .rail-item.is-active .rail-pick:focus-visible { outline-offset: -3px; }
 
@@ -1081,12 +1096,6 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
   .app.is-panel-resized { grid-template-rows: auto minmax(120px, 1fr) auto 20px var(--u-panel-h, 280px); }
   .topbar { min-height: calc(56px + env(safe-area-inset-top, 0px)); padding-left: calc(12px + env(safe-area-inset-left, 0px)); padding-right: calc(12px + env(safe-area-inset-right, 0px)); }
   .rail { height: calc(54px + env(safe-area-inset-bottom, 0px)); min-height: calc(54px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  /* Phones: the 7 tabs show a small lock badge only when that channel is locked
-     (tap the badge to unlock). Unlocked channels are locked from the panel header. */
-  .rail-lock { display: inline-flex; top: 3px; right: 3px; width: 20px; height: 20px; }
-  .rail-lock:not([aria-pressed="true"]) { display: none; }
-  .rail-lock .ico { width: 11px; height: 11px; }
-  .rail-item.is-locked .rail-pick { padding-top: 9px; }
   .panel-inner { padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
   .toast { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   .overlay { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
@@ -1105,7 +1114,7 @@ html.in-miniapp .panel, html.in-miniapp .pv-scroller { -webkit-overflow-scrollin
 /* Reduced motion for shell */
 @media (prefers-reduced-motion: reduce) {
   .live-dot, #randomBtn.is-spinning .btn-ico, .stage.is-shuffling .pv-shell::after, .export-dialog { animation: none !important; }
-  .btn, .icon-btn, .preset-card, .rail-pick, .mode-card, .toast, .switch-ui::after, .pv-shell, .export-tab { transition: none !important; }
+  .btn, .icon-btn, .preset-card, .rail-pick, .mode-card, .toast, .switch-ui::after, .pv-shell, .export-tab, .field-lock { transition: none !important; }
 }
 .app[data-reduced-motion="true"] .live-dot { animation: none; }
 
@@ -2260,7 +2269,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
         <span class="pill-sep" aria-hidden="true"></span>
         <span class="pill-ratio" id="wcagRatio">7.02:1</span>
       </div>
-      <div class="pill locks-pill" id="locksPill">อิสระ 8/8</div>
+      <div class="pill locks-pill" id="locksPill" title="ยังไม่ล็อกค่าใด — ล็อกเฉพาะตัวเลือกที่ชอบเพื่อคัดกรองส่วนที่เหลือ">อิสระ</div>
       <div class="auto-group" role="group" aria-label="Auto random">
         <button class="btn btn-outline auto-btn" id="autoBtn" type="button" aria-pressed="false" title="สุ่มอัตโนมัติทุก 2 วินาที">
           <span class="btn-ico" id="autoIco" data-ico="play"></span>
@@ -2306,7 +2315,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
         <button class="vp-btn stage-tour-btn" id="tourBtn" type="button" aria-pressed="false" aria-label="เริ่มโหมดทัวร์ชมพรีวิว" title="Tour — เลื่อนชมทีละส่วนแบบช้า ๆ อัตโนมัติ">
           <span class="tour-ico" data-ico="tour"></span><span class="stage-tour-label">Tour</span>
         </button>
-        <button class="btn btn-accent stage-random" id="expandRandomBtn" type="button" aria-label="สุ่มดีไซน์ใหม่ (คีย์ลัด R)" title="สุ่มใหม่ — ล็อกมิติที่อยากเก็บไว้ก่อนได้ (คีย์ลัด R)">
+        <button class="btn btn-accent stage-random" id="expandRandomBtn" type="button" aria-label="สุ่มดีไซน์ใหม่ (คีย์ลัด R)" title="สุ่มใหม่ — ล็อกตัวเลือกที่ชอบไว้ก่อนได้ (คีย์ลัด R)">
           <span class="btn-ico" data-ico="shuffle"></span>
           <span class="stage-random-label">สุ่ม</span>
         </button>
@@ -3419,7 +3428,7 @@ const DIM_META = {
   layout:  { no: '05', rail: 'Layout',  title: 'Layout & Scroll', th: 'Spacing System · กริด · ประสบการณ์การเลื่อน', short: 'เลย์เอาต์' },
   library: { no: '06', rail: 'Library', title: 'Section Library', th: 'บล็อกของหน้าเว็บ · อิลิเมนต์ · Motif · Three.js 3D', short: 'คลังบล็อก', icon: 'layers' },
   style:   { no: '07', rail: 'Styles',  title: 'Style Packs',    th: 'ชุด Art Direction จาก Life-OS Knowledge · โทนสี · ตัวอักษร · หลักการออกแบบ', short: 'สไตล์', icon: 'style' },
-  three:   { no: '08', rail: '3D',      title: '3D & Render',    th: 'Three.js 3D / 2D Vector · วัสดุ · Gyro & Tilt parallax · ล็อกแยกได้', short: '3D', icon: 'cube' }
+  three:   { no: '08', rail: '3D',      title: '3D & Render',    th: 'Three.js 3D / 2D Vector · วัสดุ · Gyro & Tilt parallax · ล็อกได้ทีละอิลิเมนต์', short: '3D', icon: 'cube' }
 };
 
 /* ---------- Section library (06) ---------- */
@@ -3909,8 +3918,7 @@ const layoutPreset = id => LAYOUT_PRESETS.find(p => p.id === id) || LAYOUT_PRESE
 
 const DEFAULT_STATE = {
   active: 'type',
-  locks: { type: false, color: false, comp: false, motion: false, layout: false, library: false, style: false, three: false }, // 8 channel locks (three = channel 08 · 3D & Render)
-  fieldLocks: {}, // per-control locks (long-press 1s on a control): { 'color.mode': true, ... } — Randomize keeps these values
+  fieldLocks: {}, // per-element choice locks (lock button / long-press 1s / Alt+Enter): { 'blocks.nav': true, 'color.mode': true, ... } — Randomize & Style Packs keep these values
   type:   { preset: 'fraunces', base: 17, ratio: 1.333, weight: 610, bodyWeight: 420, axis: 96, tracking: -0.022, uppercase: false },
   color:  { preset: 'cobalt', mode: 'light', neutralHue: 258, neutralTint: 0.012, accentHue: 264, accentChroma: 0.205, target: 7 },
   comp:   { preset: 'soft', radius: 14, border: 1, depth: 'soft', pill: false },
@@ -3926,37 +3934,27 @@ const DEFAULT_STATE = {
   viewport: 'auto'
 };
 
-/* Per-control locks (long-press 1s on any control). Paths are state fields; Randomize
-   and Style Pack application keep locked values while other fields still change. */
+/* Per-element choice locks. Paths are individual state fields (or virtual 3D slot
+   paths like `three.place.hero`). Randomize and Style Pack application preserve every
+   locked value while all other elements in the same channel remain free to change.
+   There are NO whole-channel locks — every lock is one control / one choice. */
 const FIELD_LOCK_PATHS = [
   'type.preset', 'type.base', 'type.ratio', 'type.weight', 'type.bodyWeight', 'type.axis', 'type.tracking', 'type.uppercase',
-  'color.preset', 'color.mode', 'color.neutralHue', 'color.neutralTint', 'color.accentHue', 'color.accentChroma', 'color.target',
-  'comp.preset', 'comp.radius', 'comp.border', 'comp.depth', 'comp.pill',
-  'motion.preset', 'motion.stiffness', 'motion.damping', 'motion.mass', 'motion.scrolly', 'motion.reduced',
-  'layout.preset', 'layout.style', 'layout.maxWidth', 'layout.cols', 'layout.align', 'layout.spaceUnit', 'layout.density', 'layout.scroll', 'layout.snap', 'layout.progress',
-  'blocks.preset', ...LIB_KEYS.map(k => 'blocks.' + k),
-  'three.place', 'three.dim', 'three.look', 'three.input',
-  'style.preset'
+  'color.mode', 'color.neutralHue', 'color.neutralTint', 'color.accentHue', 'color.accentChroma', 'color.target',
+  'comp.radius', 'comp.border', 'comp.depth', 'comp.pill',
+  'motion.stiffness', 'motion.damping', 'motion.mass', 'motion.scrolly', 'motion.reduced',
+  'layout.maxWidth', 'layout.cols', 'layout.align', 'layout.spaceUnit', 'layout.density', 'layout.scroll', 'layout.snap', 'layout.progress',
+  ...LIB_KEYS.map(k => 'blocks.' + k),
+  'three.place.hero', 'three.place.faq', 'three.place.cta', 'three.dim', 'three.look', 'three.input'
 ];
 const FIELD_LOCK_LABELS = {
-  'type.preset': 'ชุดตัวอักษร', 'type.base': 'ขนาดฐาน', 'type.ratio': 'อัตราส่วน', 'type.weight': 'น้ำหนักหัวเรื่อง', 'type.bodyWeight': 'น้ำหนักเนื้อหา', 'type.axis': 'แกนตัวแปร', 'type.tracking': 'ระยะตัวอักษร', 'type.uppercase': 'ตัวพิมพ์ใหญ่',
-  'color.preset': 'พาเลตต์', 'color.mode': 'Light/Dark', 'color.neutralHue': 'เฉดสีกลาง', 'color.neutralTint': 'ความอมสีกลาง', 'color.accentHue': 'เฉดสีเน้น', 'color.accentChroma': 'ความสดสีเน้น', 'color.target': 'เป้าหมายคอนทราสต์',
-  'comp.preset': 'ชุดคอมโพเนนต์', 'comp.radius': 'รัศมี', 'comp.border': 'เส้นขอบ', 'comp.depth': 'ความลึก', 'comp.pill': 'ทรงแคปซูล',
-  'motion.preset': 'ชุดโมชัน', 'motion.stiffness': 'ความแข็งสปริง', 'motion.damping': 'แรงหน่วง', 'motion.mass': 'มวล', 'motion.scrolly': 'โหมด Scrolly', 'motion.reduced': 'ลดการเคลื่อนไหว',
-  'layout.preset': 'ชุดเลย์เอาต์', 'layout.style': 'สไตล์เลย์เอาต์', 'layout.maxWidth': 'ความกว้างสูงสุด', 'layout.cols': 'จำนวนคอลัมน์', 'layout.align': 'การจัดแนว', 'layout.spaceUnit': 'หน่วยระยะ', 'layout.density': 'ความหนาแน่น', 'layout.scroll': 'การเลื่อน', 'layout.snap': 'Snap', 'layout.progress': 'แถบความคืบหน้า',
-  'blocks.preset': 'ชุดเลย์เอาต์', 'blocks.nav': 'Nav', 'blocks.hero': 'Hero', 'blocks.proof': 'Proof', 'blocks.features': 'Features', 'blocks.testimonials': 'Voices', 'blocks.pricing': 'Pricing', 'blocks.checkout': 'Checkout', 'blocks.faq': 'FAQ', 'blocks.cta': 'CTA', 'blocks.footer': 'Footer', 'blocks.buttonStyle': 'สไตล์ปุ่ม', 'blocks.badgeStyle': 'สไตล์แบดจ์', 'blocks.pattern': 'แพตเทิร์น', 'blocks.showElements': 'คลัง Elements',
-  'three.place': 'ตำแหน่ง 3D', 'three.dim': '2D/3D', 'three.look': 'วัสดุ 3D', 'three.input': 'Tilt/Gyro',
-  'style.preset': 'Style Pack'
-};
-/* Long-press on a preset card locks the whole preset (all fields that preset writes). */
-const PRESET_LOCK_PATHS = {
-  type: ['type.preset', 'type.weight', 'type.bodyWeight', 'type.axis', 'type.tracking'],
-  color: ['color.preset', 'color.mode', 'color.neutralHue', 'color.neutralTint', 'color.accentHue', 'color.accentChroma'],
-  comp: ['comp.preset', 'comp.radius', 'comp.border', 'comp.depth', 'comp.pill'],
-  motion: ['motion.preset', 'motion.stiffness', 'motion.damping', 'motion.mass'],
-  layout: ['layout.preset', 'layout.style', 'layout.maxWidth', 'layout.cols', 'layout.align', 'layout.spaceUnit', 'layout.density', 'layout.scroll', 'layout.snap', 'layout.progress'],
-  library: ['blocks.preset', ...LIB_KEYS.map(k => 'blocks.' + k)],
-  style: ['style.preset']
+  'type.preset': 'คู่ตัวอักษร', 'type.base': 'ขนาดฐาน', 'type.ratio': 'อัตราส่วน', 'type.weight': 'น้ำหนักหัวเรื่อง', 'type.bodyWeight': 'น้ำหนักเนื้อหา', 'type.axis': 'แกนตัวแปร', 'type.tracking': 'ระยะตัวอักษร', 'type.uppercase': 'ตัวพิมพ์ใหญ่',
+  'color.mode': 'Light/Dark', 'color.neutralHue': 'เฉดสีกลาง', 'color.neutralTint': 'ความอมสีกลาง', 'color.accentHue': 'เฉดสีเน้น', 'color.accentChroma': 'ความสดสีเน้น', 'color.target': 'เป้าหมายคอนทราสต์',
+  'comp.radius': 'รัศมี', 'comp.border': 'เส้นขอบ', 'comp.depth': 'ความลึก', 'comp.pill': 'ทรงแคปซูล',
+  'motion.stiffness': 'ความแข็งสปริง', 'motion.damping': 'แรงหน่วง', 'motion.mass': 'มวล', 'motion.scrolly': 'โหมด Scrolly', 'motion.reduced': 'ลดการเคลื่อนไหว',
+  'layout.maxWidth': 'ความกว้างสูงสุด', 'layout.cols': 'จำนวนคอลัมน์', 'layout.align': 'การจัดวาง', 'layout.spaceUnit': 'หน่วยระยะ', 'layout.density': 'ความหนาแน่น', 'layout.scroll': 'การเลื่อน', 'layout.snap': 'Snap', 'layout.progress': 'แถบความคืบหน้า',
+  'blocks.nav': 'Navbar', 'blocks.hero': 'Hero', 'blocks.proof': 'Social proof', 'blocks.features': 'Features', 'blocks.testimonials': 'Testimonials', 'blocks.pricing': 'Pricing', 'blocks.checkout': 'Checkout', 'blocks.faq': 'FAQ', 'blocks.cta': 'Call to action', 'blocks.footer': 'Footer', 'blocks.buttonStyle': 'สไตล์ปุ่ม', 'blocks.badgeStyle': 'สไตล์แบดจ์', 'blocks.pattern': 'แพตเทิร์น', 'blocks.showElements': 'คลัง Elements',
+  'three.place.hero': 'ตำแหน่ง 3D · Hero', 'three.place.faq': 'ตำแหน่ง 3D · FAQ', 'three.place.cta': 'ตำแหน่ง 3D · CTA', 'three.dim': '2D/3D', 'three.look': 'วัสดุ 3D', 'three.input': 'Tilt/Gyro'
 };
 
 const SCALE_STEPS = [
@@ -12357,8 +12355,20 @@ const ui = {
 const $id = id => document.getElementById(id);
 const $q = (sel, root = document) => root.querySelector(sel);
 const $qa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-function getPath(path) { const [a, b] = path.split('.'); return state[a] ? state[a][b] : undefined; }
-function setPath(path, value) { const [a, b] = path.split('.'); if (state[a]) state[a][b] = value; }
+function getPath(path) {
+  if (typeof path === 'string' && path.indexOf('three.place.') === 0) return _threePlaces(state.three.place).includes(path.slice(12));
+  const [a, b] = path.split('.'); return state[a] ? state[a][b] : undefined;
+}
+function setPath(path, value) {
+  if (typeof path === 'string' && path.indexOf('three.place.') === 0) {
+    const slot = path.slice(12); if (!THREE_PLACES.includes(slot)) return;
+    const cur = _threePlaces(state.three.place), has = cur.includes(slot);
+    if (value && !has) state.three.place = _threePlaces(cur.concat(slot));
+    else if (!value && has) state.three.place = cur.filter(x => x !== slot);
+    return;
+  }
+  const [a, b] = path.split('.'); if (state[a]) state[a][b] = value;
+}
 function fmtNum(v) { return (Math.round(v * 10) / 10).toString().replace(/\.0$/, ''); }
 function px(v) { return (Math.round(v * 100) / 100).toString() + 'px'; }
 function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -12381,7 +12391,6 @@ function sanitizeState(s) {
   try {
     const num = (v, def, a, b) => { const n = Number(v); return Number.isFinite(n) ? clamp(n, a, b) : def; };
     if (DIMS.includes(s.active)) base.active = s.active;
-    if (s.locks) DIMS.forEach(d => { base.locks[d] = !!s.locks[d]; });
     if (s.fieldLocks && typeof s.fieldLocks === 'object') FIELD_LOCK_PATHS.forEach(p => { if (s.fieldLocks[p]) base.fieldLocks[p] = true; });
     if (s.type) {
       const t = s.type, tp = TYPE_PRESETS.find(p => p.id === t.preset);
@@ -12636,18 +12645,32 @@ function channelMatchesPack(pack, ch) {
   if (!cur || !want) return false;
   return _PACK_CH_KEYS[ch].every(k => String(cur[k]) === String(want[k]));
 }
-/* Manual Style Pack click: never overwrites a locked design channel. */
+/* Clamp typography sliders to the active font pair (e.g. when type.preset is locked
+   and a Style Pack writes other type values). */
+function clampTypeState() {
+  const p = typePreset(state.type.preset);
+  state.type.weight = Math.round(clamp(+state.type.weight, p.weightRange[0], p.weightRange[1]));
+  state.type.bodyWeight = Math.round(clamp(+state.type.bodyWeight, p.bodyWeightRange[0], p.bodyWeightRange[1]));
+  state.type.axis = p.axis ? Math.round(clamp(+state.type.axis || p.axis.def, p.axis.min, p.axis.max)) : 0;
+}
+/* Style Packs are batch actions: write every unlocked element, keep every locked one. */
 function applyStylePack(id) {
   const pack = stylePack(id);
-  if (!pack) return { ok: false, reason: 'missing', pack: null, channels: [], lockedCount: STYLE_CHANNELS.length };
-  const targets = STYLE_CHANNELS.filter(ch => !state.locks[ch]);
-  const lockedCount = STYLE_CHANNELS.length - targets.length;
-  if (!targets.length) return { ok: false, reason: 'all-design-locked', pack, channels: [], lockedCount };
-  applyStyleMappingTo(state, pack, targets, true);
+  if (!pack) return { ok: false, reason: 'missing', pack: null, channels: [], lockedCount: 0 };
+  const unlocked = packWritableUnlockedPaths();
+  const lockedCount = FIELD_LOCK_PATHS.filter(p => PACK_WRITABLE_PATHS.includes(p) && fieldLocked(p)).length;
+  if (!unlocked.length) return { ok: false, reason: 'all-locked', pack, channels: [], lockedCount };
+  const snap = captureFieldLocks();
+  applyStyleMappingTo(state, pack, STYLE_CHANNELS, true);
+  restoreFieldLocks(snap);
+  clampTypeState();
   state.style = { preset: pack.id, signature: styleTargetSignature(pack) };
-  return { ok: true, pack, channels: targets, lockedCount };
+  return { ok: true, pack, channels: STYLE_CHANNELS, lockedCount };
 }
-function applyPreset(dim, id) {
+function applyPreset(dim, id, opts) {
+  if (dim === 'style') return applyStylePack(id);
+  const respect = !opts || opts.respectLocks !== false;
+  const snap = respect ? captureFieldLocks() : null;
   if (dim === 'type') {
     const p = typePreset(id);
     state.type.preset = p.id;
@@ -12692,8 +12715,11 @@ function applyPreset(dim, id) {
     const p = libraryPreset(id);
     state.blocks.preset = p.id;
     LIB_KEYS.forEach(k => { state.blocks[k] = p[k]; });
-  } else if (dim === 'style') {
-    return applyStylePack(id);
+  }
+  if (snap) {
+    restoreFieldLocks(snap);
+    if (dim === 'type' || fieldLocked('type.preset')) clampTypeState();
+    if (dim === 'color' && !activePresetFor('color')) state.color.preset = '';
   }
   return { ok: true };
 }
@@ -12715,7 +12741,6 @@ function renderRail() {
             <span class="rail-ico">${railIcon(d)}</span>
             <span class="rail-name">${m.rail}</span>
           </button>
-          <button class="rail-lock" type="button" data-lock="${d}" aria-pressed="false" aria-label="ล็อกมิติ ${m.title} ตอน Randomize" title="ล็อกมิติไว้ตอน Randomize">${icon('unlock')}</button>
         </div>`;
       }).join('')}
     </div>
@@ -12728,18 +12753,6 @@ function syncRailActive() {
     const pick = $q('.rail-pick', item); if (pick) pick.setAttribute('aria-current', on ? 'true' : 'false');
   });
 }
-function lockCopy(dim, on) {
-  if (dim === 'style') return on
-    ? { short: 'ปลดล็อกสไตล์', title: 'Styles ถูกล็อก — ค่าที่ตรงกับสไตล์จะไม่ถูก Randomize ทิ้ง', aria: 'ปลดล็อกสไตล์ตอน Randomize' }
-    : { short: 'ล็อกสไตล์', title: 'ล็อกสไตล์และค่าที่ตรงกับสไตล์ไว้ตอน Randomize (จะสุ่มเฉพาะมิติที่ปรับเองและไม่ได้ล็อก)', aria: 'ล็อกสไตล์ตอน Randomize' };
-  if (dim === 'three') return on
-    ? { short: 'ปลดล็อก 3D', title: '3D ถูกล็อก — ตำแหน่ง/โหมด 2D-3D/วัสดุ/การโต้ตอบจะไม่ถูก Randomize หรือ Style Pack เปลี่ยน', aria: 'ปลดล็อกมิติ 3D & Render ตอน Randomize' }
-    : { short: 'ล็อก 3D', title: 'ล็อก 3D & Render (ตำแหน่ง · 2D/3D · วัสดุ · Gyro/Tilt) ไว้ตอน Randomize / Style Pack', aria: 'ล็อกมิติ 3D & Render ตอน Randomize' };
-  const m = DIM_META[dim];
-  return on
-    ? { short: 'ปลดล็อก', title: 'ล็อกอยู่ — คลิกเพื่อปลดล็อก', aria: `ปลดล็อกมิติ ${m.title} ตอน Randomize` }
-    : { short: 'ล็อกมิติ', title: `ล็อกมิติ ${m.title} ไว้ตอน Randomize`, aria: `ล็อกมิติ ${m.title} ตอน Randomize` };
-}
 function scrollRailToActive() {
   if (!el.rail) return;
   if (el.rail.scrollWidth <= el.rail.clientWidth + 1) return;
@@ -12749,54 +12762,9 @@ function scrollRailToActive() {
   const left = clamp(target, 0, el.rail.scrollWidth - el.rail.clientWidth);
   try { el.rail.scrollTo({ left, behavior: effReduced() ? 'auto' : 'smooth' }); } catch (e) { el.rail.scrollLeft = left; }
 }
-function syncLocks() {
-  $qa('.rail-item', el.rail).forEach(item => item.classList.toggle('is-locked', !!state.locks[item.dataset.dimItem]));
-  $qa('.rail-lock', el.rail).forEach(btn => {
-    const d = btn.dataset.lock, on = !!state.locks[d], c = lockCopy(d, on);
-    btn.setAttribute('aria-pressed', String(on));
-    btn.innerHTML = icon(on ? 'lock' : 'unlock');
-    btn.title = c.title;
-    btn.setAttribute('aria-label', c.aria);
-  });
-  const pa = state.active, pl = $id('panelLock');
-  if (pl) {
-    const on = !!state.locks[pa], c = lockCopy(pa, on);
-    pl.setAttribute('aria-pressed', String(on));
-    pl.innerHTML = `${icon(on ? 'lock' : 'unlock')}<span>${c.short}</span>`;
-    pl.title = c.title;
-    pl.setAttribute('aria-label', c.aria);
-  }
-  const total = DIMS.length, lockedDims = DIMS.filter(d => state.locks[d]), n = lockedDims.length;
-  const fieldPaths = FIELD_LOCK_PATHS.filter(p => fieldLocked(p)), nf = fieldPaths.length;
-  const activePrefix = state.active === 'library' ? 'blocks.' : state.active + '.';
-  const activeField = fieldPaths.filter(p => p.indexOf(activePrefix) === 0 || (state.active === 'style' && p === 'style.preset'));
-  const pill = el.locksPill;
-  if (pill) {
-    pill.textContent = n ? `ล็อก ${n}/${total}${nf ? ` · ${nf} คอนโทรล` : ''}` : (nf ? `อิสระ ${total}/${total} · ล็อก ${nf} คอนโทรล` : `อิสระ ${total}/${total}`);
-    pill.classList.toggle('has-locks', n > 0 || nf > 0);
-    pill.title = (n || nf)
-      ? `ล็อกไว้ ${n} มิติ${nf ? ` + ${nf} คอนโทรล` : ''} — Randomize จะข้ามค่าที่ล็อก`
-      : `ยังไม่ล็อกมิติใด — Randomize จะสุ่มครบทั้ง ${total} มิติ`;
-  }
-  const note = $id('panelLockNote');
-  if (note) {
-    if (n || activeField.length) {
-      const parts = [];
-      if (n) parts.push(`มิติ: <b>${lockedDims.map(d => DIM_META[d].short).join(' · ')}</b>`);
-      if (activeField.length) parts.push(`คอนโทรล: <b>${activeField.map(p => FIELD_LOCK_LABELS[p] || p).join(' · ')}</b>`);
-      note.hidden = false;
-      note.innerHTML = `${icon('lock')}<span>ล็อกไว้: ${parts.join(' · ')}<em> — สุ่มใหม่แล้วค่าที่ล็อกจะคงเดิม</em></span>`;
-    } else {
-      note.hidden = true; note.textContent = '';
-    }
-  }
-  const styleLocked = state.locks.style || fieldLocked('style.preset');
-  const randomTitle = styleLocked
-    ? (n || nf ? `Styles ถูกล็อก — สุ่มเฉพาะมิติที่ปรับเองและไม่ได้ล็อก (คีย์ลัด R)` : `Styles ถูกล็อก — ปลดล็อก Styles เพื่อสุ่มสไตล์ใหม่ (คีย์ลัด R)`)
-    : 'สุ่มสไตล์จาก Life-OS แล้วลงเฉพาะมิติที่ไม่ได้ล็อก — ล็อกมิติ/กดค้างที่ปุ่มเพื่อเก็บค่าไว้ก่อนกดสุ่ม (คีย์ลัด R)';
-  if (el.randomBtn) el.randomBtn.title = randomTitle;
-  if (el.expandRandomBtn) el.expandRandomBtn.title = randomTitle;
-}
+/* Channel-level locks are gone — every lock is an individual element/choice lock.
+   syncLocks() is kept as the shared alias called after every control change. */
+function syncLocks() { syncFieldLocks(); }
 
 /* ---------- Control HTML builders ---------- */
 function rangeHTML(path, label, opts) {
@@ -12828,11 +12796,10 @@ function panelHead() {
   return `<header class="panel-head">
     <div class="panel-topline">
       <p class="panel-kicker"><b>${m.no}</b> / ${String(DIMS.length).padStart(2, '0')} <span class="custom-badge" id="customBadge" hidden>ปรับเอง</span></p>
-      <button class="lock-btn" id="panelLock" type="button" data-action="toggle-lock" aria-pressed="false">${icon('unlock')}<span>ล็อกมิติ</span></button>
     </div>
     <h2 class="panel-title" id="panelTitle">${m.title}</h2>
     <p class="panel-sub">${m.th}</p>
-    <p class="panel-holdhint">กดค้าง 1 วิ ที่ปุ่ม/สไลเดอร์ใดก็ได้เพื่อล็อกคอนโทรลนั้น · สุ่มครั้งถัดไปจะข้ามค่าที่ล็อก (Alt+Enter บนคีย์บอร์ด)</p>
+    <p class="panel-holdhint">ล็อกได้ทีละอิลิเมนต์/ตัวเลือก: แตะไอคอนกุญแจข้างตัวเลือกนั้น หรือกดค้าง 0.8 วิที่ตัวเลือก (Alt+Enter) — สุ่ม/Style Pack จะข้ามเฉพาะค่าที่ล็อก ค่าอื่นในหัวข้อเดียวกันยังเปลี่ยนได้</p>
     <p class="panel-locknote" id="panelLockNote" hidden></p>
   </header>`;
 }
@@ -13192,7 +13159,7 @@ function libraryPanelBody() {
         ${segHTML('blocks.' + sec.key, s[sec.key], sec.options.map(o => ({ value: o[0], label: o[1] })), { label: sec.label })}
       </div>`).join('')}
     </div>
-    <p class="audit-note">ฉาก <strong>Three.js 3D / 2D Vector</strong> · วัสดุ · Gyro/Tilt และล็อกของมัน ย้ายไปเป็นช่อง <strong>08 · 3D</strong> แยกต่างหากแล้ว — Library (06) เหลือหน้าที่คุมเฉพาะโครงหน้าและอิลิเมนต์</p>
+    <p class="audit-note">ฉาก <strong>Three.js 3D / 2D Vector</strong> · วัสดุ · Gyro/Tilt และล็อกทีละอิลิเมนต์ของมัน ย้ายไปเป็นช่อง <strong>08 · 3D</strong> แยกต่างหากแล้ว — Library (06) เหลือหน้าที่คุมเฉพาะโครงหน้าและอิลิเมนต์</p>
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">C</span>Element style</h3><span class="sec-note">3 มิติของอิลิเมนต์</span></div>
@@ -13283,7 +13250,7 @@ function stylePanelBody() {
   return `
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">A</span>ชุดสไตล์สด (Art Direction)</h3><span class="sec-note">${livePacks} ชุดใช้ได้ · ครอบคลุม ${STYLE_ATLAS.length}/${STYLE_ATLAS.length} สไตล์</span></div>
-    <p class="style-intro">${curated} ชุดคัดสรร + ${livePacks - curated} <strong>Atlas live packs</strong> ที่ประกอบจากความรู้ใน Style Atlas (Frontend Workbook §4–§16, Design &amp; Creative, งานวิจัย 2026) — ทุกสไตล์ใน Atlas กดใช้ได้ทันที เลือกการ์ดเพื่อลงค่ากับทุกมิติที่ไม่ได้ล็อก (มิติที่ล็อกจะคงเดิม) แล้วปรับต่อได้อิสระ</p>
+    <p class="style-intro">${curated} ชุดคัดสรร + ${livePacks - curated} <strong>Atlas live packs</strong> ที่ประกอบจากความรู้ใน Style Atlas (Frontend Workbook §4–§16, Design &amp; Creative, งานวิจัย 2026) — ทุกสไตล์ใน Atlas กดใช้ได้ทันที เลือกการ์ดเพื่อลงค่ากับทุกอิลิเมนต์ที่ไม่ได้ล็อก (ค่าที่ล็อกไว้จะคงเดิม) แล้วปรับต่อได้อิสระ</p>
     <div class="kb-tools"><input class="kb-search" id="styleSearch" type="text" value="${escapeHtml(ui.styleQuery || '')}" placeholder="ค้นหาชุดสไตล์ เช่น swiss, glass, thai, pixel, kawaii, 2026…" autocomplete="off" spellcheck="false" aria-label="ค้นหาชุดสไตล์"></div>
     <div class="kb-chips" role="group" aria-label="กรองตระกูลชุดสไตล์">
       ${STYLE_PACK_FAMS.map(f => `<button class="kb-chip" type="button" data-style-family="${f.id}" aria-pressed="${f.id === (ui.styleFamily || 'all')}">${f.id === 'all' ? 'ทั้งหมด' : escapeHtml(f.label)} <i>${styleFamCount(f.id)}</i></button>`).join('')}
@@ -13297,7 +13264,7 @@ function stylePanelBody() {
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">C</span>Style Atlas</h3><span class="sec-note">${STYLE_ATLAS.length} สไตล์ · 9 ตระกูล + 2026 Trend Watch</span></div>
-    <p class="audit-note">แคตตาล็อกสไตล์จาก <strong>Frontend Workbook §13.1–§13.8</strong> (${STYLE_ATLAS.filter(a => a.family !== 'trends').length} สไตล์) + <strong>2026 Trend Watch</strong> (${STYLE_ATLAS.filter(a => a.family === 'trends').length} รายการจากงานวิจัย) — ครบทั้ง ${STYLE_ATLAS.length} สไตล์มี Style Pack ใช้งานได้ทันที (${curated} ชุดคัดสรร + ${livePacks - curated} Atlas live packs) กด “ใช้สไตล์” เพื่อลงค่าเฉพาะมิติที่ไม่ได้ล็อก</p>
+    <p class="audit-note">แคตตาล็อกสไตล์จาก <strong>Frontend Workbook §13.1–§13.8</strong> (${STYLE_ATLAS.filter(a => a.family !== 'trends').length} สไตล์) + <strong>2026 Trend Watch</strong> (${STYLE_ATLAS.filter(a => a.family === 'trends').length} รายการจากงานวิจัย) — ครบทั้ง ${STYLE_ATLAS.length} สไตล์มี Style Pack ใช้งานได้ทันที (${curated} ชุดคัดสรร + ${livePacks - curated} Atlas live packs) กด “ใช้สไตล์” เพื่อลงค่าเฉพาะอิลิเมนต์ที่ไม่ได้ล็อก</p>
     <div class="kb-tools"><input class="kb-search" id="atlasSearch" type="text" placeholder="ค้นหา เช่น swiss, glass, thai, pixel, 2026…" autocomplete="off" spellcheck="false" aria-label="ค้นหาสไตล์ใน Atlas"></div>
     <div class="kb-chips" role="group" aria-label="กรองตระกูลสไตล์">
       ${famChips.map(f => `<button class="kb-chip" type="button" data-atlas-family="${f.id}" aria-pressed="${f.id === (ui.atlasFamily || 'all')}">${escapeHtml(f.label)} <i>${famCount(f.id)}</i></button>`).join('')}
@@ -13307,7 +13274,7 @@ function stylePanelBody() {
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">D</span>วิธีใช้กับงานจริง</h3><span class="sec-note">Macro · Randomize · Export</span></div>
-    <p class="audit-note">Styles เป็นมาโครของ 7 มิติการออกแบบ (6 หลัก + 3D): ถ้า <strong>Styles ปลดล็อก</strong> Randomize จะเลือกสไตล์ใหม่แล้วลงค่าเฉพาะมิติที่ไม่ได้ล็อก · ถ้า <strong>ล็อก Styles</strong> ค่าของสไตล์จะถูกป้องกัน — Randomize จะสุ่มเฉพาะมิติที่คุณปรับเองและไม่ได้ล็อก (ถ้าทุกมิติยังตรงกับสไตล์ จะไม่มีการสุ่มทิ้ง) · กดการ์ดสไตล์ก็จะลงค่าเฉพาะมิติที่ไม่ได้ล็อกเช่นกัน — อย่าลืมล็อกมิติที่อยากคงไว้ก่อนเลือกการ์ด</p>
+    <p class="audit-note">Styles เป็นมาโครของ 7 ช่องการออกแบบ (6 หลัก + 3D): Randomize จะเลือกสไตล์ใหม่แล้วลงค่าเฉพาะ<strong>อิลิเมนต์ที่ไม่ได้ล็อก</strong> ส่วนค่าที่คุณล็อกไว้จะคงเดิม · กดการ์ดสไตล์หรือ “ใช้สไตล์” ก็จะลงค่าเฉพาะอิลิเมนต์ที่ไม่ได้ล็อกเช่นกัน — ไปล็อกตัวเลือกที่ชอบทีละอิลิเมนต์ในช่องนั้น ๆ ก่อนเลือกการ์ด</p>
     <p class="audit-note">คำสั่ง prompt ใช้กฎ “ชื่อสไตล์ + 2–3 องค์ประกอบที่มองเห็น” และปิดท้ายด้วย Avoid เสมอ — ดูวิธีผสมและแกนคิดด้านล่าง</p>
   </section>
   <section class="p-sec">
@@ -13563,7 +13530,7 @@ function renderStyleAtlasList() {
         <p class="kb-kw"><b>Keywords</b> ${escapeHtml(a.keywords)}</p>
         ${a.caution ? `<p class="kb-warn"><b>ระวัง</b> ${escapeHtml(a.caution)}</p>` : ''}
         <p class="kb-src">${escapeHtml(a.source)}${pack ? ` · Style Pack: ${escapeHtml(pack.name)}` : ''}</p>
-        ${pack ? `<button class="btn-mini kb-apply" type="button" data-apply-pack="${pack.id}">ใช้สไตล์ ${escapeHtml(pack.name)} (เฉพาะมิติที่ไม่ได้ล็อก)</button>` : ''}
+        ${pack ? `<button class="btn-mini kb-apply" type="button" data-apply-pack="${pack.id}">ใช้สไตล์ ${escapeHtml(pack.name)} (คงค่าที่ล็อกไว้)</button>` : ''}
       </div>
     </div>`;
   }).join('') + (trimmed ? `<button class="btn-mini kb-more" type="button" data-atlas-more>แสดงทั้งหมด ${items.length} สไตล์</button>` : '') : '<p class="kb-empty">ไม่พบสไตล์ที่ค้นหา — ลองคำอื่นหรือเปลี่ยนตระกูล</p>';
@@ -13723,6 +13690,7 @@ const PANEL_BODY = { type: typePanelBody, color: colorPanelBody, comp: compPanel
 /* ---------- Render / sync panel ---------- */
 function renderPanel() {
   el.panel.innerHTML = `<div class="panel-inner">${panelHead()}${PANEL_BODY[state.active]()}</div>`;
+  decorateLockControls();
   el.panel.scrollTop = 0;
   syncControls();
   refreshDynamic();
@@ -14040,7 +14008,7 @@ function refreshDynamic() {
     const pack = stylePack(state.style.preset);
     if (!pack) {
       if (styleFamily) styleFamily.textContent = 'ยังไม่เลือก';
-      styleDetail.innerHTML = `<div class="style-empty"><strong>ยังไม่ได้เลือกสไตล์</strong><br>เลือกการ์ดด้านบนเพื่อใช้ Art Direction ทั้งชุดกับ 6 มิติ (Type, Color, Parts, Motion, Layout, Library) หรือจะปรับแต่ละมิติเองก็ได้ — เมื่อเลือกแล้ว การ์ดจะติดสว่างตราบใดที่ค่าของสไตล์ยังตรงกับทุกมิติ (หรือมิติที่ไม่ได้ล็อก)</div>`;
+      styleDetail.innerHTML = `<div class="style-empty"><strong>ยังไม่ได้เลือกสไตล์</strong><br>เลือกการ์ดด้านบนเพื่อใช้ Art Direction ทั้งชุดกับ 6 มิติ (Type, Color, Parts, Motion, Layout, Library) หรือจะปรับแต่ละอิลิเมนต์เองก็ได้ — เมื่อเลือกแล้ว การ์ดจะติดสว่างตราบใดที่ค่าของสไตล์ยังตรงกับทุกอิลิเมนต์</div>`;
     } else {
       const isActive = activePresetFor('style') === pack.id;
       if (styleFamily) styleFamily.textContent = `${pack.family} · ${pack.tone}`;
@@ -15933,8 +15901,11 @@ function syncReducedMotion() {
   syncThree(ui.pv);
 }
 
-/* ---------- Lock / active dimension / viewport ---------- */
+/* ---------- Per-element lock system (one control / one choice at a time) ---------- */
+const PACK_WRITABLE_PATHS = FIELD_LOCK_PATHS.filter(p => p !== 'motion.reduced');
+const LONG_PRESS_MS = 800;
 function fieldLocked(path) { return !!(state.fieldLocks && state.fieldLocks[path]); }
+function packWritableUnlockedPaths() { return PACK_WRITABLE_PATHS.filter(p => !fieldLocked(p)); }
 function captureFieldLocks() {
   const snap = {};
   FIELD_LOCK_PATHS.forEach(p => { if (fieldLocked(p)) snap[p] = deepClone(getPath(p)); });
@@ -15943,64 +15914,333 @@ function captureFieldLocks() {
 function restoreFieldLocks(snap) {
   Object.keys(snap || {}).forEach(p => setPath(p, deepClone(snap[p])));
 }
-function lockPathsForControl(node) {
-  if (!node || !node.matches) return null;
-  if (node.matches('[data-feel]')) return ['layout.scroll', 'layout.snap'];
-  if (node.matches('[data-harmony]')) return ['color.accentHue', 'color.accentChroma'];
-  if (node.matches('[data-scrolly-mode]')) return ['motion.scrolly'];
-  if (node.matches('[data-three-place]')) return ['three.place'];
-  if (node.matches('[data-three-dim]')) return ['three.dim'];
-  if (node.matches('[data-apply-pack]')) return ['style.preset'];
-  if (node.matches('[data-preset]')) {
-    const dim = node.dataset.preset;
-    if (dim === 'style') return ['style.preset'];
-    return PRESET_LOCK_PATHS[dim] || null;
+function fieldLockValueLabel(path) {
+  const val = getPath(path);
+  if (val === undefined) return '';
+  if (path.indexOf('three.place.') === 0) return val ? 'เปิด' : 'ปิด';
+  if (path.indexOf('blocks.') === 0) {
+    const key = path.slice(7);
+    if (key === 'showElements') return val ? 'แสดง' : 'ซ่อน';
+    const sec = LIB_SECTIONS.find(x => x.key === key);
+    if (sec) { const o = sec.options.find(x => String(x[0]) === String(val)); return o ? o[1] : String(val); }
+    const el = LIB_ELEMENTS.find(x => x.key === key);
+    if (el) { const o = el.options.find(x => String(x[0]) === String(val)); return o ? o[1] : String(val); }
+    return String(val);
   }
-  if (node.matches('[data-path]')) {
-    const p = node.dataset.path;
-    return FIELD_LOCK_PATHS.includes(p) ? [p] : null;
+  const maps = {
+    'color.mode': { light: 'Light', dark: 'Dark' },
+    'color.target': { '4.5': 'AA 4.5:1', '7': 'AAA 7:1' },
+    'comp.depth': { flat: 'Flat', soft: 'Soft', offset: 'Offset' },
+    'comp.pill': { true: 'Pill', false: 'Square' },
+    'type.uppercase': { true: 'Uppercase', false: 'Normal' },
+    'motion.reduced': { true: 'ลดการเคลื่อนไหว', false: 'ปกติ' },
+    'layout.align': { left: 'ชิดซ้าย', center: 'กึ่งกลาง' },
+    'layout.cols': { 6: '6 คอลัมน์', 8: '8 คอลัมน์', 12: '12 คอลัมน์' },
+    'layout.density': { '0.75': 'แน่น 0.75×', '1': 'สมดุล 1×', '1.25': 'โปร่ง 1.25×' },
+    'layout.spaceUnit': { 4: '4px', 8: '8px' },
+    'layout.scroll': { native: 'Native', smooth: 'Smooth' },
+    'layout.snap': { true: 'Snap เปิด', false: 'Snap ปิด' },
+    'layout.progress': { true: 'เปิด', false: 'ปิด' },
+    'three.dim': { '2d': '2D Vector', '3d': '3D Live' },
+    'three.look': { hybrid: 'Hybrid', vector: 'Vector', solid: 'Solid' },
+    'three.input': { auto: 'Auto', tilt: 'Tilt', gyro: 'Gyro', both: 'Tilt+Gyro' }
+  };
+  if (maps[path]) return maps[path][String(val)] ?? String(val);
+  if (path === 'motion.scrolly') { const m = SCROLLY_MODES.find(x => x.id === val); return m ? m.name : String(val); }
+  if (path === 'type.preset') { const tp = typePreset(val); return tp.name; }
+  if (path === 'layout.maxWidth') return Math.round(val) + 'px';
+  if (path === 'color.neutralHue' || path === 'color.accentHue') return Math.round(val) + '°';
+  if (path === 'color.neutralTint' || path === 'color.accentChroma' || path === 'type.ratio') return (+val).toFixed(3);
+  if (typeof val === 'number') return String(Math.round(val * 100) / 100);
+  return String(val);
+}
+function lockPathsSummary(paths) {
+  return paths.map(p => {
+    const label = FIELD_LOCK_LABELS[p] || p, v = fieldLockValueLabel(p);
+    return v ? `${label}: ${v}` : label;
+  }).join(' · ');
+}
+function lockButtonNode(paths, label) {
+  const list = (Array.isArray(paths) ? paths : [paths]).filter(p => FIELD_LOCK_PATHS.includes(p));
+  if (!list.length) return null;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'field-lock';
+  b.dataset.lockToggle = list.join(' ');
+  if (label) b.dataset.lockLabel = label;
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = icon('unlock');
+  return b;
+}
+/* Adds a visible lock button next to every lockable element/choice and marks each
+   group with data-lock-scope so long-press / Alt+Enter resolves the same paths. */
+function decorateLockControls() {
+  if (!el.panel) return;
+  const typeGrid = $q('#typePairGrid', el.panel);
+  if (typeGrid) {
+    const sec = typeGrid.closest('.p-sec'), head = sec && $q('.sec-head', sec);
+    if (head) {
+      const b = lockButtonNode(['type.preset'], 'คู่ตัวอักษรที่เลือก');
+      b.classList.add('field-lock--head'); b.title = 'ล็อกคู่ตัวอักษรที่เลือก';
+      head.appendChild(b);
+    }
+  }
+  $qa('.ctl', el.panel).forEach(ctl => {
+    const range = $q('.range[data-path]', ctl); if (!range) return;
+    const path = range.dataset.path; if (!FIELD_LOCK_PATHS.includes(path)) return;
+    ctl.dataset.lockScope = path;
+    const head = $q('.ctl-head', ctl); if (!head) return;
+    const b = lockButtonNode([path], FIELD_LOCK_LABELS[path] || path);
+    b.classList.add('field-lock--head'); head.appendChild(b);
+  });
+  $qa('.seg', el.panel).forEach(seg => {
+    let paths = [], label = '';
+    const segBtn = $q('.seg-btn[data-path]', seg);
+    if (segBtn) { paths = [segBtn.dataset.path]; label = FIELD_LOCK_LABELS[paths[0]] || seg.getAttribute('aria-label') || ''; }
+    else if ($q('[data-harmony]', seg)) { paths = ['color.accentHue', 'color.accentChroma']; label = 'ฮาร์โมนี (hue + chroma)'; }
+    else if ($q('[data-feel]', seg)) { paths = ['layout.scroll', 'layout.snap']; label = 'ความรู้สึกตอนเลื่อน'; }
+    else return;
+    paths = paths.filter(p => FIELD_LOCK_PATHS.includes(p)); if (!paths.length) return;
+    seg.dataset.lockScope = paths.join(' ');
+    const btn = lockButtonNode(paths, label);
+    const libRow = seg.closest('.lib-row');
+    if (libRow) {
+      const head = $q('.lib-row-head', libRow);
+      if (head) { btn.classList.add('field-lock--row'); head.appendChild(btn); return; }
+    }
+    const line = document.createElement('div');
+    line.className = 'seg-line' + (seg.classList.contains('seg--wrap') ? ' seg-line--wrap' : '');
+    seg.parentNode.insertBefore(line, seg); line.appendChild(seg); line.appendChild(btn);
+  });
+  $qa('.switch-row', el.panel).forEach(row => {
+    const inp = $q('input[type="checkbox"][data-path]', row); if (!inp) return;
+    const path = inp.dataset.path; if (!FIELD_LOCK_PATHS.includes(path)) return;
+    row.dataset.lockScope = path;
+    const btn = lockButtonNode([path], FIELD_LOCK_LABELS[path] || path); btn.classList.add('field-lock--row');
+    const line = document.createElement('div'); line.className = 'switch-line';
+    row.parentNode.insertBefore(line, row); line.appendChild(row); line.appendChild(btn);
+  });
+  $qa('.mode-card[data-scrolly-mode]', el.panel).forEach(card => {
+    card.dataset.lockScope = 'motion.scrolly';
+    const btn = lockButtonNode(['motion.scrolly'], FIELD_LOCK_LABELS['motion.scrolly'] || 'โหมด Scrolly'); btn.classList.add('field-lock--row');
+    const line = document.createElement('div'); line.className = 'mode-row';
+    card.parentNode.insertBefore(line, card); line.appendChild(card); line.appendChild(btn);
+  });
+  $qa('.three-mode-card[data-three-dim]', el.panel).forEach(card => {
+    card.dataset.lockScope = 'three.dim';
+    const btn = lockButtonNode(['three.dim'], 'โหมดภาพ 2D / 3D'); btn.classList.add('field-lock--row');
+    const line = document.createElement('div'); line.className = 'three-mode-row';
+    card.parentNode.insertBefore(line, card); line.appendChild(card); line.appendChild(btn);
+  });
+  $qa('.three-place-btn[data-three-place]', el.panel).forEach(card => {
+    const slot = card.dataset.threePlace; if (!THREE_PLACES.includes(slot)) return;
+    const path = 'three.place.' + slot; if (!FIELD_LOCK_PATHS.includes(path)) return;
+    card.dataset.lockScope = path;
+    const cell = document.createElement('div'); cell.className = 'three-place-cell';
+    card.parentNode.insertBefore(cell, card); cell.appendChild(card);
+    const btn = lockButtonNode([path], FIELD_LOCK_LABELS[path] || slot); btn.classList.add('field-lock--corner');
+    cell.appendChild(btn);
+  });
+}
+/* Resolve what a long-press / Alt+Enter on a target should lock. */
+function lockTargetForEvent(target) {
+  if (!target || !target.closest) return null;
+  if (target.closest('[data-lock-toggle], [data-lock-clear]')) return null;
+  const typeCard = target.closest('.preset-card[data-preset="type"]');
+  if (typeCard) return { node: typeCard, paths: ['type.preset'], kind: 'type-card', value: typeCard.dataset.presetId };
+  const segBtn = target.closest('.seg-btn');
+  if (segBtn) {
+    if (segBtn.dataset.path) {
+      const p = segBtn.dataset.path;
+      if (!FIELD_LOCK_PATHS.includes(p)) return null;
+      const value = segBtn.dataset.num ? Number(segBtn.dataset.value) : segBtn.dataset.value;
+      return { node: segBtn, paths: [p], kind: 'seg', path: p, value };
+    }
+    if (segBtn.dataset.feel) return { node: segBtn, paths: ['layout.scroll', 'layout.snap'], kind: 'feel', value: segBtn.dataset.feel };
+    if (segBtn.dataset.harmony) return { node: segBtn, paths: ['color.accentHue', 'color.accentChroma'], kind: 'harmony', value: segBtn.dataset.harmony };
+  }
+  const modeCard = target.closest('.mode-card[data-scrolly-mode]');
+  if (modeCard) return { node: modeCard, paths: ['motion.scrolly'], kind: 'scrolly', value: modeCard.dataset.scrollyMode };
+  const dimCard = target.closest('.three-mode-card[data-three-dim]');
+  if (dimCard) return { node: dimCard, paths: ['three.dim'], kind: 'three-dim', value: dimCard.dataset.threeDim };
+  const placeBtn = target.closest('.three-place-btn[data-three-place]');
+  if (placeBtn && THREE_PLACES.includes(placeBtn.dataset.threePlace)) {
+    const slot = placeBtn.dataset.threePlace;
+    return { node: placeBtn, paths: ['three.place.' + slot], kind: 'three-place', value: slot };
+  }
+  const scope = target.closest('[data-lock-scope]');
+  if (scope) {
+    const paths = String(scope.dataset.lockScope || '').split(' ').filter(p => FIELD_LOCK_PATHS.includes(p));
+    if (paths.length) return { node: scope, paths, kind: 'scope' };
   }
   return null;
 }
-function lockTargetForEvent(target) {
-  if (!target || !target.closest) return null;
-  const node = target.closest('[data-path], [data-preset], [data-apply-pack], [data-three-place], [data-three-dim], [data-harmony], [data-scrolly-mode], [data-feel]');
-  if (!node) return null;
-  const paths = lockPathsForControl(node);
-  return paths && paths.length ? { node, paths } : null;
+function lockPathsForControl(node) { const hit = lockTargetForEvent(node); return hit ? hit.paths : null; }
+function showLockToast(paths, on) {
+  hapticTap(on ? 'success' : 'light');
+  const s = lockPathsSummary(paths);
+  showToast(on ? `ล็อก ${s} — สุ่มครั้งถัดไปจะคงค่านี้` : `ปลดล็อก ${s}`, 1900);
+  announce((on ? 'ล็อก ' : 'ปลดล็อก ') + s);
+}
+function setFieldLock(paths, on, opts = {}) {
+  const list = (Array.isArray(paths) ? paths : [paths]).filter(p => FIELD_LOCK_PATHS.includes(p));
+  if (!list.length) return false;
+  if (!state.fieldLocks) state.fieldLocks = {};
+  list.forEach(p => { if (on) state.fieldLocks[p] = true; else delete state.fieldLocks[p]; });
+  saveState();
+  syncFieldLocks();
+  if (!opts.silent) showLockToast(list, on);
+  return true;
+}
+function toggleFieldLock(paths) {
+  const list = (Array.isArray(paths) ? paths : [paths]).filter(p => FIELD_LOCK_PATHS.includes(p));
+  if (!list.length) return false;
+  const allOn = list.every(p => fieldLocked(p));
+  return setFieldLock(list, !allOn);
+}
+function clearFieldLocks() {
+  if (!state.fieldLocks || !Object.keys(state.fieldLocks).length) return false;
+  state.fieldLocks = {};
+  saveState();
+  syncFieldLocks();
+  hapticTap('light');
+  showToast('ปลดล็อกทั้งหมดแล้ว', 1600);
+  announce('ปลดล็อกทั้งหมดแล้ว');
+  return true;
+}
+/* Long-press / Alt+Enter: select the pressed choice then lock that element (or unlock
+   if the same locked choice is pressed again). Other elements in the channel stay free. */
+function applyLongPressLock(hit) {
+  if (!hit) return;
+  const paths = (hit.paths || []).filter(p => FIELD_LOCK_PATHS.includes(p));
+  if (!paths.length) return;
+  const allOn = paths.every(p => fieldLocked(p));
+  if (hit.kind === 'seg') {
+    const same = String(getPath(hit.path)) === String(hit.value);
+    if (allOn && same) { setFieldLock(paths, false); return; }
+    setPath(hit.path, hit.value);
+    afterControlChange(true);
+    setFieldLock(paths, true, { silent: true });
+    showLockToast(paths, true);
+    return;
+  }
+  if (hit.kind === 'feel') {
+    const same = layoutScrollFeel(state.layout) === hit.value;
+    if (allOn && same) { setFieldLock(paths, false); return; }
+    state.layout.scroll = hit.value === 'native' ? 'native' : 'smooth';
+    state.layout.snap = hit.value === 'snap';
+    afterControlChange(true);
+    setFieldLock(paths, true, { silent: true });
+    showLockToast(paths, true);
+    return;
+  }
+  if (hit.kind === 'harmony') {
+    const same = colorHarmonyActive(state.color) === hit.value;
+    if (allOn && same) { setFieldLock(paths, false); return; }
+    if (!applyColorHarmony(hit.value)) return;
+    afterControlChange(true);
+    if (typeof kickSprings === 'function') kickSprings();
+    setFieldLock(paths, true, { silent: true });
+    showLockToast(paths, true);
+    return;
+  }
+  if (hit.kind === 'scrolly') {
+    const same = state.motion.scrolly === hit.value;
+    if (allOn && same) { setFieldLock(paths, false); return; }
+    state.motion.scrolly = hit.value;
+    afterControlChange(true);
+    setFieldLock(paths, true, { silent: true });
+    showLockToast(paths, true);
+    return;
+  }
+  if (hit.kind === 'three-dim') {
+    const same = state.three.dim === hit.value;
+    if (allOn && same) { setFieldLock(paths, false); return; }
+    state.three.dim = hit.value;
+    afterControlChange(true);
+    setFieldLock(paths, true, { silent: true });
+    showLockToast(paths, true);
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => { if (typeof updateDecor === 'function') updateDecor(); if (typeof handlePreviewScroll === 'function') handlePreviewScroll(); });
+    return;
+  }
+  if (hit.kind === 'three-place') {
+    const slot = hit.value, has = _threePlaces(state.three.place).includes(slot);
+    if (allOn && has) { setFieldLock(paths, false); return; }
+    if (!has) { state.three.place = _threePlaces(state.three.place.concat(slot)); afterControlChange(true); }
+    setFieldLock(paths, true, { silent: true });
+    showLockToast(paths, true);
+    return;
+  }
+  if (hit.kind === 'type-card') {
+    const same = state.type.preset === hit.value;
+    if (allOn && same) { setFieldLock(paths, false); return; }
+    applyPreset('type', hit.value, { respectLocks: false });
+    afterControlChange(true);
+    setFieldLock(paths, true, { silent: true });
+    showLockToast(paths, true);
+    if (typeof kickSprings === 'function') kickSprings();
+    return;
+  }
+  toggleFieldLock(paths);
 }
 function syncFieldLocks() {
   if (!el.panel) return;
   $qa('.is-field-locked', el.panel).forEach(n => n.classList.remove('is-field-locked'));
   $qa('[data-field-locked]', el.panel).forEach(n => n.removeAttribute('data-field-locked'));
-  const nodes = $qa('[data-path], [data-preset], [data-apply-pack], [data-three-place], [data-three-dim], [data-harmony], [data-scrolly-mode], [data-feel]', el.panel);
-  nodes.forEach(node => {
-    const paths = lockPathsForControl(node); if (!paths || !paths.length) return;
-    if (!paths.every(p => fieldLocked(p))) return;
-    let target = node;
-    if (node.matches('.range, input[type="checkbox"]')) target = node.closest('.ctl') || node.closest('.switch-row') || node;
-    target.classList.add('is-field-locked');
-    target.setAttribute('data-field-locked', paths.join(' '));
+  $qa('.is-locked-choice', el.panel).forEach(n => n.classList.remove('is-locked-choice'));
+  $qa('[data-lock-toggle]', el.panel).forEach(btn => {
+    const paths = String(btn.dataset.lockToggle || '').split(' ').filter(p => FIELD_LOCK_PATHS.includes(p));
+    if (!paths.length) return;
+    const on = paths.every(p => fieldLocked(p));
+    const base = btn.dataset.lockLabel || paths.map(p => FIELD_LOCK_LABELS[p] || p).join(' + ');
+    const disp = paths.map(p => fieldLockValueLabel(p)).filter(Boolean).join(' · ');
+    btn.setAttribute('aria-pressed', String(on));
+    btn.classList.toggle('is-on', on);
+    btn.innerHTML = icon(on ? 'lock' : 'unlock');
+    btn.title = (on ? 'ปลดล็อก ' : 'ล็อก ') + base + (disp ? ` (${disp})` : '') + ' — สุ่มครั้งถัดไปจะคงค่านี้';
+    btn.setAttribute('aria-label', (on ? 'ปลดล็อก ' : 'ล็อก ') + base + (disp ? ': ' + disp : ''));
   });
-}
-function toggleFieldLock(paths) {
-  const list = (Array.isArray(paths) ? paths : [paths]).filter(p => FIELD_LOCK_PATHS.includes(p));
-  if (!list.length) return false;
-  if (!state.fieldLocks) state.fieldLocks = {};
-  const allOn = list.every(p => state.fieldLocks[p]);
-  list.forEach(p => { if (allOn) delete state.fieldLocks[p]; else state.fieldLocks[p] = true; });
-  saveState();
-  syncFieldLocks(); syncLocks();
-  const label = list.length === 1 ? (FIELD_LOCK_LABELS[list[0]] || list[0]) : `${list.length} ค่า`;
-  hapticTap(allOn ? 'light' : 'success');
-  showToast(allOn ? `ปลดล็อก ${label}` : `ล็อก ${label} — สุ่มครั้งถัดไปจะคงค่านี้`, 1700);
-  announce(allOn ? `ปลดล็อก ${label}` : `ล็อก ${label}`);
-  return true;
-}
-function toggleLock(dim) {
-  state.locks[dim] = !state.locks[dim];
-  syncLocks(); saveState();
-  announce(`${state.locks[dim] ? 'ล็อก' : 'ปลดล็อก'}มิติ ${DIM_META[dim].title} แล้ว`);
+  $qa('[data-lock-scope]', el.panel).forEach(scope => {
+    const paths = String(scope.dataset.lockScope || '').split(' ').filter(p => FIELD_LOCK_PATHS.includes(p));
+    const on = paths.length > 0 && paths.every(p => fieldLocked(p));
+    scope.classList.toggle('is-field-locked', on);
+    if (on) scope.setAttribute('data-field-locked', paths.join(' ')); else scope.removeAttribute('data-field-locked');
+  });
+  $qa('.seg-btn', el.panel).forEach(btn => {
+    let on = false;
+    if (btn.dataset.path) on = fieldLocked(btn.dataset.path) && btn.getAttribute('aria-checked') === 'true';
+    else if (btn.dataset.feel) on = fieldLocked('layout.scroll') && fieldLocked('layout.snap') && btn.getAttribute('aria-checked') === 'true';
+    else if (btn.dataset.harmony) on = fieldLocked('color.accentHue') && fieldLocked('color.accentChroma') && btn.getAttribute('aria-checked') === 'true';
+    btn.classList.toggle('is-locked-choice', on);
+  });
+  $qa('.mode-card[data-scrolly-mode]', el.panel).forEach(card => card.classList.toggle('is-locked-choice', fieldLocked('motion.scrolly') && state.motion.scrolly === card.dataset.scrollyMode));
+  $qa('.three-mode-card[data-three-dim]', el.panel).forEach(card => card.classList.toggle('is-locked-choice', fieldLocked('three.dim') && state.three.dim === card.dataset.threeDim));
+  $qa('.three-place-btn[data-three-place]', el.panel).forEach(card => {
+    const slot = card.dataset.threePlace;
+    if (THREE_PLACES.includes(slot)) card.classList.toggle('is-locked-choice', fieldLocked('three.place.' + slot) && card.classList.contains('is-on'));
+  });
+  $qa('.preset-card[data-preset="type"]', el.panel).forEach(card => card.classList.toggle('is-locked-choice', fieldLocked('type.preset') && card.dataset.presetId === state.type.preset));
+  const fieldPaths = FIELD_LOCK_PATHS.filter(p => fieldLocked(p)), nf = fieldPaths.length;
+  const activePrefix = state.active === 'library' ? 'blocks.' : state.active + '.';
+  const activeField = fieldPaths.filter(p => p.indexOf(activePrefix) === 0);
+  const pill = el.locksPill;
+  if (pill) {
+    pill.textContent = nf ? `ล็อก ${nf} ค่า` : 'อิสระ';
+    pill.classList.toggle('has-locks', nf > 0);
+    pill.title = nf
+      ? `ล็อกไว้ ${nf} ตัวเลือก — Randomize/Style Pack จะข้ามค่าที่ล็อก (แตะไอคอนกุญแจหรือกดค้างที่ตัวเลือกเพื่อล็อก/ปลดล็อก)`
+      : 'ยังไม่ล็อกค่าใด — ล็อกเฉพาะตัวเลือกที่ชอบเพื่อคัดกรองส่วนที่เหลือ';
+  }
+  const note = $id('panelLockNote');
+  if (note) {
+    if (activeField.length) {
+      note.hidden = false;
+      note.innerHTML = `${icon('lock')}<span>ล็อกในหน้านี้: <b>${escapeHtml(lockPathsSummary(activeField))}</b><em> — สุ่ม/Style Pack จะคงค่าเหล่านี้</em></span><button class="panel-lockclear" type="button" data-lock-clear="all">ปลดล็อกทั้งหมด</button>`;
+    } else { note.hidden = true; note.textContent = ''; }
+  }
+  const randomTitle = 'สุ่มสไตล์จาก Life-OS แล้วลงเฉพาะค่าที่ยังไม่ล็อก — ล็อกตัวเลือกที่ชอบไว้ก่อนกดสุ่ม (คีย์ลัด R)';
+  if (el.randomBtn) el.randomBtn.title = randomTitle;
+  if (el.expandRandomBtn) el.expandRandomBtn.title = randomTitle;
 }
 function setActive(dim, focusRail) {
   if (!DIMS.includes(dim) || state.active === dim) return;
@@ -16057,6 +16297,7 @@ async function copyTextSmart(text, okMsg) {
 function runPaletteImport(value) {
   const inp = $id('paletteInput');
   const text = value != null ? value : (inp ? inp.value : '');
+  const lockSnap = captureFieldLocks();
   const res = applyPaletteImport(text);
   if (!res.ok) {
     showToast(`${res.error} — เช่น #F3F1EB, #FF3217, #080808`, 3000);
@@ -16064,6 +16305,7 @@ function runPaletteImport(value) {
     hapticTap('warning');
     return false;
   }
+  restoreFieldLocks(lockSnap);
   if (inp) inp.value = res.colors.join(', ');
   afterControlChange(true);
   renderPaletteLibrary();
@@ -16071,7 +16313,7 @@ function runPaletteImport(value) {
   kickSprings();
   requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
   hapticTap('success');
-  showToast(`ใช้พาเลตต์ ${res.count} สี · ${res.mode === 'dark' ? 'Dark' : 'Light'} · N ${res.picked.background} · A ${res.picked.accent}`, 2200);
+  showToast(`ใช้พาเลตต์ ${res.count} สี · ${state.color.mode === 'dark' ? 'Dark' : 'Light'}${Object.keys(lockSnap).length ? ' · คงค่าที่ล็อกไว้' : ''}`, 2200);
   return true;
 }
 /* Image palette: manually assign extracted clusters to Neutral / Accent seeds, or re-apply
@@ -16084,10 +16326,12 @@ function pickImagePaletteRole(role, index) {
   const picks = { neutralIndex: cur.neutralIndex, accentIndex: cur.accentIndex };
   if (role === 'neutral') picks.neutralIndex = index; else if (role === 'accent') picks.accentIndex = index; else return false;
   const next = repickImagePalette(r, picks);
+  const lockSnap = captureFieldLocks();
   const applied = applyImagePaletteState(state.color, next);
   if (!applied.ok) return false;
   data.result = next;
   state.color = applied.color;
+  restoreFieldLocks(lockSnap);
   afterControlChange(true);
   renderPaletteLibrary(); renderPaletteInputPreview();
   kickSprings(); hapticTap('selection');
@@ -16098,9 +16342,11 @@ function pickImagePaletteRole(role, index) {
 }
 function reapplyImagePalette() {
   const data = ui.imagePalette; if (!data || !data.result) return false;
+  const lockSnap = captureFieldLocks();
   const applied = applyImagePaletteState(state.color, data.result);
   if (!applied.ok) return false;
   state.color = applied.color;
+  restoreFieldLocks(lockSnap);
   afterControlChange(true);
   renderPaletteLibrary(); renderPaletteInputPreview();
   kickSprings(); hapticTap('success');
@@ -16147,8 +16393,10 @@ async function handlePaletteImageBlob(blob, name) {
     const data = cx.getImageData(0, 0, w, h).data;
     const res = extractImagePalette(data, w, h, { maxColors: 6 });
     if (!res || !res.ok) { showToast(res && res.error ? `ถอดพาเลตต์ไม่ได้ — ${res.error}` : 'ถอดพาเลตต์จากภาพนี้ไม่ได้', 2800); return false; }
+    const lockSnap = captureFieldLocks();
     const applied = applyImagePaletteState(state.color, res);
     state.color = applied.color; // keeps target, clears color preset
+    restoreFieldLocks(lockSnap);
     let thumb = ''; try { thumb = cv.toDataURL('image/jpeg', 0.8); } catch (e) { thumb = ''; }
     ui.imagePalette = { result: applied.palette || res, thumb, name: name || 'pasted-image' };
     afterControlChange(true);
@@ -16245,10 +16493,10 @@ function useStylePack(id) {
   const res = applyStylePack(id);
   if (!res.ok) {
     hapticTap('warning');
-    showToast(res.reason === 'all-design-locked'
-      ? 'ล็อกทุกมิติการออกแบบ — ปลดล็อกก่อนใช้สไตล์'
+    showToast(res.reason === 'all-locked'
+      ? 'ล็อกทุกอิลิเมนต์ไว้ — ปลดล็อกอย่างน้อย 1 ค่าก่อนใช้สไตล์'
       : 'ไม่พบชุดสไตล์นี้', 2600);
-    announce('ใช้สไตล์ไม่ได้ เพราะล็อกทุกมิติการออกแบบไว้');
+    announce('ใช้สไตล์ไม่ได้ เพราะล็อกทุกอิลิเมนต์ไว้');
     return res;
   }
   afterControlChange(true);
@@ -16262,6 +16510,10 @@ function useStylePack(id) {
 function bindPanelEvents() {
   el.panel.addEventListener('click', e => {
     if (ui.longPressFired) { ui.longPressFired = false; e.preventDefault(); e.stopPropagation(); return; }
+    const lockToggle = e.target.closest('[data-lock-toggle]');
+    if (lockToggle) { e.preventDefault(); toggleFieldLock(String(lockToggle.dataset.lockToggle || '').split(' ')); return; }
+    const lockClear = e.target.closest('[data-lock-clear]');
+    if (lockClear) { e.preventDefault(); clearFieldLocks(); return; }
     const copyHex = e.target.closest('[data-copy-hex]');
     if (copyHex) { copyTextSmart(copyHex.dataset.copyHex, `คัดลอก ${copyHex.dataset.copyHex}`); return; }
     const copyPal = e.target.closest('[data-action="copy-palette-hex"], [data-action="copy-palette-css"]');
@@ -16396,6 +16648,10 @@ function bindPanelEvents() {
     if (preset) {
       const dim = preset.dataset.preset, id = preset.dataset.presetId;
       if (dim === 'style') { useStylePack(id); return; }
+      if (dim === 'type' && fieldLocked('type.preset')) {
+        showToast('ล็อกคู่ตัวอักษรไว้ — แตะไอคอนกุญแจเพื่อปลดล็อกก่อนเลือกคู่ใหม่', 1900);
+        return;
+      }
       applyPreset(dim, id);
       afterControlChange(true);
       hapticTap('selection');
@@ -16438,8 +16694,6 @@ function bindPanelEvents() {
       requestAnimationFrame(() => { refreshScrollyLayout(true); handlePreviewScroll(); });
       return;
     }
-    const lock = e.target.closest('[data-action="toggle-lock"]');
-    if (lock) { toggleLock(state.active); return; }
   });
 
   el.panel.addEventListener('input', e => {
@@ -16499,7 +16753,7 @@ function bindPanelEvents() {
   el.panel.addEventListener('keydown', e => {
     if (e.altKey && e.key === 'Enter') {
       const hit = lockTargetForEvent(e.target);
-      if (hit) { e.preventDefault(); toggleFieldLock(hit.paths); return; }
+      if (hit) { e.preventDefault(); applyLongPressLock(hit); return; }
     }
     if (e.target && e.target.id === 'paletteInput') {
       if (e.key === 'Enter') { e.preventDefault(); runPaletteImport(); }
@@ -16521,25 +16775,27 @@ function bindPanelEvents() {
   });
 }
 
-/* ---------- Long-press (1s) on any control = lock that control ---------- */
+/* ---------- Long-press (0.8s) on any element/choice = select + lock it ---------- */
 function bindLongPressLocks() {
   if (!el.panel) return;
   let timer = 0, active = null, sx = 0, sy = 0;
   const cancel = () => { if (timer) { window.clearTimeout(timer); timer = 0; } active = null; };
   el.panel.addEventListener('pointerdown', e => {
     if (e.button != null && e.button !== 0) return;
+    cancel();
     const t = e.target;
-    if (t && t.closest && t.closest('input[type="text"], input[type="email"], input[type="search"], textarea, select')) return;
+    if (t && t.closest && t.closest('input[type="text"], input[type="email"], input[type="search"], textarea, select, [data-lock-toggle], [data-lock-clear]')) return;
     const hit = lockTargetForEvent(t); if (!hit) return;
-    cancel(); ui.longPressFired = false;
+    ui.longPressFired = false;
     active = hit; sx = e.clientX; sy = e.clientY;
     timer = window.setTimeout(() => {
       timer = 0;
       if (!active) return;
+      const h = active; active = null;
       ui.longPressFired = true;
-      toggleFieldLock(active.paths);
-      active = null;
-    }, 1000);
+      window.setTimeout(() => { ui.longPressFired = false; }, 400);
+      applyLongPressLock(h);
+    }, typeof LONG_PRESS_MS === 'number' ? LONG_PRESS_MS : 800);
   }, { passive: true });
   el.panel.addEventListener('pointermove', e => {
     if (!timer || !active) return;
@@ -16554,8 +16810,6 @@ function bindLongPressLocks() {
 /* ---------- Rail events ---------- */
 function bindRailEvents() {
   el.rail.addEventListener('click', e => {
-    const lock = e.target.closest('.rail-lock');
-    if (lock) { toggleLock(lock.dataset.lock); return; }
     const pick = e.target.closest('.rail-pick');
     if (pick) setActive(pick.dataset.dim, false);
   });
@@ -16872,50 +17126,38 @@ function shakeRandomBtn() {
     window.setTimeout(() => b.classList.remove('is-shake'), 420);
   });
 }
-/* Randomize — locks are absolute:
-   - Styles unlocked → pick a different Style Pack and apply only to UNLOCKED design channels.
-   - Styles locked   → never apply a new pack and never overwrite values that still follow the
-                        referenced pack; only custom deviations (channels changed by hand) that
-                        are unlocked get re-rolled. If everything still follows the locked
-                        style, nothing happens (guard toast) — so locking Styles never wipes the look. */
+/* Randomize — element-level lock filtering.
+   Every locked element/choice keeps its exact value; all unlocked elements are re-rolled
+   from a newly chosen Style Pack. No whole-channel locks exist.
+   Keep pressing Randomize to sample different packs until the unlocked parts look right,
+   then lock the next element you like and continue filtering the rest. */
 function randomize() {
-  const total = DIMS.length;
-  const designUnlocked = STYLE_CHANNELS.filter(d => !state.locks[d]);
-  const styleLocked = state.locks.style || fieldLocked('style.preset');
-  const anyUnlocked = !styleLocked || designUnlocked.length > 0;
-  if (!anyUnlocked) {
-    showToast(`ล็อกครบ ${total} มิติ — ปลดล็อกก่อนสุ่ม`, 2200);
+  const unlocked = packWritableUnlockedPaths();
+  if (!unlocked.length) {
+    showToast('ล็อกทุกอิลิเมนต์แล้ว — ปลดล็อกอย่างน้อย 1 ค่าก่อนสุ่ม', 2400);
     shakeRandomBtn();
     return false;
   }
-  if (!styleLocked) {
-    if (!designUnlocked.length) {
-      showToast('ล็อกทุกมิติการออกแบบ — ปลดล็อก 1 มิติ หรือล็อก Styles', 2600);
-      shakeRandomBtn();
-      return false;
-    }
-    const chosenStyle = pickOne(STYLE_PACKS.filter(p => p.id !== state.style.preset));
-    const targetSig = styleTargetSignature(chosenStyle);
-    applyStyleMappingTo(state, chosenStyle, designUnlocked, true); // locked channels + locked controls stay untouched
-    state.style = { preset: chosenStyle.id, signature: targetSig };
-  } else {
-    const refPack = stylePack(state.style.preset);
-    let targets, protectedCount = 0;
-    if (refPack) {
-      targets = designUnlocked.filter(ch => !channelMatchesPack(refPack, ch));
-      protectedCount = designUnlocked.length - targets.length;
-      if (!targets.length) {
-        showToast(protectedCount ? 'Styles ถูกล็อก — ค่าตรงสไตล์ถูกป้องกันไว้ทั้งหมด' : 'Styles ถูกล็อก — ไม่มีมิติให้สุ่ม', 2600);
-        shakeRandomBtn();
-        return false;
-      }
-    } else {
-      targets = designUnlocked.slice();
-    }
-    const before = JSON.stringify(state);
-    targets.forEach(d => randomizeDim(d));
-    if (JSON.stringify(state) === before) targets.forEach(d => randomizeDim(d));
+  const lockedSnap = captureFieldLocks();
+  const beforeVals = {};
+  unlocked.forEach(p => { beforeVals[p] = JSON.stringify(getPath(p)); });
+  const prior = deepClone(state);
+  const pool = STYLE_PACKS.filter(p => p.id !== state.style.preset);
+  let chosen = null;
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const cand = pickOne(pool);
+    applyStyleMappingTo(state, cand, STYLE_CHANNELS, true); // skips locked fields once more
+    restoreFieldLocks(lockedSnap);                        // virtual 3D slot locks + exact values
+    clampTypeState();
+    if (unlocked.some(p => JSON.stringify(getPath(p)) !== beforeVals[p])) { chosen = cand; break; }
   }
+  if (!chosen) {
+    state = prior;
+    showToast('สุ่มแล้วยังไม่ได้ค่าใหม่ — ปลดล็อกเพิ่มอีก 1 ค่าแล้วลองใหม่', 2400);
+    shakeRandomBtn();
+    return false;
+  }
+  state.style = { preset: chosen.id, signature: styleTargetSignature(chosen) };
   pushHistory(); // remember this random result (last 10, persisted)
 
   const rbtns = randomButtons();
@@ -17218,7 +17460,6 @@ function restoreHistory(id) {
   try { restored = sanitizeState(deepClone(arr[idx].state)); } catch (e) { restored = null; }
   if (!restored) { showToast('ประวัติรายการนี้อ่านไม่ได้', 2000); return false; }
   // guardrails + shell prefs stay as the user left them
-  restored.locks = deepClone(state.locks);
   restored.fieldLocks = deepClone(state.fieldLocks);
   restored.active = DIMS.includes(state.active) ? state.active : restored.active;
   restored.viewport = state.viewport;
