@@ -236,14 +236,6 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 .custom-badge { display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border: 1px solid var(--u-line-strong); border-radius: 5px; color: var(--u-muted); font-family: "Noto Sans Thai", "Bricolage Grotesque", sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .panel-title { margin: 9px 0 0; color: var(--u-text); font-family: "Bricolage Grotesque", "Noto Sans Thai", sans-serif; font-size: 1.82rem; font-weight: 700; letter-spacing: -0.042em; line-height: 1.03; font-variation-settings: "wdth" 94, "opsz" 32; text-wrap: balance; }
 .panel-sub { margin: 7px 0 0; color: var(--u-muted); font-size: 0.79rem; line-height: 1.45; }
-.rand-mode-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-.rand-mode-label { color: var(--u-muted); font-family: var(--u-mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.05em; line-height: 1.3; text-transform: uppercase; }
-.rand-mode { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--u-line); border-radius: 9px; background: var(--u-panel); }
-.rand-mode-btn { min-height: 28px; padding: 0 9px; border: 0; border-radius: 7px; background: transparent; color: var(--u-muted); font-family: var(--u-font); font-size: 0.66rem; font-weight: 500; line-height: 1; white-space: nowrap; transition: background-color 0.16s, color 0.16s; }
-.rand-mode-btn:hover { background: var(--u-panel-2); color: var(--u-text); }
-.rand-mode-btn[aria-checked="true"], .rand-mode-btn.is-on { background: var(--u-accent); color: var(--u-accent-ink); font-weight: 600; }
-.rand-mode-btn:focus-visible { outline: 2px solid var(--u-accent); outline-offset: 1px; }
-.rand-mode-note { margin: 5px 0 0; color: var(--u-faint); font-size: 0.6rem; line-height: 1.42; }
 .panel-locknote { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 5px 6px; margin: 8px 0 0; padding: 6px 9px; border: 1px solid rgba(245, 196, 81, 0.3); border-radius: 8px; background: rgba(245, 196, 81, 0.07); color: var(--u-muted); font-size: 0.65rem; line-height: 1.45; }
 .panel-locknote .ico { flex: none; width: 12px; height: 12px; margin-top: 2px; color: var(--u-accent); }
 .panel-locknote b { color: var(--u-accent); font-weight: 600; }
@@ -715,6 +707,40 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 
 .hist-overlay:not([hidden]) ~ .toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 
+/* ---------- Randomize mode chooser (long-press the shuffle button) ---------- */
+.rand-overlay:not([hidden]) ~ .toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+.rand-overlay { position: fixed; inset: 0; z-index: 245; display: flex; align-items: flex-end; justify-content: center; }
+.rand-backdrop { position: absolute; inset: 0; background: rgba(5, 12, 16, 0.72); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.rand-sheet { position: relative; display: flex; flex-direction: column; gap: 11px; width: min(100%, 520px); max-height: min(82dvh, 620px); margin: 0 12px 18px; padding: 14px; border: 1px solid var(--u-line-strong); border-radius: 18px; background: var(--u-panel); color: var(--u-text); box-shadow: 0 26px 70px -20px rgba(0, 0, 0, 0.85); overflow-y: auto; animation: histRise 0.24s var(--u-ease); }
+.rand-sheet:focus { outline: none; }
+.rand-sheet:focus-visible { outline: 2px solid var(--u-focus); outline-offset: 2px; }
+.rand-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.rand-head-copy { min-width: 0; }
+.rand-kicker { margin: 0; color: var(--u-accent); font-family: var(--u-mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.07em; line-height: 1.4; text-transform: uppercase; }
+.rand-sheet h2 { margin: 4px 0 0; font-family: "Bricolage Grotesque", "Noto Sans Thai", sans-serif; font-size: 1.34rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; }
+.rand-sub { margin: 5px 0 0; color: var(--u-muted); font-size: 0.7rem; line-height: 1.5; }
+.rand-close { flex: none; }
+.rand-options { display: flex; flex-direction: column; gap: 7px; }
+.rand-opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 11px; border: 1px solid var(--u-line); border-radius: 12px; background: var(--u-panel-2); color: var(--u-text); text-align: left; transition: border-color 0.16s, background-color 0.16s; }
+.rand-opt:hover { border-color: var(--u-accent); background: var(--u-panel-3); }
+.rand-opt[aria-checked="true"] { border-color: var(--u-accent); background: rgba(245, 196, 81, 0.1); box-shadow: inset 0 0 0 1px var(--u-accent); }
+.rand-opt-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--u-line); border-radius: 9px; background: var(--u-bg); color: var(--u-accent); }
+.rand-opt-ico .ico { width: 17px; height: 17px; }
+.rand-opt-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rand-opt-copy strong { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; font-weight: 600; line-height: 1.3; }
+.rand-opt-copy strong em { padding: 1px 5px; border: 1px solid rgba(245, 196, 81, 0.4); border-radius: 5px; color: var(--u-accent); font-family: var(--u-mono); font-size: 0.5rem; font-style: normal; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.rand-opt-copy span { color: var(--u-muted); font-size: 0.66rem; line-height: 1.45; }
+.rand-opt-check { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; color: var(--u-accent); opacity: 0; }
+.rand-opt-check .ico { width: 15px; height: 15px; stroke-width: 2.6; }
+.rand-opt[aria-checked="true"] .rand-opt-check { opacity: 1; }
+.rand-foot { margin: 0; padding-top: 9px; border-top: 1px solid var(--u-line); color: var(--u-muted); font-size: 0.63rem; line-height: 1.55; }
+#randomBtn, .stage-random { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+@media (max-width: 720px) {
+  .rand-sheet { width: 100%; margin: 0; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 18px 18px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .rand-overlay:not([hidden]) ~ .toast { bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+}
+
+
 /* ---------- Random history (topbar button + bottom sheet) ---------- */
 .hist-btn { position: relative; }
 .hist-btn.has-history { border-color: rgba(245, 196, 81, 0.45); color: var(--u-accent); }
@@ -847,7 +873,6 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 .live-label { color: var(--u-text); font-family: var(--u-mono); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; line-height: 1; white-space: nowrap; }
 .stage-sum { padding-left: 10px; border-left: 1px solid var(--u-line-strong); color: var(--u-muted); font-family: var(--u-mono); font-size: 0.62rem; line-height: 1.2; letter-spacing: 0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stage-tools { flex: none; display: flex; align-items: center; gap: 8px; }
-.vp-switch { display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--u-line); border-radius: 999px; background: var(--u-panel); }
 .vp-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--u-muted); font-family: var(--u-mono); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; transition: background-color 0.16s, color 0.16s; }
 .vp-btn .ico { width: 15px; height: 15px; }
 .vp-btn:hover { background: var(--u-panel-2); color: var(--u-text); }
@@ -884,8 +909,6 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 .pv-shell::after { content: ""; position: absolute; inset: 0; z-index: 60; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 2px var(--u-accent); opacity: 0; }
 .stage.is-shuffling .pv-shell::after { animation: shellFlash 0.55s var(--u-ease); }
 @keyframes shellFlash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
-.pv-shell[data-viewport="mobile"] { max-width: 390px; }
-.pv-shell[data-viewport="tablet"] { max-width: 768px; }
 
 /* Expanded preview */
 .app.is-expanded .stage { position: fixed; inset: 0; z-index: 90; padding: 12px 16px 16px; background-color: var(--u-bg); background-image: radial-gradient(rgba(243, 238, 226, 0.085) 1px, transparent 1.2px); }
@@ -991,7 +1014,6 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
   .stage-sum { display: none; }
   .stage-tools { gap: 6px; }
   .vp-btn { min-width: 34px; height: 27px; padding: 0 8px; }
-  .vp-btn[data-viewport="auto"] { min-width: 40px; font-size: 0.56rem; }
   .expand-btn { width: 33px; height: 33px; border-radius: 9px; }
   .stage-random { min-height: 33px; padding: 0 10px; font-size: 0.74rem; border-radius: 9px; gap: 5px; }
   .stage-random .ico { width: 14px; height: 14px; }
@@ -1074,7 +1096,6 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 @media (max-width: 344px) {
   .brand-name { font-size: 1.06rem; }
   .btn { padding: 0 8px; font-size: 0.72rem; }
-  .vp-btn[data-viewport="auto"] { padding: 0 6px; min-width: 34px; }
 }
 
 @media (max-width: 400px) {
@@ -1121,7 +1142,7 @@ html.in-miniapp .panel, html.in-miniapp .pv-scroller { -webkit-overflow-scrollin
 
 /* Reduced motion for shell */
 @media (prefers-reduced-motion: reduce) {
-  .live-dot, #randomBtn.is-spinning .btn-ico, .stage.is-shuffling .pv-shell::after, .export-dialog { animation: none !important; }
+  .live-dot, #randomBtn.is-spinning .btn-ico, .stage.is-shuffling .pv-shell::after, .export-dialog, .rand-sheet { animation: none !important; }
   .btn, .icon-btn, .preset-card, .rail-pick, .mode-card, .toast, .switch-ui::after, .pv-shell, .export-tab, .field-lock { transition: none !important; }
 }
 .app[data-reduced-motion="true"] .live-dot { animation: none; }
@@ -2689,7 +2710,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
         <span data-ico="history"></span>
         <span class="hist-badge" id="histCount" hidden>0</span>
       </button>
-      <button class="btn btn-accent" id="randomBtn" type="button" title="สุ่มจับคู่ข้ามมิติ / ตาม Style Pack (คีย์ลัด R)">
+      <button class="btn btn-accent" id="randomBtn" type="button" aria-haspopup="dialog" aria-label="สุ่มดีไซน์ใหม่ — กดค้างเพื่อเลือกโหมดการสุ่ม" title="แตะเพื่อสุ่ม (โหมดแยกทุกโมดูล) · กดค้างเพื่อเลือกโหมด Style Pack / โมดูล (คีย์ลัด R · Shift+R)">
         <span class="btn-ico" id="randomIco" data-ico="shuffle"></span>
         <span class="lbl-full">Randomize</span><span class="lbl-short">สุ่ม</span>
         <kbd class="kbd" aria-hidden="true">R</kbd>
@@ -2715,15 +2736,10 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
         <span class="stage-sum" id="stageSummary">Editorial Split · Light · AAA</span>
       </div>
       <div class="stage-tools">
-        <div class="vp-switch" role="group" aria-label="ความกว้างของพรีวิว">
-          <button class="vp-btn is-active" type="button" data-viewport="auto" aria-pressed="true" title="พอดีพื้นที่ (Auto)" aria-label="พรีวิวพอดีพื้นที่">Auto</button>
-          <button class="vp-btn" type="button" data-viewport="tablet" aria-pressed="false" title="แท็บเล็ต 768px" aria-label="พรีวิวความกว้างแท็บเล็ต 768 พิกเซล"><span data-ico="tablet"></span></button>
-          <button class="vp-btn" type="button" data-viewport="mobile" aria-pressed="false" title="มือถือ 390px" aria-label="พรีวิวความกว้างมือถือ 390 พิกเซล"><span data-ico="phone"></span></button>
-        </div>
         <button class="vp-btn stage-tour-btn" id="tourBtn" type="button" aria-pressed="false" aria-label="เริ่มโหมดทัวร์ชมพรีวิว" title="Tour — เลื่อนชมทีละส่วนแบบช้า ๆ อัตโนมัติ">
           <span class="tour-ico" data-ico="tour"></span><span class="stage-tour-label">Tour</span>
         </button>
-        <button class="btn btn-accent stage-random" id="expandRandomBtn" type="button" aria-label="สุ่มดีไซน์ใหม่ (คีย์ลัด R)" title="สุ่มใหม่ — ล็อกตัวเลือกที่ชอบไว้ก่อนได้ (คีย์ลัด R)">
+        <button class="btn btn-accent stage-random" id="expandRandomBtn" type="button" aria-label="สุ่มดีไซน์ใหม่ — กดค้างเพื่อเลือกโหมดการสุ่ม (คีย์ลัด R)" title="แตะเพื่อสุ่ม · กดค้างเพื่อเลือกโหมด Style Pack / โมดูล (คีย์ลัด R · Shift+R)">
           <span class="btn-ico" data-ico="shuffle"></span>
           <span class="stage-random-label">สุ่ม</span>
         </button>
@@ -4421,6 +4437,34 @@ const stop = entry - wick;</code></pre>
       <span class="hist-saved" id="histSaved">บันทึกอัตโนมัติในเครื่อง · 10 ล่าสุด</span>
       <button class="btn-mini hist-clear" id="histClear" type="button">ล้างประวัติ</button>
     </footer>
+  </section>
+</div>
+
+<!-- ============ RANDOMIZE MODE CHOOSER (long-press the shuffle button) ============ -->
+<div class="rand-overlay" id="randModeOverlay" hidden>
+  <div class="rand-backdrop" data-rand-close></div>
+  <section class="rand-sheet" id="randModeSheet" role="dialog" aria-modal="true" aria-labelledby="randModeTitle" aria-describedby="randModeSub" tabindex="-1">
+    <header class="rand-head">
+      <div class="rand-head-copy">
+        <p class="rand-kicker">Randomize mode · long-press</p>
+        <h2 id="randModeTitle">โหมดการสุ่ม</h2>
+        <p class="rand-sub" id="randModeSub">แตะปุ่มสุ่มเพื่อสุ่มทันที · กดค้างที่ปุ่มสุ่มเพื่อเปิดหน้านี้</p>
+      </div>
+      <button class="icon-btn rand-close" id="randModeClose" type="button" aria-label="ปิดเลือกโหมด" title="ปิด (Esc)"><span data-ico="close"></span></button>
+    </header>
+    <div class="rand-options" role="radiogroup" aria-label="เลือกโหมดการสุ่ม">
+      <button class="rand-opt" type="button" role="radio" data-rand-mode-option="modules" aria-checked="true">
+        <span class="rand-opt-ico" data-ico="blocks"></span>
+        <span class="rand-opt-copy"><strong>แยกทุกโมดูล <em>ค่าเริ่มต้น</em></strong><span>Type · Color · Components · Motion · Layout · Library · 3D สุ่มอิสระจากกัน แล้วคงค่าที่ล็อกไว้</span></span>
+        <span class="rand-opt-check" data-ico="check"></span>
+      </button>
+      <button class="rand-opt" type="button" role="radio" data-rand-mode-option="style" aria-checked="false">
+        <span class="rand-opt-ico" data-ico="style"></span>
+        <span class="rand-opt-copy"><strong>Style Pack</strong><span>สุ่ม 1 ชุดจาก 131 Style Packs แล้วลงทุกอิลิเมนต์ที่ไม่ได้ล็อก</span></span>
+        <span class="rand-opt-check" data-ico="check"></span>
+      </button>
+    </div>
+    <p class="rand-foot" id="randModeNote">สุ่มแยกอิสระทุกโมดูล: Type · Color · Components · Motion · Layout · Library · 3D — ค่าที่ล็อกไว้จะคงเดิม</p>
   </section>
 </div>
 
@@ -13397,7 +13441,7 @@ const RAND_MODE_KEY = 'selector-ds-rand-mode-v1';
 let state = loadState();
 let el = {};
 const ui = {
-  pv: null, previewReady: false, springs: null, cards: [], stepEls: [], dots: [], randMode: 'style',
+  pv: null, previewReady: false, springs: null, cards: [], stepEls: [], dots: [], randMode: 'modules', randModeOpen: false, randModeReturnFocus: null,
   atlasFamily: 'all', guideCat: 'all', compGroup: 'all', paletteCat: 'all', atlasShowAll: false, compShowAll: false, imagePalette: null, imageBusy: false,
   styleQuery: '', styleFamily: 'all', styleShowAll: false,
   pay: { open: false, stage: 'form', plan: 'practitioner', billing: 'one-time', receipt: null }, payTimer: 0, payToastTimer: 0, payToken: 0, payReturnFocus: null, checkoutBound: false, threeEphemeralFiles: new Map(), threeParseCache: new Map(), threeFileBusy: false, threeUploadSlot: 'hero', morphSeq: 0, morphTimer: 0, morphRaf: 0, morphAnims: [], longPressFired: false, auto: { on: false, interval: 2, timer: 0 }, history: [], historyOpen: false, historyLastFocus: null, morphOrigins: [], panelH: 0, panelDrag: null,
@@ -13409,7 +13453,7 @@ const ui = {
   twoDRaf: 0, twoDLast: 0,
   tour: { active: false, index: 0, stops: [], playing: false, timer: 0, raf: 0, anim: false, internalUntil: 0 }
 };
-try { if (localStorage.getItem(RAND_MODE_KEY) === 'modules') ui.randMode = 'modules'; } catch (e) {}
+try { if (localStorage.getItem(RAND_MODE_KEY) === 'style') ui.randMode = 'style'; } catch (e) {}
 
 /* ---------- Small helpers ---------- */
 const $id = id => document.getElementById(id);
@@ -13525,7 +13569,6 @@ function sanitizeState(s) {
       const b = s.blocks;
       base.three = { place: _threePlaces(b.three), dim: b.threeDim === '2d' ? '2d' : '3d', look: ['hybrid', 'vector', 'solid'].includes(b.threeLook) ? b.threeLook : 'hybrid', input: ['auto', 'tilt', 'gyro', 'both'].includes(b.threeInput) ? b.threeInput : 'tilt', models: Object.assign({}, THREE_MODEL_DEFAULT), files: [] };
     }
-  if (['auto', 'tablet', 'mobile'].includes(s.viewport)) base.viewport = s.viewport;
   } catch (e) { /* corrupt snapshot — fall back to defaults */ }
   return base;
 }
@@ -13832,23 +13875,53 @@ function randModeNote() {
     : 'สุ่มจาก Style Pack 1 ชุด (131 ชุด) แล้วลงทุกอิลิเมนต์ที่ไม่ได้ล็อก — กดซ้ำเพื่อสุ่มชุดใหม่';
 }
 function randModeTitle() {
+  const how = ' · กดค้างที่ปุ่มสุ่มเพื่อเปลี่ยนโหมด (Shift+R)';
   return ui.randMode === 'modules'
-    ? 'โหมดแยกทุกโมดูล — สุ่ม Type, Color, Components, Motion, Layout, Library และ 3D อิสระจากกัน โดยคงค่าที่ล็อกไว้ (คีย์ลัด R)'
-    : 'โหมด Style Pack — สุ่มสไตล์จาก Life-OS ทั้งชุด แล้วลงเฉพาะอิลิเมนต์ที่ยังไม่ล็อก (คีย์ลัด R)';
+    ? 'โหมดแยกทุกโมดูล (ค่าเริ่มต้น) — แตะเพื่อสุ่ม Type · Color · Components · Motion · Layout · Library · 3D อิสระจากกัน โดยคงค่าที่ล็อกไว้ (คีย์ลัด R)' + how
+    : 'โหมด Style Pack — แตะเพื่อสุ่ม 1 ชุดจาก 131 ชุด แล้วลงเฉพาะอิลิเมนต์ที่ยังไม่ล็อก (คีย์ลัด R)' + how;
 }
 function syncRandModeUI() {
-  if (el.panel) {
-    $qa('[data-rand-mode]', el.panel).forEach(btn => {
-      const on = btn.dataset.randMode === ui.randMode;
-      btn.setAttribute('aria-checked', String(on));
-      btn.classList.toggle('is-on', on);
-      btn.tabIndex = on ? 0 : -1;
-    });
-    const note = $id('randModeNote'); if (note) note.textContent = randModeNote();
-  }
+  $qa('[data-rand-mode-option]').forEach(btn => {
+    const on = btn.dataset.randModeOption === ui.randMode;
+    btn.setAttribute('aria-checked', String(on));
+    btn.classList.toggle('is-on', on);
+    btn.tabIndex = on ? 0 : -1;
+  });
+  const note = $id('randModeNote'); if (note) note.textContent = randModeNote();
   const t = randModeTitle();
   if (el.randomBtn) el.randomBtn.title = t;
   if (el.expandRandomBtn) el.expandRandomBtn.title = t;
+}
+function trapRandModeFocus(e) {
+  if (e.key !== 'Tab' || !el.randModeSheet) return;
+  const f = $qa('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])', el.randModeSheet).filter(n => n.offsetParent !== null && !n.hidden);
+  if (!f.length) { e.preventDefault(); el.randModeSheet.focus(); return; }
+  const first = f[0], last = f[f.length - 1], a = document.activeElement;
+  if (a === el.randModeSheet) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+  if (e.shiftKey) { if (a === first || !el.randModeSheet.contains(a)) { e.preventDefault(); last.focus(); } }
+  else if (a === last || !el.randModeSheet.contains(a)) { e.preventDefault(); first.focus(); }
+}
+function openRandModeSheet(trigger) {
+  if (!el.randModeOverlay || ui.randModeOpen || ui.exportOpen || ui.historyOpen) return;
+  ui.randModeOpen = true;
+  ui.randModeReturnFocus = trigger || document.activeElement || el.randomBtn;
+  syncRandModeUI();
+  el.randModeOverlay.hidden = false;
+  el.app.inert = true; el.app.setAttribute('inert', '');
+  const act = $q('[data-rand-mode-option][aria-checked="true"]', el.randModeSheet) || el.randModeSheet;
+  try { act.focus({ preventScroll: true }); } catch (e) { try { act.focus(); } catch (err) {} }
+  hapticTap('light');
+}
+function closeRandModeSheet(restoreFocus = true) {
+  if (!ui.randModeOpen) return;
+  ui.randModeOpen = false;
+  if (el.randModeOverlay) el.randModeOverlay.hidden = true;
+  if (!ui.exportOpen && !ui.historyOpen) { el.app.inert = false; el.app.removeAttribute('inert'); }
+  if (restoreFocus) {
+    const back = (ui.randModeReturnFocus && document.contains(ui.randModeReturnFocus)) ? ui.randModeReturnFocus : el.randomBtn;
+    if (back && typeof back.focus === 'function') { try { back.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  ui.randModeReturnFocus = null;
 }
 function setRandMode(mode, opts) {
   if (mode !== 'style' && mode !== 'modules') return false;
@@ -13897,15 +13970,7 @@ function panelHead() {
     </div>
     <h2 class="panel-title" id="panelTitle">${m.title}</h2>
     <p class="panel-sub">${m.th}</p>
-    <div class="rand-mode-row">
-      <span class="rand-mode-label" id="randModeLabel">โหมดสุ่ม</span>
-      <div class="rand-mode" role="radiogroup" aria-labelledby="randModeLabel">
-        <button class="rand-mode-btn" type="button" role="radio" data-rand-mode="style" aria-checked="${ui.randMode === 'style'}" tabindex="${ui.randMode === 'style' ? 0 : -1}">Style Pack</button>
-        <button class="rand-mode-btn" type="button" role="radio" data-rand-mode="modules" aria-checked="${ui.randMode === 'modules'}" tabindex="${ui.randMode === 'modules' ? 0 : -1}">แยกทุกโมดูล</button>
-      </div>
-    </div>
-    <p class="rand-mode-note" id="randModeNote">${randModeNote()}</p>
-    <p class="panel-holdhint">ล็อกได้ทีละอิลิเมนต์/ตัวเลือก: แตะไอคอนกุญแจข้างตัวเลือกนั้น หรือกดค้าง 0.8 วิที่ตัวเลือก (Alt+Enter) — สุ่ม/Style Pack จะข้ามเฉพาะค่าที่ล็อก ค่าอื่นในหัวข้อเดียวกันยังเปลี่ยนได้</p>
+    <p class="panel-holdhint">ล็อกได้ทีละอิลิเมนต์/ตัวเลือก: แตะไอคอนกุญแจข้างตัวเลือกนั้น หรือกดค้าง 0.8 วิที่ตัวเลือก (Alt+Enter) — สุ่ม/Style Pack จะข้ามเฉพาะค่าที่ล็อก · กดค้างที่ปุ่มสุ่มเพื่อเลือกโหมด</p>
     <p class="panel-locknote" id="panelLockNote" hidden></p>
   </header>`;
 }
@@ -15255,7 +15320,7 @@ function applyPreview(pv) {
   f.dataset.threeInput = t3.input || 'tilt';
   fitHeroHeadline();
   el.app.dataset.reducedMotion = state.motion.reduced ? 'true' : 'false';
-  el.pvShell.dataset.viewport = state.viewport;
+  el.pvShell.dataset.viewport = 'auto';
   if (el.pvColumns && el.pvColumns.childElementCount !== pv.layout.cols) el.pvColumns.innerHTML = '<i></i>'.repeat(pv.layout.cols);
   if (ui.previewReady) syncThree(pv);
   if (ui.tour && ui.tour.active && typeof tourRefreshStops === 'function') {
@@ -17794,13 +17859,8 @@ function setActive(dim, focusRail) {
   if (focusRail) { const pick = $q(`.rail-pick[data-dim="${dim}"]`, el.rail); if (pick) pick.focus(); }
 }
 function syncViewportUI() {
-  if (!el.vpBtns) return;
-  el.vpBtns.forEach(btn => {
-    const on = btn.dataset.viewport === state.viewport;
-    btn.classList.toggle('is-active', on);
-    btn.setAttribute('aria-pressed', String(on));
-  });
-  if (el.pvShell) el.pvShell.dataset.viewport = state.viewport;
+  state.viewport = 'auto';
+  if (el.pvShell) el.pvShell.dataset.viewport = 'auto';
 }
 
 
@@ -18051,8 +18111,6 @@ function useStylePack(id) {
 function bindPanelEvents() {
   el.panel.addEventListener('click', e => {
     if (ui.longPressFired) { ui.longPressFired = false; e.preventDefault(); e.stopPropagation(); return; }
-    const randModeBtn = e.target.closest('[data-rand-mode]');
-    if (randModeBtn) { e.preventDefault(); setRandMode(randModeBtn.dataset.randMode); return; }
     const lockToggle = e.target.closest('[data-lock-toggle]');
     if (lockToggle) { e.preventDefault(); toggleFieldLock(String(lockToggle.dataset.lockToggle || '').split(' ')); return; }
     const lockClear = e.target.closest('[data-lock-clear]');
@@ -18302,21 +18360,6 @@ function bindPanelEvents() {
       if (e.key === 'Enter') { e.preventDefault(); runPaletteImport(); }
       return;
     }
-    const randModeBtn = e.target.closest('.rand-mode-btn');
-    if (randModeBtn) {
-      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
-      const group = randModeBtn.closest('.rand-mode'); if (!group) return;
-      const btns = $qa('.rand-mode-btn', group), cur = btns.indexOf(randModeBtn);
-      let next = cur;
-      if (e.key === 'Home') next = 0;
-      else if (e.key === 'End') next = btns.length - 1;
-      else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (cur + 1) % btns.length;
-      else next = (cur - 1 + btns.length) % btns.length;
-      e.preventDefault();
-      const target = btns[next];
-      if (target) { target.focus(); if (target !== randModeBtn) target.click(); }
-      return;
-    }
     const seg = e.target.closest('.seg-btn');
     if (!seg) return;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
@@ -18387,17 +18430,8 @@ function bindRailEvents() {
   });
 }
 
-/* ---------- Viewport & fullscreen preview ---------- */
+/* ---------- Fullscreen preview (viewport is always Auto) ---------- */
 function bindStageEvents() {
-  el.vpBtns.forEach(btn => btn.addEventListener('click', () => {
-    if (state.viewport === btn.dataset.viewport) return;
-    state.viewport = btn.dataset.viewport;
-    syncViewportUI(); saveState();
-    requestAnimationFrame(() => { refreshScrollyLayout(false); handlePreviewScroll(); });
-    window.clearTimeout(ui.vpTimer);
-    ui.vpTimer = window.setTimeout(() => { refreshScrollyLayout(true); handlePreviewScroll(); if (ui.tour.active) { tourRefreshStops(); tourGo(ui.tour.index, false); } }, 480);
-    announce(`ความกว้างพรีวิว: ${state.viewport === 'auto' ? 'พอดีพื้นที่' : state.viewport === 'tablet' ? 'แท็บเล็ต 768 พิกเซล' : 'มือถือ 390 พิกเซล'}`);
-  }));
   el.expandBtn.addEventListener('click', () => setExpanded(!ui.expanded));
 }
 function setExpanded(on) {
@@ -18788,7 +18822,7 @@ function autoSchedule() {
 function autoTick() {
   ui.auto.timer = 0;
   if (!ui.auto.on) return;
-  if (ui.exportOpen || (ui.pay && ui.pay.open) || ui.historyOpen) { autoSchedule(); return; }
+  if (ui.exportOpen || (ui.pay && ui.pay.open) || ui.historyOpen || ui.randModeOpen) { autoSchedule(); return; }
   const ok = randomize();
   if (!ok) { autoStop(true); return; }
   autoSchedule();
@@ -19004,6 +19038,7 @@ function trapHistFocus(e) {
 }
 function openHistory() {
   if (ui.historyOpen || ui.exportOpen || !el.histOverlay) return;
+  if (ui.randModeOpen) closeRandModeSheet(false);
   if (ui.tour.active) tourStop(true);
   ui.historyLastFocus = (document.activeElement && document.activeElement !== document.body) ? document.activeElement : el.histBtn;
   ui.historyOpen = true;
@@ -19078,7 +19113,9 @@ function bindHistoryEvents() {
 /* ---------- Reset (QA / SelectorApp API only — no reset button in the UI) ---------- */
 function resetAll() {
   autoStop(true);
-  ui.randMode = 'style';
+  if (ui.randModeOpen) closeRandModeSheet(false);
+  ui.randMode = 'modules';
+  ui.randLongFired = false;
   try { localStorage.removeItem(RAND_MODE_KEY); } catch (e) {}
   ui.auto.interval = 2; syncAutoUI();
   if (ui.tour.active) tourStop(true);
@@ -19130,6 +19167,7 @@ function resetCopyBtn() {
 }
 function openExport() {
   if (ui.exportOpen) return;
+  if (ui.randModeOpen) closeRandModeSheet(false);
   if (ui.historyOpen) closeHistory(false);
   ui.exportFiles = buildExportFiles();
   ui.exportLastFocus = (document.activeElement && document.activeElement !== document.body && document.activeElement.focus) ? document.activeElement : el.exportBtn;
@@ -19432,15 +19470,70 @@ function bindPanelResize() {
   }
 }
 
+/* ---------- Randomize button: tap = randomize, long-press = choose mode ---------- */
+function bindRandomModeLongPress() {
+  const btns = randomButtons();
+  const LONG = 650;
+  btns.forEach(btn => {
+    let timer = 0, sx = 0, sy = 0;
+    const cancel = () => { if (timer) { window.clearTimeout(timer); timer = 0; } };
+    btn.addEventListener('pointerdown', e => {
+      if (e.button != null && e.button !== 0) return;
+      cancel(); ui.randLongFired = false;
+      sx = e.clientX; sy = e.clientY;
+      timer = window.setTimeout(() => {
+        timer = 0; ui.randLongFired = true;
+        window.setTimeout(() => { ui.randLongFired = false; }, 500);
+        openRandModeSheet(btn);
+      }, LONG);
+    }, { passive: true });
+    btn.addEventListener('pointermove', e => {
+      if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) cancel();
+    }, { passive: true });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => btn.addEventListener(ev, cancel, { passive: true }));
+    btn.addEventListener('contextmenu', e => { if (timer || ui.randLongFired) e.preventDefault(); });
+    btn.addEventListener('click', e => {
+      if (ui.randLongFired) { ui.randLongFired = false; e.preventDefault(); e.stopPropagation(); return; }
+      randomize();
+    });
+  });
+}
+function bindRandModeEvents() {
+  if (!el.randModeOverlay) return;
+  el.randModeOverlay.addEventListener('click', e => {
+    if (e.target.closest('[data-rand-close]') || e.target === el.randModeOverlay) { closeRandModeSheet(); return; }
+    const opt = e.target.closest('[data-rand-mode-option]');
+    if (opt) { setRandMode(opt.dataset.randModeOption); closeRandModeSheet(); }
+  });
+  if (el.randModeClose) el.randModeClose.addEventListener('click', () => closeRandModeSheet());
+  if (el.randModeSheet) el.randModeSheet.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeRandModeSheet(); return; }
+    if (e.key === 'Tab') { e.stopPropagation(); trapRandModeFocus(e); return; }
+    const opt = e.target.closest('[data-rand-mode-option]');
+    if (opt && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) {
+      const opts = $qa('[data-rand-mode-option]', el.randModeSheet), cur = opts.indexOf(opt);
+      let next = cur;
+      if (e.key === 'Home') next = 0; else if (e.key === 'End') next = opts.length - 1;
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (cur + 1) % opts.length;
+      else next = (cur - 1 + opts.length) % opts.length;
+      e.preventDefault();
+      if (opts[next]) { opts[next].focus(); setRandMode(opts[next].dataset.randModeOption); }
+    }
+  });
+}
+
 /* ---------- Global keys & top bar ---------- */
 function bindGlobalEvents() {
-  el.randomBtn.addEventListener('click', randomize);
-  if (el.expandRandomBtn) el.expandRandomBtn.addEventListener('click', randomize);
   if (el.autoBtn) el.autoBtn.addEventListener('click', autoToggle);
   if (el.autoIntBtn) el.autoIntBtn.addEventListener('click', autoCycleInterval);
   el.exportBtn.addEventListener('click', openExport);
   document.addEventListener('paste', e => { palettePasteImage(e); });
   document.addEventListener('keydown', e => {
+    if (ui.randModeOpen) {
+      if (e.key === 'Escape') { e.preventDefault(); closeRandModeSheet(); }
+      else if (e.key === 'Tab') trapRandModeFocus(e);
+      return;
+    }
     if (ui.exportOpen) {
       if (e.key === 'Escape') { e.preventDefault(); closeExport(); }
       else if (e.key === 'Tab') trapExportFocus(e);
@@ -19456,7 +19549,10 @@ function bindGlobalEvents() {
     if (ui.expanded && e.key === 'Escape') { e.preventDefault(); setExpanded(false); return; }
     const t = e.target;
     const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
-    if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'r' || e.key === 'R')) { e.preventDefault(); randomize(); }
+    if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'r' || e.key === 'R')) {
+      e.preventDefault();
+      if (e.shiftKey) openRandModeSheet(el.randomBtn); else randomize();
+    }
   });
 }
 
@@ -19469,6 +19565,7 @@ function initMiniAppBridge() {
   try {
     if (typeof AG.onBack === 'function') {
       AG.onBack(() => {
+        if (ui.randModeOpen) { closeRandModeSheet(); return true; }
         if (ui.exportOpen) { closeExport(); return true; }
         if (ui.historyOpen) { closeHistory(); return true; }
         if (ui.tour.active) { tourStop(); return true; }
@@ -19491,8 +19588,8 @@ function init() {
     randomBtn: $id('randomBtn'), expandRandomBtn: $id('expandRandomBtn'), exportBtn: $id('exportBtn'), expandBtn: $id('expandBtn'), expandIco: $id('expandIco'), stageSummary: $id('stageSummary'),
     histBtn: $id('histBtn'), histCount: $id('histCount'), histOverlay: $id('histOverlay'), histSheet: $id('histSheet'), histClose: $id('histClose'), histList: $id('histList'), histClear: $id('histClear'),
     autoBtn: $id('autoBtn'), autoIntBtn: $id('autoIntBtn'), autoIco: $id('autoIco'), autoLabel: $id('autoLabel'),
+    randModeOverlay: $id('randModeOverlay'), randModeSheet: $id('randModeSheet'), randModeClose: $id('randModeClose'),
     tourBtn: $id('tourBtn'), tourHud: $id('tourHud'), tourLabel: $id('tourLabel'), tourBar: $id('tourBar'), tourPrev: $id('tourPrev'), tourPlay: $id('tourPlay'), tourPlayIco: $id('tourPlayIco'), tourNext: $id('tourNext'), tourClose: $id('tourClose'),
-    vpBtns: $qa('.vp-btn'),
     exportOverlay: $id('exportOverlay'), exportClose: $id('exportClose'), exportTabsEl: $q('.export-tabs'), exportTabBtns: $qa('.export-tab'),
     exportPanel: $id('exportPanel'), exportCode: $id('exportCode'), exportMeta: $id('exportMeta'), copyBtn: $id('copyBtn'), copyBtnText: $id('copyBtnText'),
     downloadBtn: $id('downloadBtn'), downloadAllBtn: $id('downloadAllBtn'), toast: $id('toast'), live: $id('live')
@@ -19512,6 +19609,8 @@ function init() {
   initPreview();
   bindPanelEvents();
   bindLongPressLocks();
+  bindRandModeEvents();
+  bindRandomModeLongPress();
   bindRailEvents();
   bindStageEvents();
   bindTourEvents();
