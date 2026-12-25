@@ -1529,6 +1529,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
 .feat-row--rev .feat-copy { order: 2; }
 .feat-row--rev .feat-visual { order: 1; }
 .feat-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.feat-copy > * { max-width: 100%; }
 .feat-tag { color: var(--accent); }
 .feat-list { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-1) 0 var(--space-2); }
 .feat-list li { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
@@ -2320,23 +2321,23 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
         <div class="pv-frame" id="pvFrame" data-layout="split" data-align="left" data-scrolly="steps" data-theme="light" data-snap="false" data-progress="true" data-smooth="true" data-reduced="false" data-nav="classic" data-hero="split" data-proof="stats" data-features="grid" data-testimonials="cards" data-pricing="cards" data-faq="split" data-cta="block" data-footer="columns" data-btnstyle="solid" data-badge="auto" data-pattern="plain" data-elements="on" data-three="off">
           <div class="pv-progress" aria-hidden="true"><i id="pvProgress"></i></div>
 
-          <div class="pv-scroller" id="pvScroller" tabindex="0" role="region" aria-label="ตัวอย่างเว็บไซต์สดของ EZ2 Trader — เลื่อนเพื่อดูทุกส่วนและ Scrollytelling">
+          <div class="pv-scroller" id="pvScroller" tabindex="0" role="region" aria-label="ตัวอย่างเว็บไซต์สดของคอร์ส Wickline — เลื่อนเพื่อดูทุกส่วนและ Scrollytelling">
             <header class="pv-nav" lang="en">
               <div class="pv-wrap pv-nav-inner">
-                <a class="pv-brand" href="#pvTop" data-pv-jump="top" aria-label="EZ2 Trader — back to top">
+                <a class="pv-brand" href="#pvTop" data-pv-jump="top" aria-label="Wickline — back to top">
                   <svg class="pv-brand-mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
                     <circle cx="13" cy="13" r="12" fill="var(--accent)"/>
-                    <text x="13" y="17.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="var(--accent-ink)">E2</text>
+                    <text x="13" y="17.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="800" fill="var(--accent-ink)">WL</text>
                   </svg>
-                  <span class="pv-brand-word">EZ2 Trader</span>
+                  <span class="pv-brand-word">Wickline</span>
                 </a>
                 <nav class="pv-links" aria-label="เมนูภายในตัวอย่าง">
                   <a href="#pv-method" data-pv-jump="method">How it works</a>
                   <a href="#pv-lab" data-pv-jump="lab">Toolkit</a>
                   <a href="#checkout" data-pv-jump="checkout" aria-haspopup="dialog">Checkout</a>
                 </nav>
-                <span class="pv-nav-note pv-mono">MT5 · 2-phase evaluation</span>
-                <button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-pv-jump="checkout">Start Challenge</button>
+                <span class="pv-nav-note pv-mono">Price Action · 6 modules</span>
+                <button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-pv-jump="checkout">Start learning</button>
               </div>
             </header>
 
@@ -2346,29 +2347,29 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                 <div class="pv-wrap pv-hero-grid">
                   <div class="pv-columns" id="pvColumns" aria-hidden="true"></div>
                   <div class="hero-copy">
-                    <p class="pv-kicker"><span class="pv-kicker-dot" aria-hidden="true"></span> EZ2 Trader · MT5 Prop Trading Challenge</p>
-                    <h1 class="pv-h1" id="pvHeroTitle">Trade our capital. Keep up to <em>80% of profits.</em></h1>
-                    <p class="pv-lead">Pass two phases of evaluation in a simulated environment and unlock a live funded account — with transparent rules, fair risk limits, and real payouts.</p>
+                    <p class="pv-kicker"><span class="pv-kicker-dot" aria-hidden="true"></span> Wickline · Price Action Trading Course</p>
+                    <h1 class="pv-h1" id="pvHeroTitle">Trade what you see. Not what you <em>feel.</em></h1>
+                    <p class="pv-lead">A six-module price action course that teaches you to read market structure, candles, liquidity, and risk — on any market, any timeframe, with no indicators required.</p>
                     <div class="pv-actions">
-                      <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="checkout" data-pv-plan="prime">
-                        Start Challenge
+                      <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="checkout" data-pv-plan="practitioner">
+                        Start learning
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
                       </button>
                       <button class="ds-btn ds-btn--secondary" type="button" data-pv-jump="method">See how it works</button>
                     </div>
                     <p class="pv-note">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
-                      Two-phase evaluation · 9% profit target · 4.5% daily loss limit · no time limit.
+                      Self-paced · 6 modules · 40 chart drills · lifetime access.
                     </p>
                   </div>
                   <div class="pv-hero-art">
                     <div class="pv-specimen">
                       <div class="pv-specimen-top">
-                        <span class="pv-specimen-id">Challenge / 50K</span>
-                        <span class="ds-badge ds-badge--neutral">Prime · 50K</span>
+                        <span class="pv-specimen-id">Chart drill / ES</span>
+                        <span class="ds-badge ds-badge--neutral">Practitioner · Module 2</span>
                       </div>
                       <div class="pv-specimen-inner">
-                        <svg class="pv-specimen-svg" viewBox="0 0 320 200" role="img" aria-label="Abstract trading illustration with orbit rings and a price curve">
+                        <svg class="pv-specimen-svg" viewBox="0 0 320 200" role="img" aria-label="Abstract price action illustration with orbit rings and a price curve">
                           <defs>
                             <pattern id="artDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.1" class="art-dots"/></pattern>
                             <clipPath id="artClip"><rect x="0" y="0" width="320" height="200"/></clipPath>
@@ -2386,16 +2387,16 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                             <path d="M234 45v-11M253 64h11M234 83v11" class="art-ink-stroke" stroke-width="2.2" stroke-linecap="round"/>
                             <circle cx="84" cy="154" r="5" class="art-accent-3"/>
                           </g>
-                          <text x="16" y="24" class="art-meta">MT5 / 2-STEP</text>
-                          <text x="304" y="24" text-anchor="end" class="art-meta">EZ2 / 50K</text>
-                          <text x="16" y="187" class="art-meta">FIG. 01 — PRIME 50K CHALLENGE</text>
+                          <text x="16" y="24" class="art-meta">ES / 15M</text>
+                          <text x="304" y="24" text-anchor="end" class="art-meta">WICKLINE / PA</text>
+                          <text x="16" y="187" class="art-meta">FIG. 01 — BULL FLAG BREAKOUT</text>
                         </svg>
                       </div>
                       <div class="pv-specimen-foot">
-                        <span><strong>Profit target 9%.</strong> Daily loss 4.5%.</span>
+                        <span><strong>Entry 4,812.5.</strong> Stop 4,798.0.</span>
                         <span aria-hidden="true">↗</span>
                       </div>
-                      <span class="pv-pin" aria-hidden="true">MT5 · Live</span>
+                      <span class="pv-pin" aria-hidden="true">PA · Live</span>
                     </div>
                     <div class="pv-3d pv-3d--hero" data-three-mount="hero" role="img" aria-label="Interactive Three.js object in the hero">
                       <div class="pv-3d-stage">
@@ -2434,35 +2435,35 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                   <div class="pv-proof-stats">
                     <div class="pv-stats">
                       <div class="pv-stat">
-                        <span class="pv-stat-num">25+</span>
-                        <span class="pv-stat-label">years of global trading experience</span>
+                        <span class="pv-stat-num">12K+</span>
+                        <span class="pv-stat-label">students in 60 countries</span>
                       </div>
                       <div class="pv-stat">
-                        <span class="pv-stat-num">$300K</span>
-                        <span class="pv-stat-label">maximum challenge capital</span>
+                        <span class="pv-stat-num">6</span>
+                        <span class="pv-stat-label">core modules from structure to risk</span>
                       </div>
                       <div class="pv-stat">
-                        <span class="pv-stat-num">80%</span>
-                        <span class="pv-stat-label">profit split on funded accounts</span>
+                        <span class="pv-stat-num">40</span>
+                        <span class="pv-stat-label">annotated chart drills</span>
                       </div>
                     </div>
                   </div>
                   <div class="pv-proof-logos">
-                    <p class="pv-logos-label">Trade on · learn with</p>
-                    <div class="pv-logos" aria-label="Teams using EZ2 Trader">
-                      <span class="pv-logo pv-logo--a">MetaTrader 5</span>
-                      <span class="pv-logo pv-logo--b">EZ Square Labs</span>
-                      <span class="pv-logo pv-logo--c">EZ2 Hub</span>
-                      <span class="pv-logo pv-logo--d">TikTok</span>
-                      <span class="pv-logo pv-logo--e">YouTube</span>
+                    <p class="pv-logos-label">Markets you will learn to read</p>
+                    <div class="pv-logos" aria-label="Markets covered by Wickline">
+                      <span class="pv-logo pv-logo--a">Futures</span>
+                      <span class="pv-logo pv-logo--b">Forex</span>
+                      <span class="pv-logo pv-logo--c">Crypto</span>
+                      <span class="pv-logo pv-logo--d">Indices</span>
+                      <span class="pv-logo pv-logo--e">Gold</span>
                     </div>
                   </div>
                   <figure class="pv-proof-quote">
                     <span class="pv-proof-mark" aria-hidden="true">“</span>
-                    <blockquote><p>Every decision counts in trading — and one of the most important is who you partner with.</p></blockquote>
+                    <blockquote><p>The edge is not the indicator — it is reading price clearly and executing the same playbook every day.</p></blockquote>
                     <figcaption>
-                      <span class="ds-avatar ds-avatar--accent" aria-hidden="true">EZ</span>
-                      <span><strong>EZ2 Trader</strong><span>The firm, the tech, and the counterparty</span></span>
+                      <span class="ds-avatar ds-avatar--accent" aria-hidden="true">WL</span>
+                      <span><strong>Wickline</strong><span>Price action, risk, and repetition</span></span>
                     </figcaption>
                   </figure>
                 </div>
@@ -2472,73 +2473,73 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
               <section class="pv-section pv-features" id="pv-features" tabindex="-1" aria-labelledby="pvFeaturesTitle">
                 <div class="pv-wrap">
                   <div class="pv-section-head">
-                    <p class="pv-index">02 / Why EZ2</p>
-                    <h2 class="pv-h2" id="pvFeaturesTitle">Built for traders who <em>think ahead.</em></h2>
-                    <p class="pv-section-desc">Four reasons traders choose EZ2 Trader — transparent rules, institutional-style monitoring, flexible pacing, and academy-level education.</p>
+                    <p class="pv-index">02 / Why Wickline</p>
+                    <h2 class="pv-h2" id="pvFeaturesTitle">Built for traders who want <em>clarity.</em></h2>
+                    <p class="pv-section-desc">Four reasons traders learn with Wickline — a plain-language method, annotated charts, a repeatable playbook, and drills that build real screen time.</p>
                   </div>
 
                   <div class="feat-grid">
                     <article class="ds-card feat-card">
                       <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 7 3 3"/></svg></span>
-                      <h3 class="pv-h3">Transparent & Fair Risk Rules</h3>
-                      <p class="feat-text">No unrealistic drawdowns or hidden traps. One simple rule: protect the account while hitting your target.</p>
+                      <h3 class="pv-h3">Plain-Language Market Structure</h3>
+                      <p class="feat-text">Read trends, ranges, and shifts without a screen full of indicators. One clean chart, one clear story.</p>
                     </article>
                     <article class="ds-card feat-card">
                       <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="17.5" cy="6.5" r="2.4"/><circle cx="17.5" cy="17.5" r="2.4"/><path d="m8.2 10.9 7.1-3.3M8.2 13.1l7.1 3.3"/></svg></span>
-                      <h3 class="pv-h3">Institutional-Style Monitoring</h3>
-                      <p class="feat-text">Real-time dashboards, daily risk tracking, and performance analytics — without a countdown clock.</p>
+                      <h3 class="pv-h3">Candles &amp; Wicks That Mean Something</h3>
+                      <p class="feat-text">Learn what rejection, momentum, and exhaustion look like — and where to wait for confirmation.</p>
                     </article>
                     <article class="ds-card feat-card">
                       <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2.5"/></svg></span>
-                      <h3 class="pv-h3">Trade at Your Own Pace</h3>
-                      <p class="feat-text">No time limit. Trade overnight or through news events, with your own strategy and timeframe.</p>
+                      <h3 class="pv-h3">A Repeatable Entry Model</h3>
+                      <p class="feat-text">One setup checklist from context to entry, stop, and target — practiced across 40 annotated chart drills.</p>
                     </article>
                     <article class="ds-card feat-card">
                       <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/><circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"/></svg></span>
-                      <h3 class="pv-h3">Academy-Level Education</h3>
-                      <p class="feat-text">Access EZ Square Labs: guides, webinars, and mentorship to build your own playbook.</p>
+                      <h3 class="pv-h3">Risk &amp; Psychology First</h3>
+                      <p class="feat-text">Position sizing, R-multiples, and a journal routine that keeps one bad trade from becoming a bad week.</p>
                     </article>
                   </div>
 
                   <div class="feat-rows">
                     <article class="feat-row">
                       <div class="feat-copy">
-                        <p class="pv-mono feat-tag">Phase 1 · Prove Your Edge</p>
-                        <h3 class="pv-h3">Meet the 9% profit target at your own pace.</h3>
-                        <p class="feat-text">Trade a demo account, respect the 4.5% daily loss limit and 9% maximum drawdown, and prove discipline in Phase 1.</p>
+                        <p class="pv-mono feat-tag">Module 1–2 · Read the Chart</p>
+                        <h3 class="pv-h3">Learn to see structure before you place a trade.</h3>
+                        <p class="feat-text">Start with market structure, trends, ranges, and the anatomy of a candle. Every lesson uses clean 4H and 15M charts with no indicators in the way.</p>
                         <ul class="feat-list">
-                          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>No time limit — complete the evaluation on your schedule.</li>
-                          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Real-time dashboards and daily risk tracking.</li>
+                          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Structure, candles, and wick rejection — explained with 12 annotated charts.</li>
+                          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>A one-page pre-trade checklist you can keep next to your screen.</li>
                         </ul>
                         <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-pv-jump="lab" data-pv-focus="pvEmail">See the toolkit</button>
                       </div>
                       <div class="feat-visual" aria-hidden="true">
                         <div class="feat-mock">
-                          <div class="feat-mock-top"><span>Phase 1</span><span>9% target · 4.5% daily</span></div>
+                          <div class="feat-mock-top"><span>Module 2</span><span>Candles &amp; wicks</span></div>
                           <div class="feat-mock-line feat-mock-line--lg"></div>
                           <div class="feat-mock-line"></div>
                           <div class="feat-mock-line feat-mock-line--short"></div>
-                          <div class="feat-mock-tags"><span>#MT5</span><span>#risk</span><span>#discipline</span></div>
-                          <div class="feat-mock-foot"><span class="feat-mock-btn">Start challenge</span><span class="pv-mono">Demo account</span></div>
+                          <div class="feat-mock-tags"><span>#structure</span><span>#candles</span><span>#risk</span></div>
+                          <div class="feat-mock-foot"><span class="feat-mock-btn">Start learning</span><span class="pv-mono">Self-paced</span></div>
                         </div>
                       </div>
                     </article>
                     <article class="feat-row feat-row--rev">
                       <div class="feat-copy">
-                        <p class="pv-mono feat-tag">Phase 2 · Show Consistency</p>
-                        <h3 class="pv-h3">Pass Phase 2 and unlock real funding.</h3>
-                        <p class="feat-text">Phase 2 reinforces the same profit and drawdown rules. Successful completion leads to a live funded account with profit splits up to 80%.</p>
+                        <p class="pv-mono feat-tag">Module 3–5 · Build the Playbook</p>
+                        <h3 class="pv-h3">Turn a setup into a repeatable process.</h3>
+                        <p class="feat-text">Move from supply and demand zones into entry models, stop placement, and targets. Each module ends with a drill so the process becomes muscle memory.</p>
                         <ul class="feat-list">
-                          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Same 9% target and 9% / 4.5% drawdown limits.</li>
-                          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Scaling plan up to $1 million for consistent traders.</li>
+                          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Entry models for breakouts, pullbacks, and failed breaks.</li>
+                          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Templates for a trading plan, journal, and risk log.</li>
                         </ul>
                         <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-pv-jump="method">See how it works</button>
                       </div>
                       <div class="feat-visual" aria-hidden="true">
                         <div class="feat-mock feat-mock--thread">
-                          <div class="feat-thread-row"><span class="feat-thread-dot"></span><div><strong>Phase 1 · 9% target</strong><span>“4.5% daily loss limit · 9% max drawdown”</span></div></div>
-                          <div class="feat-thread-row"><span class="feat-thread-dot feat-thread-dot--alt"></span><div><strong>Phase 2 · consistency</strong><span>“Same rules · funded account next”</span></div></div>
-                          <div class="feat-thread-row"><span class="feat-thread-dot feat-thread-dot--ink"></span><div><strong>Thread: risk &amp; discipline</strong><span>2 phases · MT5 · no time limit</span></div></div>
+                          <div class="feat-thread-row"><span class="feat-thread-dot"></span><div><strong>Module 3 · Zones &amp; liquidity</strong><span>“Supply, demand, and where stops sit”</span></div></div>
+                          <div class="feat-thread-row"><span class="feat-thread-dot feat-thread-dot--alt"></span><div><strong>Module 4 · Entry models</strong><span>“Breakout → retest → entry”</span></div></div>
+                          <div class="feat-thread-row"><span class="feat-thread-dot feat-thread-dot--ink"></span><div><strong>Thread: risk &amp; journal</strong><span>6 modules · self-paced · lifetime access</span></div></div>
                         </div>
                       </div>
                     </article>
@@ -2546,16 +2547,16 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
 
                   <div class="feat-showcase">
                     <div class="feat-board" aria-hidden="true">
-                      <div class="feat-board-tile feat-board-tile--accent"><span class="pv-mono">Account</span><strong>$50K</strong><span>challenge size</span></div>
-                      <div class="feat-board-tile"><span class="pv-mono">Profit target</span><strong>9%</strong><span>per phase</span></div>
-                      <div class="feat-board-tile feat-board-tile--ink"><span class="pv-mono">Daily loss</span><strong>4.5%</strong><span>hard limit</span></div>
-                      <div class="feat-board-tile feat-board-tile--soft"><span class="pv-mono">Profit split</span><strong>80%</strong><span>funded</span></div>
+                      <div class="feat-board-tile feat-board-tile--accent"><span class="pv-mono">Modules</span><strong>6</strong><span>core lessons</span></div>
+                      <div class="feat-board-tile"><span class="pv-mono">Drills</span><strong>40</strong><span>annotated charts</span></div>
+                      <div class="feat-board-tile feat-board-tile--ink"><span class="pv-mono">Risk</span><strong>1%</strong><span>per trade</span></div>
+                      <div class="feat-board-tile feat-board-tile--soft"><span class="pv-mono">Playbook</span><strong>1</strong><span>repeatable process</span></div>
                     </div>
                     <ol class="feat-list feat-list--numbered">
-                      <li><span class="feat-num" aria-hidden="true">01</span><div><h3 class="pv-h3">Prove your edge.</h3><p class="feat-text">Trade a demo account, meet profit targets, and respect drawdown limits — at your own pace.</p></div></li>
-                      <li><span class="feat-num" aria-hidden="true">02</span><div><h3 class="pv-h3">Show consistency.</h3><p class="feat-text">Pass Phase 1, then hit a smaller profit target under the same rules in Phase 2.</p></div></li>
-                      <li><span class="feat-num" aria-hidden="true">03</span><div><h3 class="pv-h3">Get funded.</h3><p class="feat-text">Trade a live account with real capital and keep up to 80% of your profits.</p></div></li>
-                      <li><span class="feat-num" aria-hidden="true">04</span><div><h3 class="pv-h3">Scale up.</h3><p class="feat-text">Consistent traders may qualify for scaled capital up to $1 million.</p></div></li>
+                      <li><span class="feat-num" aria-hidden="true">01</span><div><h3 class="pv-h3">Read the market.</h3><p class="feat-text">Map structure, key levels, and liquidity using candles and wicks — without indicators.</p></div></li>
+                      <li><span class="feat-num" aria-hidden="true">02</span><div><h3 class="pv-h3">Wait for the setup.</h3><p class="feat-text">Use one entry-model checklist to separate clean pullbacks, breakouts, and failed breaks from noise.</p></div></li>
+                      <li><span class="feat-num" aria-hidden="true">03</span><div><h3 class="pv-h3">Manage the risk.</h3><p class="feat-text">Size every position in R, place stops behind structure, and define targets before you enter.</p></div></li>
+                      <li><span class="feat-num" aria-hidden="true">04</span><div><h3 class="pv-h3">Review and repeat.</h3><p class="feat-text">Log each trade in a journal and use weekly chart drills to build consistency.</p></div></li>
                     </ol>
                   </div>
                 </div>
@@ -2578,9 +2579,9 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                       </div>
                       <form class="pv-form" id="pvForm" novalidate>
                         <div class="ds-field">
-                          <label for="pvEmail">Where should we send your challenge guide?</label>
+                          <label for="pvEmail">Where should we send your free starter kit?</label>
                           <input class="ds-input" id="pvEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="pvEmailHelp pvEmailMsg">
-                          <p class="ds-help" id="pvEmailHelp">Challenge rules, tier updates, and trading education — no spam.</p>
+                          <p class="ds-help" id="pvEmailHelp">A 12-page price action starter kit, weekly chart notes, and course updates — no spam.</p>
                           <p class="ds-error" id="pvEmailMsg" role="alert" hidden></p>
                         </div>
                         <div class="pv-field-row">
@@ -2609,14 +2610,14 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                           </div>
                         </div>
                         <label class="ds-switch-row" for="pvWeekly">
-                          <span class="ds-switch-copy"><strong>Challenge updates</strong><small>Rules, tiers, and Academy notes.</small></span>
+                          <span class="ds-switch-copy"><strong>Chart notes</strong><small>Weekly setups, drills, and course updates.</small></span>
                           <input class="ds-switch" id="pvWeekly" type="checkbox" role="switch" checked>
                           <span class="ds-switch-ui" aria-hidden="true"></span>
                         </label>
                         <div class="pv-form-actions">
                           <button class="ds-btn ds-btn--primary" id="pvSubmit" type="submit">
                             <span class="ds-spinner" aria-hidden="true"></span>
-                            <span id="pvSubmitText">Send my challenge guide</span>
+                            <span id="pvSubmitText">Send my starter kit</span>
                           </button>
                           <span class="ds-status" id="pvStatus" role="status"></span>
                         </div>
@@ -2706,7 +2707,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         </div>
                         <div class="el-row el-row--tight" aria-label="Keyboard shortcut example">
                           <kbd class="ds-kbd">⌘</kbd><kbd class="ds-kbd">K</kbd>
-                          <span class="pv-small">Transparent & Fair Risk Rules</span>
+                          <span class="pv-small">Read structure first</span>
                         </div>
                       </div>
                     </div>
@@ -2718,15 +2719,15 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                       </div>
                       <div class="ds-alert ds-alert--info">
                         <span class="ds-alert-ico" aria-hidden="true">i</span>
-                        <div><strong>Challenge accounts from $10K to $300K.</strong><p>Two-phase evaluation · 9% profit target · 4.5% daily loss limit.</p></div>
+                        <div><strong>New: Module 4 entry-model drills.</strong><p>Breakout, pullback, and failed-break setups with 40 annotated charts.</p></div>
                       </div>
                       <div class="ds-alert ds-alert--success">
                         <span class="ds-alert-ico" aria-hidden="true">✓</span>
-                        <div><strong>Payment confirmed.</strong><p>Your demo account credentials are on the way.</p></div>
+                        <div><strong>Enrollment confirmed.</strong><p>Your course dashboard and starter kit are on the way.</p></div>
                       </div>
                       <div class="ds-alert ds-alert--error">
                         <span class="ds-alert-ico" aria-hidden="true">!</span>
-                        <div><strong>Drawdown limit reached.</strong><p>This phase ends immediately — review your risk report before retrying.</p></div>
+                        <div><strong>Risk limit hit.</strong><p>Three losing trades in a row — step away and review the journal before the next setup.</p></div>
                       </div>
                     </div>
 
@@ -2737,16 +2738,16 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                       </div>
                       <div class="el-acc-list" data-accordion-group>
                         <div class="ds-acc">
-                          <button class="ds-acc-trigger" type="button" id="elAccBtn1" aria-expanded="true" aria-controls="elAccBody1"><span>What is the profit target?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-                          <div class="ds-acc-body" id="elAccBody1" role="region" aria-labelledby="elAccBtn1"><p>Phase 1 and Phase 2 each require a 9% profit target with a 4.5% daily loss limit and 9% maximum drawdown.</p></div>
+                          <button class="ds-acc-trigger" type="button" id="elAccBtn1" aria-expanded="true" aria-controls="elAccBody1"><span>Do I need indicators to follow this course?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+                          <div class="ds-acc-body" id="elAccBody1" role="region" aria-labelledby="elAccBtn1"><p>No. Everything is taught on price action alone — structure, candles, wicks, levels, and risk.</p></div>
                         </div>
                         <div class="ds-acc">
-                          <button class="ds-acc-trigger" type="button" id="elAccBtn2" aria-expanded="false" aria-controls="elAccBody2"><span>Is there a time limit?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-                          <div class="ds-acc-body" id="elAccBody2" role="region" aria-labelledby="elAccBtn2" hidden><p>No. Complete the evaluation at your own pace — there is no countdown clock.</p></div>
+                          <button class="ds-acc-trigger" type="button" id="elAccBtn2" aria-expanded="false" aria-controls="elAccBody2"><span>How much time should I study each week?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+                          <div class="ds-acc-body" id="elAccBody2" role="region" aria-labelledby="elAccBtn2" hidden><p>Most students spend three to four hours per week; the course is self-paced with lifetime access.</p></div>
                         </div>
                         <div class="ds-acc">
-                          <button class="ds-acc-trigger" type="button" id="elAccBtn3" aria-expanded="false" aria-controls="elAccBody3"><span>Can I retry the challenge?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-                          <div class="ds-acc-body" id="elAccBody3" role="region" aria-labelledby="elAccBtn3" hidden><p>Yes. Retry as many times as you like, with retry discounts offered to reduce costs.</p></div>
+                          <button class="ds-acc-trigger" type="button" id="elAccBtn3" aria-expanded="false" aria-controls="elAccBody3"><span>Can I retake the modules?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+                          <div class="ds-acc-body" id="elAccBody3" role="region" aria-labelledby="elAccBtn3" hidden><p>Yes. Every lesson and drill stays available, and you can retake the quizzes as often as you like.</p></div>
                         </div>
                       </div>
                     </div>
@@ -2757,13 +2758,13 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <span class="ds-badge ds-badge--accent">Interactive</span>
                       </div>
                       <div class="ds-tabset">
-                        <div class="ds-tabs" role="tablist" aria-label="EZ2 Trader design notes">
+                        <div class="ds-tabs" role="tablist" aria-label="Wickline design notes">
                           <button class="ds-tab" type="button" role="tab" id="pvTabOverview" aria-selected="true" aria-controls="pvTabPanelOverview" data-tab-target="pvTabPanelOverview" tabindex="0">Overview</button>
                           <button class="ds-tab" type="button" role="tab" id="pvTabDetails" aria-selected="false" aria-controls="pvTabPanelDetails" data-tab-target="pvTabPanelDetails" tabindex="-1">Details</button>
                           <button class="ds-tab" type="button" role="tab" id="pvTabNotes" aria-selected="false" aria-controls="pvTabPanelNotes" data-tab-target="pvTabPanelNotes" tabindex="-1">Notes</button>
                         </div>
                         <div class="ds-tabpanel" id="pvTabPanelOverview" role="tabpanel" aria-labelledby="pvTabOverview" tabindex="0">
-                          <p><strong>One calm surface.</strong> Everything shares the same radius, border and depth tokens — so a button, a tab and a challenge card feel like they came from the same hand.</p>
+                          <p><strong>One calm surface.</strong> Everything shares the same radius, border and depth tokens — so a button, a tab and a course card feel like they came from the same hand.</p>
                         </div>
                         <div class="ds-tabpanel" id="pvTabPanelDetails" role="tabpanel" aria-labelledby="pvTabDetails" tabindex="0" hidden>
                           <p><strong>Depth is a choice.</strong> Switch Components to Flat, Soft or Offset and every button, card and alert follows — including the crisp hard shadow of the Offset Press style.</p>
@@ -2782,40 +2783,40 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                       <div class="el-input-grid">
                         <div class="el-input-col" data-search-demo>
                           <div class="ds-field">
-                            <label for="pvSearch">Search challenge rules</label>
+                            <label for="pvSearch">Search course topics</label>
                             <div class="ds-search" data-search>
                               <span class="ds-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></span>
-                              <input class="ds-search-input" id="pvSearch" type="text" inputmode="search" enterkeyhint="search" placeholder="Try “drawdown” or “payout”…" autocomplete="off" spellcheck="false" aria-describedby="pvSearchStatus">
+                              <input class="ds-search-input" id="pvSearch" type="text" inputmode="search" enterkeyhint="search" placeholder="Try “wicks” or “risk”…" autocomplete="off" spellcheck="false" aria-describedby="pvSearchStatus">
                               <button class="ds-search-clear" type="button" data-search-clear aria-label="Clear search" hidden><span aria-hidden="true">×</span></button>
                             </div>
-                            <p class="ds-help" id="pvSearchStatus" data-search-status role="status" aria-live="polite">4 rules</p>
+                            <p class="ds-help" id="pvSearchStatus" data-search-status role="status" aria-live="polite">4 topics</p>
                           </div>
                           <ul class="ds-search-list" data-search-list>
-                            <li data-keywords="profit target 9% phase rule">Profit target: 9% per phase <span>Rule</span></li>
-                            <li data-keywords="daily loss limit 4.5% risk">Daily loss limit: 4.5% <span>Risk</span></li>
-                            <li data-keywords="maximum drawdown 9% limit">Maximum drawdown: 9% <span>Limit</span></li>
-                            <li data-keywords="payout minimum 100 withdrawal">Payout minimum: $100 <span>Payout</span></li>
+                            <li data-keywords="market structure trend range higher highs">Market structure: trends &amp; ranges <span>Module 1</span></li>
+                            <li data-keywords="candles wicks rejection momentum">Candles &amp; wicks: reading rejection <span>Module 2</span></li>
+                            <li data-keywords="supply demand liquidity zones">Supply, demand &amp; liquidity zones <span>Module 3</span></li>
+                            <li data-keywords="risk position sizing stop loss journal">Risk: 1% rule &amp; stop placement <span>Module 5</span></li>
                           </ul>
-                          <p class="ds-search-empty" data-search-empty hidden>No rules match that search.</p>
+                          <p class="ds-search-empty" data-search-empty hidden>No topics match that search.</p>
                         </div>
                         <div class="el-input-col">
                           <div class="ds-field">
-                            <span class="ds-label" id="pvSortLabel">Sort rules by</span>
-                            <div class="ds-dropdown" data-dropdown data-default="Phase order">
+                            <span class="ds-label" id="pvSortLabel">Sort topics by</span>
+                            <div class="ds-dropdown" data-dropdown data-default="Curriculum order">
                               <button class="ds-select ds-dropdown-trigger" type="button" id="pvSortTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="pvSortLabel pvSortValue" aria-controls="pvSortList">
-                                <span class="ds-dropdown-value" id="pvSortValue" data-dropdown-value>Phase order</span>
+                                <span class="ds-dropdown-value" id="pvSortValue" data-dropdown-value>Curriculum order</span>
                                 <span class="ds-dropdown-caret" aria-hidden="true"></span>
                               </button>
                               <ul class="ds-dropdown-menu" id="pvSortList" role="listbox" aria-labelledby="pvSortLabel" hidden>
-                                <li class="ds-dropdown-option" id="pvSortOpt0" role="option" data-value="Phase order" aria-selected="true"><span>Phase order</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
-                                <li class="ds-dropdown-option" id="pvSortOpt1" role="option" data-value="Risk level" aria-selected="false"><span>Risk level</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
-                                <li class="ds-dropdown-option" id="pvSortOpt2" role="option" data-value="Account size" aria-selected="false"><span>Account size</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
-                                <li class="ds-dropdown-option" id="pvSortOpt3" role="option" data-value="Payout" aria-selected="false"><span>Payout</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
+                                <li class="ds-dropdown-option" id="pvSortOpt0" role="option" data-value="Curriculum order" aria-selected="true"><span>Curriculum order</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
+                                <li class="ds-dropdown-option" id="pvSortOpt1" role="option" data-value="Difficulty" aria-selected="false"><span>Difficulty</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
+                                <li class="ds-dropdown-option" id="pvSortOpt2" role="option" data-value="Module" aria-selected="false"><span>Module</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
+                                <li class="ds-dropdown-option" id="pvSortOpt3" role="option" data-value="Newest" aria-selected="false"><span>Newest</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
                               </ul>
                             </div>
                           </div>
                           <div class="ds-field">
-                            <span class="ds-label" id="pvTimeLabel">Preferred trading session</span>
+                            <span class="ds-label" id="pvTimeLabel">Preferred chart review time</span>
                             <div class="ds-time" data-time data-default="07:30">
                               <button class="ds-select ds-time-trigger" type="button" id="pvTimeTrigger" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="pvTimeLabel pvTimeValue">
                                 <span class="ds-time-value-wrap"><span class="ds-time-clock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ds-time-value" id="pvTimeValue" data-time-value>07:30</span></span>
@@ -2851,13 +2852,13 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                             <div class="ds-dialog-layer" id="pvDialogLayer" hidden>
                               <div class="ds-dialog" role="dialog" aria-modal="true" aria-labelledby="pvDialogTitle" aria-describedby="pvDialogDesc" tabindex="-1">
                                 <div class="ds-dialog-head">
-                                  <h4 class="ds-dialog-title" id="pvDialogTitle">Reset this challenge?</h4>
+                                  <h4 class="ds-dialog-title" id="pvDialogTitle">Reset this workshop?</h4>
                                   <button class="ds-dialog-x" type="button" data-dialog-close aria-label="Close dialog"><span aria-hidden="true">×</span></button>
                                 </div>
-                                <p class="ds-dialog-desc" id="pvDialogDesc">This resets the demo account and clears the current evaluation progress.</p>
+                                <p class="ds-dialog-desc" id="pvDialogDesc">This clears the demo workshop progress and resets every interactive control.</p>
                                 <div class="ds-dialog-actions">
                                   <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-dialog-close>Cancel</button>
-                                  <button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-dialog-confirm data-dialog-message="Challenge reset in this demo.">Reset challenge</button>
+                                  <button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-dialog-confirm data-dialog-message="Workshop reset in this demo.">Reset workshop</button>
                                 </div>
                               </div>
                             </div>
@@ -2866,10 +2867,10 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         </div>
                         <div class="el-toast-demo">
                           <p class="ds-help">OS dialogs, confirm sheets and native toasts are never used inside the specimen. The modal and the notification below are plain theme elements: they inherit radius, border, shadow, motion and palette from whichever Style Pack is active.</p>
-                          <button class="ds-btn ds-btn--secondary" type="button" data-toast-show="Challenge rules saved." data-toast-title="Saved">Show themed toast</button>
+                          <button class="ds-btn ds-btn--secondary" type="button" data-toast-show="Workshop progress saved." data-toast-title="Saved">Show themed toast</button>
                           <div class="ds-toast" role="status" aria-live="polite" data-toast hidden>
                             <span class="ds-toast-ico" aria-hidden="true">✓</span>
-                            <div class="ds-toast-copy"><strong data-toast-title>Saved</strong><span data-toast-text>Challenge rules saved.</span></div>
+                            <div class="ds-toast-copy"><strong data-toast-title>Saved</strong><span data-toast-text>Workshop progress saved.</span></div>
                             <button class="ds-toast-x" type="button" data-toast-close aria-label="Dismiss notification"><span aria-hidden="true">×</span></button>
                           </div>
                         </div>
@@ -2883,14 +2884,14 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                       </div>
                       <div class="el-people">
                         <div class="el-avatars">
-                          <span class="ds-avatar ds-avatar--accent" aria-hidden="true">EZ</span>
-                          <span class="ds-avatar ds-avatar--ink" aria-hidden="true">TD</span>
-                          <span class="ds-avatar ds-avatar--soft" aria-hidden="true">RT</span>
-                          <div class="el-avatar-copy"><strong>EZ2 Trader team</strong><span>25+ years of global trading experience</span></div>
+                          <span class="ds-avatar ds-avatar--accent" aria-hidden="true">WL</span>
+                          <span class="ds-avatar ds-avatar--ink" aria-hidden="true">MK</span>
+                          <span class="ds-avatar ds-avatar--soft" aria-hidden="true">JR</span>
+                          <div class="el-avatar-copy"><strong>Wickline mentors</strong><span>Price action traders &amp; risk coaches</span></div>
                         </div>
                         <div class="el-meter-wrap">
-                          <div class="el-meter-head"><span>Phase 1 progress</span><strong>72%</strong></div>
-                          <div class="ds-meter" role="progressbar" aria-label="Phase 1 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><i style="width:72%"></i></div>
+                          <div class="el-meter-head"><span>Module 4 progress</span><strong>72%</strong></div>
+                          <div class="ds-meter" role="progressbar" aria-label="Module 4 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><i style="width:72%"></i></div>
                         </div>
                       </div>
                     </div>
@@ -2903,7 +2904,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                 <div class="pv-wrap">
                   <div class="pv-section-head">
                     <p class="pv-index">05 / How it works</p>
-                    <h2 class="pv-h2" id="pvMethodTitle">Three steps from evaluation to <em>funded.</em></h2>
+                    <h2 class="pv-h2" id="pvMethodTitle">Three steps from reading charts to <em>executing.</em></h2>
                     <p class="pv-section-desc" lang="th">เลื่อนผ่านสามจังหวะนี้ การ์ดด้านข้างจะขยับด้วยสปริงจริงตามค่าที่คุณตั้งในแผง Motion — ลองเปลี่ยนค่า stiffness หรือ damping แล้วดูจังหวะใหม่</p>
                   </div>
 
@@ -2915,33 +2916,33 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                           <span class="sc-orb sc-orb--1" id="scOrb1"></span>
                           <span class="sc-orb sc-orb--2" id="scOrb2"></span>
                           <span class="sc-orb sc-orb--3" id="scOrb3"></span>
-                          <div class="sc-marquee sc-marquee--a"><div class="sc-marquee-track" id="scMqA">Prove · Trade · Funded · Scale · Repeat ·&nbsp;</div></div>
-                          <div class="sc-marquee sc-marquee--b"><div class="sc-marquee-track" id="scMqB">Trade · Prove · Scale · Funded · Repeat ·&nbsp;</div></div>
+                          <div class="sc-marquee sc-marquee--a"><div class="sc-marquee-track" id="scMqA">Context · Setup · Risk · Review · Repeat ·&nbsp;</div></div>
+                          <div class="sc-marquee sc-marquee--b"><div class="sc-marquee-track" id="scMqB">Setup · Context · Risk · Repeat · Review ·&nbsp;</div></div>
                         </div>
                         <div class="sc-deck" id="scDeck" aria-hidden="true">
                           <article class="sc-card" data-step="0">
-                            <div class="sc-card-top"><span class="sc-card-num">01 / Prove</span><span class="sc-card-num">Phase 1</span></div>
+                            <div class="sc-card-top"><span class="sc-card-num">01 / Context</span><span class="sc-card-num">Modules 1–2</span></div>
                             <svg class="sc-card-icon" viewBox="0 0 100 56" aria-hidden="true"><circle cx="50" cy="28" r="22" class="sc-card-ic" stroke-width="1.6"/><circle cx="50" cy="28" r="13" class="sc-card-ic-accent"/><circle cx="50" cy="28" r="4" class="sc-card-ic-fill"/><path d="M8 28h10M82 28h10" class="sc-card-ic"/></svg>
-                            <div><h3 class="sc-card-title">Prove</h3><p class="sc-card-text">Hit 9% in Phase 1.</p></div>
+                            <div><h3 class="sc-card-title">Context</h3><p class="sc-card-text">Structure &amp; candles.</p></div>
                           </article>
                           <article class="sc-card" data-step="1">
-                            <div class="sc-card-top"><span class="sc-card-num">02 / Show</span><span class="sc-card-num">Phase 2</span></div>
+                            <div class="sc-card-top"><span class="sc-card-num">02 / Setup</span><span class="sc-card-num">Modules 3–4</span></div>
                             <svg class="sc-card-icon" viewBox="0 0 100 56" aria-hidden="true"><path d="M16 42 40 16l22 22 22-24" class="sc-card-ic"/><circle cx="16" cy="42" r="5" class="sc-card-ic-fill"/><circle cx="40" cy="16" r="6" class="sc-card-ic-fill"/><circle cx="62" cy="38" r="4" class="sc-card-ic-fill"/><circle cx="84" cy="14" r="5" class="sc-card-ic"/></svg>
-                            <div><h3 class="sc-card-title">Show</h3><p class="sc-card-text">Repeat it in Phase 2.</p></div>
+                            <div><h3 class="sc-card-title">Setup</h3><p class="sc-card-text">Zones &amp; entry model.</p></div>
                           </article>
                           <article class="sc-card" data-step="2">
-                            <div class="sc-card-top"><span class="sc-card-num">03 / Funded</span><span class="sc-card-num">Payout</span></div>
+                            <div class="sc-card-top"><span class="sc-card-num">03 / Risk</span><span class="sc-card-num">Modules 5–6</span></div>
                             <svg class="sc-card-icon" viewBox="0 0 100 56" aria-hidden="true"><path d="M22 46a25 25 0 0 1 25-25M34 46a13 13 0 0 1 13-13" class="sc-card-ic"/><circle cx="22" cy="46" r="4.5" class="sc-card-ic-fill"/><path d="M60 40 84 16M68 16h16v16" class="sc-card-ic"/></svg>
-                            <div><h3 class="sc-card-title">Funded</h3><p class="sc-card-text">Trade real capital.</p></div>
+                            <div><h3 class="sc-card-title">Risk</h3><p class="sc-card-text">Size, journal, repeat.</p></div>
                           </article>
                         </div>
                         <div class="sc-hud">
                           <span id="scCounter">01 / 03</span>
-                          <span class="sc-hud-name" id="scStepName">Prove</span>
+                          <span class="sc-hud-name" id="scStepName">Context</span>
                           <span class="sc-dots" role="group" aria-label="Scrollytelling steps">
-                            <button class="sc-dot" type="button" data-step-jump="0" aria-label="Go to step 1: Prove" aria-current="step"><i></i></button>
-                            <button class="sc-dot" type="button" data-step-jump="1" aria-label="Go to step 2: Show"><i></i></button>
-                            <button class="sc-dot" type="button" data-step-jump="2" aria-label="Go to step 3: Funded"><i></i></button>
+                            <button class="sc-dot" type="button" data-step-jump="0" aria-label="Go to step 1: Context" aria-current="step"><i></i></button>
+                            <button class="sc-dot" type="button" data-step-jump="1" aria-label="Go to step 2: Setup"><i></i></button>
+                            <button class="sc-dot" type="button" data-step-jump="2" aria-label="Go to step 3: Risk"><i></i></button>
                           </span>
                         </div>
                       </div>
@@ -2952,9 +2953,9 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <div class="sc-step-inner">
                           <span class="sc-step-no" aria-hidden="true">01</span>
                           <div class="sc-step-body">
-                            <p class="sc-step-tag">Phase 1 · Prove Your Edge</p>
-                            <h3 class="pv-h3">Meet the 9% target.</h3>
-                            <p class="sc-step-text">Trade a demo account, meet the 9% profit target, and respect the 4.5% daily loss limit and 9% maximum drawdown — at your own pace.</p>
+                            <p class="sc-step-tag">Context · Read the Market</p>
+                            <h3 class="pv-h3">See structure before the setup.</h3>
+                            <p class="sc-step-text">Start with market structure, candles, and wicks. Learn to tell a clean trend from a range and mark the levels where price is likely to react.</p>
                           </div>
                         </div>
                       </li>
@@ -2962,9 +2963,9 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <div class="sc-step-inner">
                           <span class="sc-step-no" aria-hidden="true">02</span>
                           <div class="sc-step-body">
-                            <p class="sc-step-tag">Phase 2 · Show Consistency</p>
-                            <h3 class="pv-h3">Repeat it under the same rules.</h3>
-                            <p class="sc-step-text">Pass Phase 1, then hit the same 9% target under the same risk rules. Consistency and discipline are what get you funded.</p>
+                            <p class="sc-step-tag">Setup · Wait for the Edge</p>
+                            <h3 class="pv-h3">Trade one repeatable entry model.</h3>
+                            <p class="sc-step-text">Map supply and demand, then wait for a pullback, breakout, or failed break that matches your checklist — with entry, stop, and target defined first.</p>
                           </div>
                         </div>
                       </li>
@@ -2972,9 +2973,9 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <div class="sc-step-inner">
                           <span class="sc-step-no" aria-hidden="true">03</span>
                           <div class="sc-step-body">
-                            <p class="sc-step-tag">Funded · Get Paid</p>
-                            <h3 class="pv-h3">Trade real capital. Keep up to 80%.</h3>
-                            <p class="sc-step-text">Unlock a live funded account, keep up to 80% of profits, and qualify for scaled capital up to $1 million as you perform consistently.</p>
+                            <p class="sc-step-tag">Risk · Execute &amp; Review</p>
+                            <h3 class="pv-h3">Protect the account. Repeat.</h3>
+                            <p class="sc-step-text">Size positions in R, place stops behind structure, and journal every trade so review becomes part of the process, not an afterthought.</p>
                           </div>
                         </div>
                       </li>
@@ -2987,45 +2988,45 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
               <section class="pv-section pv-testimonials" id="pv-testimonials" tabindex="-1" aria-labelledby="pvTestTitle">
                 <div class="pv-wrap">
                   <div class="pv-section-head">
-                    <p class="pv-index">06 / Team</p>
-                    <h2 class="pv-h2" id="pvTestTitle">The team behind <em>EZ2 Trader.</em></h2>
-                    <p class="pv-section-desc">25+ years of global trading experience — the firm, the tech, and the counterparty.</p>
+                    <p class="pv-index">06 / Students &amp; Mentors</p>
+                    <h2 class="pv-h2" id="pvTestTitle">The people behind <em>Wickline.</em></h2>
+                    <p class="pv-section-desc">Price action traders and risk coaches — every lesson comes from screen time, not theory.</p>
                   </div>
 
                   <div class="testi-quote">
                     <span class="testi-mark" aria-hidden="true">“</span>
                     <figure>
-                      <blockquote><p>We built EZ2 Trader for traders who think ahead — with fair funding, robust risk management, and an environment that fosters professional growth.</p></blockquote>
+                      <blockquote><p>We built Wickline for traders who want a clear process — read structure, wait for one setup, manage risk, and review the data.</p></blockquote>
                       <figcaption>
-                        <span class="ds-avatar ds-avatar--accent" aria-hidden="true">EZ</span>
-                        <span><strong>EZ2 Trader</strong><span>Our mission · 25+ years of global markets</span></span>
+                        <span class="ds-avatar ds-avatar--accent" aria-hidden="true">WL</span>
+                        <span><strong>Wickline</strong><span>Our approach · Process over prediction</span></span>
                       </figcaption>
                     </figure>
                   </div>
 
                   <div class="testi-grid">
                     <figure class="ds-card testi-card">
-                      <span class="testi-stars" role="img" aria-label="25+ years of global trading experience">25+ YEARS</span>
-                      <blockquote><p>Global markets experience across volatility, technology, and market structure — the firm, the tech, and the counterparty.</p></blockquote>
+                      <span class="testi-stars" role="img" aria-label="Lead mentor">LEAD MENTOR</span>
+                      <blockquote><p>Twelve years trading index futures — 12,000 hours of chart review distilled into six plain-language modules.</p></blockquote>
                       <figcaption>
-                        <span class="ds-avatar ds-avatar--ink" aria-hidden="true">TD</span>
-                        <span><strong>Trading Desk</strong><span>Global markets · EZ2 Trader</span></span>
+                        <span class="ds-avatar ds-avatar--ink" aria-hidden="true">MK</span>
+                        <span><strong>Maya Kline</strong><span>Lead mentor · Price action</span></span>
                       </figcaption>
                     </figure>
                     <figure class="ds-card testi-card">
-                      <span class="testi-stars" role="img" aria-label="In-house risk and technology">IN-HOUSE</span>
-                      <blockquote><p>Institutional-style monitoring, real-time dashboards, and daily risk tracking built in-house.</p></blockquote>
+                      <span class="testi-stars" role="img" aria-label="Risk coach">RISK COACH</span>
+                      <blockquote><p>Focuses on position sizing, journaling, and the habits that keep a good setup from becoming a bad loss.</p></blockquote>
                       <figcaption>
-                        <span class="ds-avatar ds-avatar--accent" aria-hidden="true">RT</span>
-                        <span><strong>Risk & Technology</strong><span>Risk & Technology · EZ2 Trader</span></span>
+                        <span class="ds-avatar ds-avatar--accent" aria-hidden="true">JR</span>
+                        <span><strong>Jonas Reyes</strong><span>Risk coach · Trading psychology</span></span>
                       </figcaption>
                     </figure>
                     <figure class="ds-card testi-card">
-                      <span class="testi-stars" role="img" aria-label="EZ Square Labs education">EZ SQUARE LABS</span>
-                      <blockquote><p>Guides, webinars, and mentorship — plus a support team that answers in days, not weeks.</p></blockquote>
+                      <span class="testi-stars" role="img" aria-label="Student success">STUDENT SUCCESS</span>
+                      <blockquote><p>Answers within one business day and reviews every student&#39;s trading plan once during the course.</p></blockquote>
                       <figcaption>
-                        <span class="ds-avatar ds-avatar--soft" aria-hidden="true">ES</span>
-                        <span><strong>Education & Support</strong><span>Education & Support · EZ Square Labs</span></span>
+                        <span class="ds-avatar ds-avatar--soft" aria-hidden="true">AS</span>
+                        <span><strong>Ava Sato</strong><span>Student success · Wickline</span></span>
                       </figcaption>
                     </figure>
                   </div>
@@ -3036,67 +3037,67 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
               <section class="pv-section pv-pricing" id="pv-pricing" tabindex="-1" aria-labelledby="pvPricingTitle">
                 <div class="pv-wrap">
                   <div class="pv-section-head">
-                    <p class="pv-index">07 / Challenge Tiers</p>
-                    <h2 class="pv-h2" id="pvPricingTitle">Choose your <em>challenge size.</em></h2>
-                    <p class="pv-section-desc">Six account sizes from $10,000 to $300,000. Same two-phase rules, one-time fee, 80% profit split.</p>
+                    <p class="pv-index">07 / Course Tiers</p>
+                    <h2 class="pv-h2" id="pvPricingTitle">Choose your <em>learning path.</em></h2>
+                    <p class="pv-section-desc">Three one-time tiers with lifetime access. Start self-paced, add weekly chart labs, or work 1:1 with a mentor.</p>
                   </div>
 
                   <div class="price-cards">
                     <article class="ds-card price-card">
-                      <div class="price-head"><h3 class="pv-h3">Foundation</h3><p class="pv-small">For your first funded account.</p></div>
-                      <p class="price-amount"><strong>$68</strong><span>one-time fee</span></p>
+                      <div class="price-head"><h3 class="pv-h3">Foundations</h3><p class="pv-small">For self-paced learners building the basics.</p></div>
+                      <p class="price-amount"><strong>$49</strong><span>one-time fee</span></p>
                       <ul class="price-list">
-                        <li>$10,000 account</li>
-                        <li>9% profit target</li>
-                        <li>9% max / 4.5% daily drawdown</li>
-                        <li>80% profit split</li>
+                        <li>6 core modules · 9h video</li>
+                        <li>40 annotated chart drills</li>
+                        <li>Playbook &amp; checklist PDFs</li>
+                        <li>Position-size calculator</li>
+                        <li>Lifetime access &amp; updates</li>
                       </ul>
-                      <button class="ds-btn ds-btn--secondary" type="button" data-pv-jump="checkout" data-pv-plan="foundation">Start Foundation</button>
+                      <button class="ds-btn ds-btn--secondary" type="button" data-pv-jump="checkout" data-pv-plan="foundations">Start Foundations</button>
                     </article>
                     <article class="ds-card price-card is-featured">
-                      <div class="price-head"><h3 class="pv-h3">Prime</h3><span class="ds-badge ds-badge--accent">Most popular</span></div>
-                      <p class="pv-small">For serious traders ready to scale.</p>
-                      <p class="price-amount"><strong>$268</strong><span>one-time fee</span></p>
+                      <div class="price-head"><h3 class="pv-h3">Practitioner</h3><span class="ds-badge ds-badge--accent">Most popular</span></div>
+                      <p class="pv-small">For traders who want weekly chart labs and feedback.</p>
+                      <p class="price-amount"><strong>$149</strong><span>one-time fee</span></p>
                       <ul class="price-list">
-                        <li>$50,000 account</li>
-                        <li>9% profit target</li>
-                        <li>9% max / 4.5% daily drawdown</li>
-                        <li>80% profit split</li>
-                        <li>Fee refunded on first payout</li>
+                        <li>Everything in Foundations</li>
+                        <li>Weekly live chart labs</li>
+                        <li>Private community &amp; monthly Q&amp;A</li>
+                        <li>Trade-journal review templates</li>
+                        <li>30-day money-back guarantee</li>
                       </ul>
-                      <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="checkout" data-pv-plan="prime">Start Prime</button>
+                      <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="checkout" data-pv-plan="practitioner">Enroll in Practitioner</button>
                     </article>
                     <article class="ds-card price-card">
-                      <div class="price-head"><h3 class="pv-h3">Executive</h3><p class="pv-small">For experienced operators.</p></div>
-                      <p class="price-amount"><strong>$528</strong><span>one-time fee</span></p>
+                      <div class="price-head"><h3 class="pv-h3">Mentorship</h3><p class="pv-small">For traders who want personal feedback on their playbook.</p></div>
+                      <p class="price-amount"><strong>$349</strong><span>one-time fee</span></p>
                       <ul class="price-list">
-                        <li>$100,000 account</li>
-                        <li>9% profit target</li>
-                        <li>9% max / 4.5% daily drawdown</li>
-                        <li>80% profit split</li>
-                        <li>Scaling plan up to $1M</li>
+                        <li>Everything in Practitioner</li>
+                        <li>4 private 1:1 coaching sessions</li>
+                        <li>Personal playbook review</li>
+                        <li>8-week accountability check-ins</li>
                       </ul>
-                      <button class="ds-btn ds-btn--secondary" type="button" data-pv-jump="checkout" data-pv-plan="executive">Start Executive</button>
+                      <button class="ds-btn ds-btn--secondary" type="button" data-pv-jump="checkout" data-pv-plan="mentorship">Apply for Mentorship</button>
                     </article>
                   </div>
 
                   <div class="ds-card price-compact">
                     <div class="price-compact-lead">
-                      <span class="ds-badge ds-badge--accent">All tiers include</span>
-                      <h3 class="pv-h3">Same rules at every account size.</h3>
-                      <p class="pv-small">Two-phase evaluation · 9% target · 4.5% daily loss limit · 80% profit split.</p>
-                      <p class="price-amount"><strong>$68</strong><span>one-time from</span></p>
+                      <span class="ds-badge ds-badge--accent">Core curriculum included</span>
+                      <h3 class="pv-h3">Learn the same process at every tier.</h3>
+                      <p class="pv-small">Market structure · candles &amp; wicks · entry models · risk · journaling.</p>
+                      <p class="price-amount"><strong>$49</strong><span>one-time from</span></p>
                     </div>
                     <div class="price-compact-side">
                       <ul class="price-list price-list--cols">
-                        <li>Two-phase evaluation</li>
-                        <li>9% profit target per phase</li>
-                        <li>4.5% daily / 9% max drawdown</li>
-                        <li>80% profit split</li>
-                        <li>Fee refunded on first payout</li>
-                        <li>Scaling up to $1 million</li>
+                        <li>6 core modules · 9h video</li>
+                        <li>40 annotated chart drills</li>
+                        <li>Playbook &amp; checklist PDFs</li>
+                        <li>Weekly labs on Practitioner+</li>
+                        <li>Lifetime access &amp; updates</li>
+                        <li>30-day guarantee on Practitioner+</li>
                       </ul>
-                      <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="checkout" data-pv-plan="foundation">Start Foundation</button>
+                      <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="checkout" data-pv-plan="foundations">Start Foundations</button>
                     </div>
                   </div>
                 </div>
@@ -3109,8 +3110,8 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                   <div class="faq-head">
                     <p class="pv-index">08 / FAQ</p>
                     <h2 class="pv-h2" id="pvFaqTitle">Small questions, answered plainly.</h2>
-                    <p class="pv-section-desc">Still curious? Write to <strong>support-proptrader@ez2trader.com</strong> — the team answers within a day.</p>
-                    <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-pv-jump="checkout">Start Challenge</button>
+                    <p class="pv-section-desc">Still curious? Write to <strong>support@wickline.co</strong> — the team answers within a day.</p>
+                    <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-pv-jump="checkout">Start learning</button>
                   </div>
                   <div class="pv-3d pv-3d--faq" data-three-mount="faq" role="img" aria-label="Interactive Three.js object beside the FAQ">
                     <div class="pv-3d-stage">
@@ -3141,24 +3142,24 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                   </div>
                   <div class="faq-list" data-accordion-group>
                     <div class="ds-acc">
-                      <button class="ds-acc-trigger" type="button" id="faqBtn1" aria-expanded="true" aria-controls="faqBody1"><span>What is EZ2 Trader Prop Trader Challenge?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-                      <div class="ds-acc-body" id="faqBody1" role="region" aria-labelledby="faqBtn1"><p>A structured two-phase evaluation where traders prove discipline and consistency. Successful traders receive funded accounts and keep up to 80% of profits.</p></div>
+                      <button class="ds-acc-trigger" type="button" id="faqBtn1" aria-expanded="true" aria-controls="faqBody1"><span>What is Wickline?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+                      <div class="ds-acc-body" id="faqBody1" role="region" aria-labelledby="faqBtn1"><p>A self-paced price action course that teaches market structure, candles, wicks, supply and demand, entry models, and risk — with clean charts and no indicators required.</p></div>
                     </div>
                     <div class="ds-acc">
-                      <button class="ds-acc-trigger" type="button" id="faqBtn2" aria-expanded="false" aria-controls="faqBody2"><span>What are the profit target and drawdown rules?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-                      <div class="ds-acc-body" id="faqBody2" role="region" aria-labelledby="faqBtn2" hidden><p>Phase 1 and Phase 2 each require a 9% profit target with a 4.5% daily loss limit and 9% maximum drawdown. There is no time limit.</p></div>
+                      <button class="ds-acc-trigger" type="button" id="faqBtn2" aria-expanded="false" aria-controls="faqBody2"><span>Do I need trading experience?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+                      <div class="ds-acc-body" id="faqBody2" role="region" aria-labelledby="faqBtn2" hidden><p>No. Module 1 starts from how a candle forms and how to read structure; experienced traders can skip ahead to the entry models and risk modules.</p></div>
                     </div>
                     <div class="ds-acc">
-                      <button class="ds-acc-trigger" type="button" id="faqBtn3" aria-expanded="false" aria-controls="faqBody3"><span>How do I pay the challenge fee?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-                      <div class="ds-acc-body" id="faqBody3" role="region" aria-labelledby="faqBtn3" hidden><p>Pay by debit or credit card, or cryptocurrency (USDT). The fee is refunded with your first payout from a funded account.</p></div>
+                      <button class="ds-acc-trigger" type="button" id="faqBtn3" aria-expanded="false" aria-controls="faqBody3"><span>How do I pay for a course tier?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+                      <div class="ds-acc-body" id="faqBody3" role="region" aria-labelledby="faqBtn3" hidden><p>Pay by debit or credit card, or cryptocurrency (USDT). Each tier is a one-time fee with lifetime access — there is no subscription.</p></div>
                     </div>
                     <div class="ds-acc">
-                      <button class="ds-acc-trigger" type="button" id="faqBtn4" aria-expanded="false" aria-controls="faqBody4"><span>Can I retry the challenge?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-                      <div class="ds-acc-body" id="faqBody4" role="region" aria-labelledby="faqBtn4" hidden><p>Yes. Retry as many times as you like, with retry discounts offered to reduce costs.</p></div>
+                      <button class="ds-acc-trigger" type="button" id="faqBtn4" aria-expanded="false" aria-controls="faqBody4"><span>What is included in Practitioner and Mentorship?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+                      <div class="ds-acc-body" id="faqBody4" role="region" aria-labelledby="faqBtn4" hidden><p>Practitioner adds weekly live chart labs, private community, and journal templates. Mentorship adds four private 1:1 sessions plus a personal playbook review and 8-week check-ins.</p></div>
                     </div>
                     <div class="ds-acc">
-                      <button class="ds-acc-trigger" type="button" id="faqBtn5" aria-expanded="false" aria-controls="faqBody5"><span>How often can I withdraw?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-                      <div class="ds-acc-body" id="faqBody5" role="region" aria-labelledby="faqBtn5" hidden><p>The minimum withdrawal is $100. After each successful withdrawal, wait 14 days before submitting your next request.</p></div>
+                      <button class="ds-acc-trigger" type="button" id="faqBtn5" aria-expanded="false" aria-controls="faqBody5"><span>Is there a refund policy?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+                      <div class="ds-acc-body" id="faqBody5" role="region" aria-labelledby="faqBtn5" hidden><p>Foundations includes a 14-day refund window; Practitioner and Mentorship include a 30-day money-back guarantee. Contact support if the course is not the right fit.</p></div>
                     </div>
                   </div>
                 </div>
@@ -3167,12 +3168,12 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
               <!-- ============ START CTA ============ -->
               <section class="pv-section pv-start" id="pv-start" tabindex="-1" aria-labelledby="pvStartTitle">
                 <div class="pv-wrap">
-                  <p class="pv-start-kicker">Ready to prove your skill?</p>
-                  <h2 class="pv-start-title" id="pvStartTitle">Trade our capital. Keep up to 80% of profits.</h2>
-                  <p class="pv-start-desc">Join EZ2 Trader and trade with up to $300,000 in capital. Start your evaluation challenge today.</p>
+                  <p class="pv-start-kicker">Ready to read the chart?</p>
+                  <h2 class="pv-start-title" id="pvStartTitle">Learn price action. Trade with a process.</h2>
+                  <p class="pv-start-desc">Join Wickline and build a repeatable playbook from market structure to risk management — self-paced, with lifetime access.</p>
                   <div class="pv-actions">
-                    <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="checkout" data-pv-plan="prime">
-                      Start Challenge
+                    <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="checkout" data-pv-plan="practitioner">
+                      Start learning
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
                     </button>
                     <button class="ds-btn ds-btn--secondary" type="button" data-pv-jump="top">Back to top</button>
@@ -3213,12 +3214,12 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
               <div class="pv-wrap">
                 <div class="pv-footer-top">
                   <div class="pv-footer-lead">
-                    <h2 class="pv-footer-title">Empowering traders with institutional funding.</h2>
+                    <h2 class="pv-footer-title">Trading clarity comes from a repeatable process.</h2>
                     <div class="pv-footer-news">
-                      <p class="pv-footer-news-title">Get the EZ2 Trader challenge guide.</p>
-                      <p class="pv-footer-news-desc">Rules, tier updates, and trading education from EZ Square Labs. No spam, ever.</p>
+                      <p class="pv-footer-news-title">Get the Wickline starter kit.</p>
+                      <p class="pv-footer-news-desc">A 12-page price action primer, weekly chart notes, and course updates. No spam, ever.</p>
                       <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="lab" data-pv-focus="pvEmail">
-                        Get the challenge guide
+                        Get the starter kit
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
                       </button>
                     </div>
@@ -3234,15 +3235,15 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                     </div>
                     <div class="pv-foot-col">
                       <p class="pv-footer-h">How it works</p>
-                      <button class="pv-foot-link" type="button" data-pv-step="0">Prove</button>
-                      <button class="pv-foot-link" type="button" data-pv-step="1">Show</button>
-                      <button class="pv-foot-link" type="button" data-pv-step="2">Funded</button>
+                      <button class="pv-foot-link" type="button" data-pv-step="0">Context</button>
+                      <button class="pv-foot-link" type="button" data-pv-step="1">Setup</button>
+                      <button class="pv-foot-link" type="button" data-pv-step="2">Risk</button>
                     </div>
                   </div>
                 </div>
-                <div class="pv-footer-word" aria-hidden="true">EZ2 Trader</div>
+                <div class="pv-footer-word" aria-hidden="true">Wickline</div>
                 <div class="pv-footer-compact">
-                  <p class="pv-footer-compact-brand">EZ2 Trader</p>
+                  <p class="pv-footer-compact-brand">Wickline</p>
                   <div class="pv-footer-compact-links">
                     <button class="pv-foot-link" type="button" data-pv-jump="lab">Toolkit</button>
                     <button class="pv-foot-link pv-foot-link--elements" type="button" data-pv-jump="elements">Elements</button>
@@ -3253,7 +3254,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                   </div>
                 </div>
                 <div class="pv-footer-bottom">
-                  <span>© 2026 EZ2 Trader. All Rights Reserved.</span>
+                  <span>© 2026 Wickline. All Rights Reserved.</span>
                   <span class="pv-mono">Made with Selector · DS–08</span>
                 </div>
               </div>
@@ -3268,14 +3269,14 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
               <div class="pv-pay-view" id="pvPayForm">
                 <p class="pv-pay-kicker"><span class="pv-pay-dot" aria-hidden="true"></span> Demo checkout · no real charge</p>
                 <h3 class="pv-pay-title" id="pvPayTitle">Checkout in <em>one tap.</em></h3>
-                <p class="pv-pay-lead">Pick a challenge tier, tap pay, get your receipt. No forms, no card fields — this is a simulation.</p>
-                <div class="pv-pay-plans" id="pvPayPlans" role="radiogroup" aria-label="EZ2 Trader challenge tier"></div>
+                <p class="pv-pay-lead">Pick a course tier, tap pay, get your receipt. No forms, no card fields — this is a simulation.</p>
+                <div class="pv-pay-plans" id="pvPayPlans" role="radiogroup" aria-label="Wickline course tier"></div>
                 <div class="pv-pay-row">
-                  <div class="pv-pay-bill pv-pay-bill--static"><span>One-time challenge fee</span></div>
-                  <div class="pv-pay-due"><span>Due today</span><strong id="pvPayDue">$72.00</strong></div>
+                  <div class="pv-pay-bill pv-pay-bill--static"><span>One-time course fee</span></div>
+                  <div class="pv-pay-due"><span>Due today</span><strong id="pvPayDue">$149.00</strong></div>
                 </div>
                 <p class="pv-pay-note" id="pvPayDueNote"></p>
-                <button class="ds-btn ds-btn--primary pv-pay-btn" id="pvPayBtn" type="button">Pay $72.00</button>
+                <button class="ds-btn ds-btn--primary pv-pay-btn" id="pvPayBtn" type="button">Pay $149.00</button>
                 <p class="pv-pay-fine">Demo card •••• 4242 · nothing is charged or sent. Receipt is simulated.</p>
               </div>
               <div class="pv-pay-view pv-pay-center" id="pvPayPaying" hidden>
@@ -3290,7 +3291,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                   <b class="pv-pay-stamp">PAID</b>
                 </div>
                 <div class="pv-pay-receipt" id="pvPayReceipt">
-                  <div class="pv-pay-rhead"><span>EZ2 TRADER</span><span>RECEIPT · SIMULATED</span></div>
+                  <div class="pv-pay-rhead"><span>WICKLINE</span><span>RECEIPT · SIMULATED</span></div>
                   <dl class="pv-pay-rows">
                     <div><dt>Receipt</dt><dd id="pvPayNo"></dd></div>
                     <div><dt>Date</dt><dd id="pvPayDate"></dd></div>
@@ -3300,11 +3301,11 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                   <div class="pv-pay-line"><span id="pvPayLineLabel"></span><b id="pvPayLineAmt"></b></div>
                   <div class="pv-pay-total"><span>Total paid</span><strong id="pvPayTotal"></strong></div>
                   <p class="pv-pay-next" id="pvPayNext"></p>
-                  <div class="pv-pay-rfoot"><span>Good luck on your challenge.</span><span>Demo only · no real payment</span></div>
+                  <div class="pv-pay-rfoot"><span>Good luck with your practice.</span><span>Demo only · no real payment</span></div>
                 </div>
                 <div class="pv-pay-actions">
                   <button class="ds-btn ds-btn--primary" type="button" data-co-close id="pvPayDoneBtn">Done</button>
-                  <button class="ds-btn ds-btn--secondary" type="button" data-co-again>Buy another challenge</button>
+                  <button class="ds-btn ds-btn--secondary" type="button" data-co-again>Enroll in another tier</button>
                 </div>
               </div>
             </section>
@@ -3494,15 +3495,15 @@ const LIB_DEFAULTS = (() => { const p = LIB_PRESETS[0], o = { preset: p.id }; LI
    Checkout (Library section `checkout`) — instant simulated payment popup/toast.
    No forms, no card fields: click a CTA → popup (or toast) → Pay → PAID +
    simulated receipt. Shared by the live preview (app-core) and export (engine).
-   Amounts are USD; one-time challenge fees (Foundation / Prime / Executive).
+   Amounts are USD; one-time course fees (Foundations / Practitioner / Mentorship).
    ============================================================ */
 const CHECKOUT_PLANS = [
-  { id: 'foundation', name: 'Foundation', blurb: '10K account · 9% target', fee: 68, account: '$10,000', cta: 'Start Foundation',
-    features: ['$10,000 account', '9% profit target', '9% max / 4.5% daily drawdown', '80% profit split', 'No time limit'] },
-  { id: 'prime', name: 'Prime', blurb: '50K account · most popular', fee: 268, account: '$50,000', cta: 'Start Prime', featured: true,
-    features: ['$50,000 account', '9% profit target', '9% max / 4.5% daily drawdown', '80% profit split', 'Fee refunded on first payout'] },
-  { id: 'executive', name: 'Executive', blurb: '100K account · scaling plan', fee: 528, account: '$100,000', cta: 'Start Executive',
-    features: ['$100,000 account', '9% profit target', '9% max / 4.5% daily drawdown', '80% profit split', 'Scaling up to $1M'] }
+  { id: 'foundations', name: 'Foundations', blurb: 'Self-paced core course', fee: 49, account: '6 modules · lifetime access', cta: 'Start Foundations',
+    features: ['6 core modules · 9h video', '40 annotated chart drills', 'Playbook & checklist PDFs', 'Position-size calculator', 'Lifetime access & updates'] },
+  { id: 'practitioner', name: 'Practitioner', blurb: 'Course + weekly chart labs', fee: 149, account: '6 modules + weekly labs', cta: 'Enroll in Practitioner', featured: true,
+    features: ['Everything in Foundations', 'Weekly live chart labs', 'Private community & monthly Q&A', 'Trade-journal review templates', '30-day money-back guarantee'] },
+  { id: 'mentorship', name: 'Mentorship', blurb: 'Course + 1:1 coaching', fee: 349, account: '6 modules + 1:1 coaching', cta: 'Apply for Mentorship',
+    features: ['Everything in Practitioner', '4 private 1:1 coaching sessions', 'Personal playbook review', '8-week accountability check-ins'] }
 ];
 const checkoutPlan = id => CHECKOUT_PLANS.find(p => p.id === id) || CHECKOUT_PLANS[1];
 
@@ -10171,6 +10172,7 @@ body[data-proof="stats"] .ds-proof .ds-container { display: grid; grid-template-
 .ds-feature-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--grid-gap) + var(--space-4)); align-items: center; }
 .ds-feature-row.is-reversed .ds-feature-visual { order: -1; }
 .ds-feature-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.ds-feature-copy > * { max-width: 100%; }
 .ds-feature-copy .ds-h3 { font-size: var(--fs-h3); }
 .ds-feature-copy p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: var(--leading-body); }
 .ds-feature-visual { padding: var(--space-5); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
@@ -10651,17 +10653,17 @@ function _stHeader(b) {
   if (b.features !== 'off') links.push(['#features', 'Features', '']);
   if (b.showElements) links.push(['#elements', 'Elements', '']);
   if (b.pricing !== 'off') links.push(['#pricing', 'Pricing', '']);
-  if (co) links.push(['#checkout', 'Checkout', ' data-checkout-link data-checkout-plan="prime"']);
+  if (co) links.push(['#checkout', 'Checkout', ' data-checkout-link data-checkout-plan="practitioner"']);
   if (b.faq !== 'off' && links.length < 4) links.push(['#faq', 'FAQ', '']);
   if (!links.length) links.push(['#signup', 'Sign up', '']);
   const cta = co
-    ? `<a class="ds-btn ds-btn--primary ds-btn--sm" href="#checkout" data-checkout-plan="prime">Start Challenge</a>`
-    : `<a class="ds-btn ds-btn--primary ds-btn--sm" href="#signup">Start Challenge</a>`;
+    ? `<a class="ds-btn ds-btn--primary ds-btn--sm" href="#checkout" data-checkout-plan="practitioner">Start learning</a>`
+    : `<a class="ds-btn ds-btn--primary ds-btn--sm" href="#signup">Start learning</a>`;
   return `<header class="ds-site-header">
     <div class="ds-container">
-      <a class="ds-brand" href="#top"><span class="ds-brand-mark" aria-hidden="true">E2</span>EZ2 Trader</a>
+      <a class="ds-brand" href="#top"><span class="ds-brand-mark" aria-hidden="true">WL</span>Wickline</a>
       <nav class="ds-nav-links" aria-label="Primary">${links.slice(0, 4).map(l => `<a href="${l[0]}"${l[2]}>${l[1]}</a>`).join('')}</nav>
-      <span class="ds-nav-note">MT5 · 2-phase evaluation</span>
+      <span class="ds-nav-note">Price Action · 6 modules</span>
       ${cta}
     </div>
   </header>`;
@@ -10696,22 +10698,22 @@ function _stHero(b, t3) {
   const three = t3 || { place: 'off' };
   const second = b.features !== 'off' ? ['#features', 'See the toolkit'] : b.showElements ? ['#elements', 'See the elements'] : ['#signup', 'See how it works'];
   const heroArt = _threePlaces(three.place).includes('hero') ? _threeSlot('hero', three) : `<div class="ds-hero-card">
-          <div class="ds-hero-card-top"><span>Challenge / 50K</span><span class="ds-badge ds-badge--neutral">Prime · 50K</span></div>
+          <div class="ds-hero-card-top"><span>Chart drill / ES</span><span class="ds-badge ds-badge--neutral">Practitioner · Module 2</span></div>
           <div class="ds-hero-card-art"></div>
-          <div class="ds-hero-card-foot"><strong>Profit target 9%.</strong> Daily loss 4.5%.</div>
+          <div class="ds-hero-card-foot"><strong>Entry 4,812.5.</strong> Stop 4,798.0.</div>
         </div>`;
   return `<section class="ds-hero" id="top" aria-labelledby="hero-title">
     <div class="ds-container ds-hero-inner">
       <div class="ds-hero-copy">
-        <span class="ds-kicker"><i aria-hidden="true"></i>EZ2 Trader · MT5 Prop Trading Challenge</span>
-        <h1 class="ds-h1" id="hero-title">Trade our capital. Keep up to <em>80% of profits.</em></h1>
-        <p class="ds-lead">Pass two phases of evaluation in a simulated environment and unlock a live funded account — with transparent rules, fair risk limits, and real payouts.</p>
+        <span class="ds-kicker"><i aria-hidden="true"></i>Wickline · Price Action Trading Course</span>
+        <h1 class="ds-h1" id="hero-title">Trade what you see. Not what you <em>feel.</em></h1>
+        <p class="ds-lead">A six-module price action course that teaches you to read market structure, candles, liquidity, and risk — on any market, any timeframe, with no indicators required.</p>
         <div class="ds-btn-row">
-          <a class="ds-btn ds-btn--primary" href="${b.checkout !== 'off' ? '#checkout' : '#signup'}"${b.checkout !== 'off' ? ' data-checkout-plan="prime"' : ''}>Start Challenge</a>
+          <a class="ds-btn ds-btn--primary" href="${b.checkout !== 'off' ? '#checkout' : '#signup'}"${b.checkout !== 'off' ? ' data-checkout-plan="practitioner"' : ''}>Start learning</a>
           <a class="ds-btn ds-btn--secondary" href="${second[0]}">${second[1]}</a>
           <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-theme-toggle aria-pressed="false">Switch to dark theme</button>
         </div>
-        <p class="ds-note">Two-phase evaluation · 9% profit target · 4.5% daily loss limit · no time limit.</p>
+        <p class="ds-note">Self-paced · 6 modules · 40 chart drills · lifetime access.</p>
       </div>
       <div class="ds-hero-art" aria-hidden="true">${heroArt}</div>
     </div>
@@ -10722,79 +10724,79 @@ function _stProof(b) {
   if (b.proof === 'logos') {
     return `<section class="ds-proof" aria-label="Trusted by careful teams">
     <div class="ds-container">
-      <p class="ds-logos-label">Trade on · learn with</p>
-      <span class="ds-logo">MetaTrader 5</span><span class="ds-logo is-italic">EZ Square Labs</span><span class="ds-logo">EZ2 Hub</span><span class="ds-logo">TikTok</span><span class="ds-logo">YouTube</span>
+      <p class="ds-logos-label">Markets you will learn to read</p>
+      <span class="ds-logo">Futures</span><span class="ds-logo is-italic">Forex</span><span class="ds-logo">Crypto</span><span class="ds-logo">Indices</span><span class="ds-logo">Gold</span>
     </div>
   </section>`;
   }
   if (b.proof === 'quote') {
-    return `<section class="ds-proof" aria-label="A note from EZ2 Trader">
+    return `<section class="ds-proof" aria-label="A note from Wickline">
     <div class="ds-container">
       <figure class="ds-quote-wrap">
-        <blockquote><p>“Every decision counts in trading — and one of the most important is who you partner with.”</p></blockquote>
-        <figcaption><span class="ds-avatar ds-avatar--accent" aria-hidden="true">EZ</span><span><strong>EZ2 Trader</strong>The firm, the tech, and the counterparty</span></figcaption>
+        <blockquote><p>“The edge is not the indicator — it is reading price clearly and executing the same playbook every day.”</p></blockquote>
+        <figcaption><span class="ds-avatar ds-avatar--accent" aria-hidden="true">WL</span><span><strong>Wickline</strong>Price action, risk, and repetition</span></figcaption>
       </figure>
     </div>
   </section>`;
   }
-  return `<section class="ds-proof" aria-label="EZ2 Trader in numbers">
+  return `<section class="ds-proof" aria-label="Wickline in numbers">
     <div class="ds-container">
-      <div class="ds-stat"><strong>25+</strong><span>years of global trading experience</span></div>
-      <div class="ds-stat"><strong>$300K</strong><span>maximum challenge capital</span></div>
-      <div class="ds-stat"><strong>80%</strong><span>profit split on funded accounts</span></div>
+      <div class="ds-stat"><strong>12K+</strong><span>students in 60 countries</span></div>
+      <div class="ds-stat"><strong>6</strong><span>core modules from structure to risk</span></div>
+      <div class="ds-stat"><strong>40</strong><span>annotated chart drills</span></div>
     </div>
   </section>`;
 }
 function _stFeatures(b) {
   if (b.features === 'off') return '';
   const items = [
-    ['01', 'Transparent & Fair Risk Rules', 'No unrealistic drawdowns or hidden traps. One simple rule: protect the account while hitting your target.'],
-    ['02', 'Institutional-Style Monitoring', 'Real-time dashboards, daily risk tracking, and performance analytics — without a countdown clock.'],
-    ['03', 'Trade at Your Own Pace', 'No time limit. Trade overnight or through news events, with your own strategy and timeframe.'],
-    ['04', 'Academy-Level Education', 'Access EZ Square Labs: guides, webinars, and mentorship to build your own playbook.']
+    ['01', 'Plain-Language Market Structure', 'Read trends, ranges, and shifts without a screen full of indicators. One clean chart, one clear story.'],
+    ['02', 'Candles & Wicks That Mean Something', 'Learn what rejection, momentum, and exhaustion look like — and where to wait for confirmation.'],
+    ['03', 'A Repeatable Entry Model', 'One setup checklist from context to entry, stop, and target — practiced across 40 annotated chart drills.'],
+    ['04', 'Risk & Psychology First', 'Position sizing, R-multiples, and a journal routine that keeps one bad trade from becoming a bad week.']
   ];
   const head = `<div class="ds-section-head">
-      <p class="ds-eyebrow">02 / Why EZ2</p>
-      <h2 class="ds-h2" id="features-title">Built for traders who <em>think ahead.</em></h2>
-      <p class="ds-small">Four reasons traders choose EZ2 Trader — transparent rules, institutional-style monitoring, flexible pacing, and academy-level education.</p>
+      <p class="ds-eyebrow">02 / Why Wickline</p>
+      <h2 class="ds-h2" id="features-title">Built for traders who want <em>clarity.</em></h2>
+      <p class="ds-small">Four reasons traders learn with Wickline — a plain-language method, annotated charts, a repeatable playbook, and drills that build real screen time.</p>
     </div>`;
   let body = '';
   if (b.features === 'rows') {
     body = `<div class="ds-feature-rows">
       <article class="ds-feature-row">
         <div class="ds-feature-copy">
-          <p class="ds-eyebrow" style="color: var(--accent);">Phase 1 · Prove Your Edge</p>
-          <h3 class="ds-h3">Meet the 9% profit target at your own pace.</h3>
-          <p>Trade a demo account, respect the 4.5% daily loss limit and 9% maximum drawdown, and prove discipline in Phase 1.</p>
-          <ul class="ds-ticks"><li>No time limit — complete the evaluation on your schedule.</li><li>Real-time dashboards and daily risk tracking.</li></ul>
+          <p class="ds-eyebrow" style="color: var(--accent);">Module 1–2 · Read the Chart</p>
+          <h3 class="ds-h3">Learn to see structure before you place a trade.</h3>
+          <p>Start with market structure, trends, ranges, and the anatomy of a candle. Every lesson uses clean 4H and 15M charts with no indicators in the way.</p>
+          <ul class="ds-ticks"><li>Structure, candles, and wick rejection — explained with 12 annotated charts.</li><li>A one-page pre-trade checklist you can keep next to your screen.</li></ul>
           <a class="ds-btn ds-btn--secondary ds-btn--sm" href="#signup">See the toolkit</a>
         </div>
-        <div class="ds-feature-visual" aria-hidden="true"><div class="ds-mock"><span class="ds-mock-bar is-strong"></span><span class="ds-mock-bar"></span><span class="ds-mock-bar is-short"></span><span class="ds-mock-cta">Start challenge</span></div></div>
+        <div class="ds-feature-visual" aria-hidden="true"><div class="ds-mock"><span class="ds-mock-bar is-strong"></span><span class="ds-mock-bar"></span><span class="ds-mock-bar is-short"></span><span class="ds-mock-cta">Start learning</span></div></div>
       </article>
       <article class="ds-feature-row is-reversed">
         <div class="ds-feature-copy">
-          <p class="ds-eyebrow" style="color: var(--accent-2);">Phase 2 · Show Consistency</p>
-          <h3 class="ds-h3">Pass Phase 2 and unlock real funding.</h3>
-          <p>Phase 2 reinforces the same profit and drawdown rules. Successful completion leads to a live funded account with profit splits up to 80%.</p>
-          <ul class="ds-ticks"><li>Same 9% target and 9% / 4.5% drawdown limits.</li><li>Scaling plan up to $1 million for consistent traders.</li></ul>
+          <p class="ds-eyebrow" style="color: var(--accent-2);">Module 3–5 · Build the Playbook</p>
+          <h3 class="ds-h3">Turn a setup into a repeatable process.</h3>
+          <p>Move from supply and demand zones into entry models, stop placement, and targets. Each module ends with a drill so the process becomes muscle memory.</p>
+          <ul class="ds-ticks"><li>Entry models for breakouts, pullbacks, and failed breaks.</li><li>Templates for a trading plan, journal, and risk log.</li></ul>
           <a class="ds-btn ds-btn--secondary ds-btn--sm" href="#signup">See the toolkit</a>
         </div>
-        <div class="ds-feature-visual" aria-hidden="true"><div class="ds-mock"><span class="ds-mock-bar"></span><span class="ds-mock-bar is-short"></span><span class="ds-mock-bar is-strong"></span><span class="ds-mock-cta">Get funded</span></div></div>
+        <div class="ds-feature-visual" aria-hidden="true"><div class="ds-mock"><span class="ds-mock-bar"></span><span class="ds-mock-bar is-short"></span><span class="ds-mock-bar is-strong"></span><span class="ds-mock-cta">See the playbook</span></div></div>
       </article>
     </div>`;
   } else if (b.features === 'showcase') {
     body = `<div class="ds-showcase">
       <div class="ds-board" aria-hidden="true">
-        <div class="ds-board-tile is-accent"><small>Account</small><strong>$50K</strong><span>challenge size</span></div>
-        <div class="ds-board-tile"><small>Profit target</small><strong>9%</strong><span>per phase</span></div>
-        <div class="ds-board-tile is-ink"><small>Daily loss</small><strong>4.5%</strong><span>hard limit</span></div>
-        <div class="ds-board-tile"><small>Profit split</small><strong>80%</strong><span>funded</span></div>
+        <div class="ds-board-tile is-accent"><small>Modules</small><strong>6</strong><span>core lessons</span></div>
+        <div class="ds-board-tile"><small>Drills</small><strong>40</strong><span>annotated charts</span></div>
+        <div class="ds-board-tile is-ink"><small>Risk</small><strong>1%</strong><span>per trade</span></div>
+        <div class="ds-board-tile"><small>Playbook</small><strong>1</strong><span>repeatable process</span></div>
       </div>
       <ol class="ds-number-list">
-        <li><b>01</b><div><h3 class="ds-h3">Prove your edge.</h3><p>Trade a demo account, meet profit targets, and respect drawdown limits — at your own pace.</p></div></li>
-        <li><b>02</b><div><h3 class="ds-h3">Show consistency.</h3><p>Pass Phase 1, then hit a smaller profit target under the same rules in Phase 2.</p></div></li>
-        <li><b>03</b><div><h3 class="ds-h3">Get funded.</h3><p>Trade a live account with real capital and keep up to 80% of your profits.</p></div></li>
-        <li><b>04</b><div><h3 class="ds-h3">Scale up.</h3><p>Consistent traders may qualify for scaled capital up to $1 million.</p></div></li>
+        <li><b>01</b><div><h3 class="ds-h3">Read the market.</h3><p>Map structure, key levels, and liquidity using candles and wicks — without indicators.</p></div></li>
+        <li><b>02</b><div><h3 class="ds-h3">Wait for the setup.</h3><p>Use one entry-model checklist to separate clean pullbacks, breakouts, and failed breaks from noise.</p></div></li>
+        <li><b>03</b><div><h3 class="ds-h3">Manage the risk.</h3><p>Size every position in R, place stops behind structure, and define targets before you enter.</p></div></li>
+        <li><b>04</b><div><h3 class="ds-h3">Review and repeat.</h3><p>Log each trade in a journal and use weekly chart drills to build consistency.</p></div></li>
       </ol>
     </div>`;
   } else {
@@ -10827,18 +10829,18 @@ function _stElements(b) {
         </div>
         <div class="ds-card ds-stack">
           <h3 class="ds-h3">Alerts</h3>
-          <div class="ds-alert ds-alert--info"><span class="ds-alert-ico" aria-hidden="true">i</span><div><strong>Challenge accounts from $10K to $300K.</strong><p>Two-phase evaluation · 9% profit target · 4.5% daily loss limit.</p></div></div>
-          <div class="ds-alert ds-alert--success"><span class="ds-alert-ico" aria-hidden="true">✓</span><div><strong>Payment confirmed.</strong><p>Your demo account credentials are on the way.</p></div></div>
-          <div class="ds-alert ds-alert--error"><span class="ds-alert-ico" aria-hidden="true">!</span><div><strong>Drawdown limit reached.</strong><p>This phase ends immediately — review your risk report before retrying.</p></div></div>
+          <div class="ds-alert ds-alert--info"><span class="ds-alert-ico" aria-hidden="true">i</span><div><strong>New: Module 4 entry-model drills.</strong><p>Breakout, pullback, and failed-break setups with 40 annotated charts.</p></div></div>
+          <div class="ds-alert ds-alert--success"><span class="ds-alert-ico" aria-hidden="true">✓</span><div><strong>Enrollment confirmed.</strong><p>Your course dashboard and starter kit are on the way.</p></div></div>
+          <div class="ds-alert ds-alert--error"><span class="ds-alert-ico" aria-hidden="true">!</span><div><strong>Risk limit hit.</strong><p>Three losing trades in a row — step away and review the journal before the next setup.</p></div></div>
         </div>
         <div class="ds-card ds-stack">
           <h3 class="ds-h3">Tabs</h3>
-          <div class="ds-tabs" role="tablist" aria-label="EZ2 Trader design notes">
+          <div class="ds-tabs" role="tablist" aria-label="Wickline design notes">
             <button class="ds-tab" type="button" role="tab" id="s-tab-1" aria-selected="true" aria-controls="s-panel-1" tabindex="0">Overview</button>
             <button class="ds-tab" type="button" role="tab" id="s-tab-2" aria-selected="false" aria-controls="s-panel-2" tabindex="-1">Details</button>
             <button class="ds-tab" type="button" role="tab" id="s-tab-3" aria-selected="false" aria-controls="s-panel-3" tabindex="-1">Notes</button>
           </div>
-          <div class="ds-tabpanel" id="s-panel-1" role="tabpanel" aria-labelledby="s-tab-1" tabindex="0"><p><strong>One calm surface.</strong> Everything shares the same radius, border and depth tokens, so a button, a tab and a challenge card feel like they came from the same hand.</p></div>
+          <div class="ds-tabpanel" id="s-panel-1" role="tabpanel" aria-labelledby="s-tab-1" tabindex="0"><p><strong>One calm surface.</strong> Everything shares the same radius, border and depth tokens, so a button, a tab and a course card feel like they came from the same hand.</p></div>
           <div class="ds-tabpanel" id="s-panel-2" role="tabpanel" aria-labelledby="s-tab-2" tabindex="0" hidden><p><strong>Depth is a choice.</strong> Switch Components to Flat, Soft or Offset and every button, card and alert follows.</p></div>
           <div class="ds-tabpanel" id="s-panel-3" role="tabpanel" aria-labelledby="s-tab-3" tabindex="0" hidden><p><strong>States are part of the element.</strong> Hover, focus, loading, invalid and success are designed together.</p></div>
         </div>
@@ -10846,16 +10848,16 @@ function _stElements(b) {
           <h3 class="ds-h3" style="margin-bottom: var(--space-2);">Accordion</h3>
           <div class="ds-stack" data-accordion-group>
             <div class="ds-acc">
-              <button class="ds-acc-trigger" type="button" id="s-acc-btn-1" aria-expanded="true" aria-controls="s-acc-body-1"><span>What is the profit target?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-              <div class="ds-acc-body" id="s-acc-body-1" role="region" aria-labelledby="s-acc-btn-1"><p>Phase 1 and Phase 2 each require a 9% profit target with a 4.5% daily loss limit and 9% maximum drawdown.</p></div>
+              <button class="ds-acc-trigger" type="button" id="s-acc-btn-1" aria-expanded="true" aria-controls="s-acc-body-1"><span>Do I need indicators to follow this course?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+              <div class="ds-acc-body" id="s-acc-body-1" role="region" aria-labelledby="s-acc-btn-1"><p>No. Everything is taught on price action alone — structure, candles, wicks, levels, and risk.</p></div>
             </div>
             <div class="ds-acc">
-              <button class="ds-acc-trigger" type="button" id="s-acc-btn-2" aria-expanded="false" aria-controls="s-acc-body-2"><span>Is there a time limit?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-              <div class="ds-acc-body" id="s-acc-body-2" role="region" aria-labelledby="s-acc-btn-2" hidden><p>No. Complete the evaluation at your own pace — there is no countdown clock.</p></div>
+              <button class="ds-acc-trigger" type="button" id="s-acc-btn-2" aria-expanded="false" aria-controls="s-acc-body-2"><span>How much time should I study each week?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+              <div class="ds-acc-body" id="s-acc-body-2" role="region" aria-labelledby="s-acc-btn-2" hidden><p>Most students spend three to four hours per week; the course is self-paced with lifetime access.</p></div>
             </div>
             <div class="ds-acc">
-              <button class="ds-acc-trigger" type="button" id="s-acc-btn-3" aria-expanded="false" aria-controls="s-acc-body-3"><span>Can I retry the challenge?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
-              <div class="ds-acc-body" id="s-acc-body-3" role="region" aria-labelledby="s-acc-btn-3" hidden><p>Yes. Retry as many times as you like, with retry discounts offered to reduce costs.</p></div>
+              <button class="ds-acc-trigger" type="button" id="s-acc-btn-3" aria-expanded="false" aria-controls="s-acc-body-3"><span>Can I retake the modules?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
+              <div class="ds-acc-body" id="s-acc-body-3" role="region" aria-labelledby="s-acc-btn-3" hidden><p>Yes. Every lesson and drill stays available, and you can retake the quizzes as often as you like.</p></div>
             </div>
           </div>
         </div>
@@ -10864,39 +10866,39 @@ function _stElements(b) {
           <div class="ds-grid ds-grid--2" style="gap: var(--space-5); align-items: start;">
             <div class="ds-stack" data-search-demo>
               <div class="ds-field">
-                <label for="s-search">Search challenge rules</label>
+                <label for="s-search">Search course topics</label>
                 <div class="ds-search" data-search>
                   <span class="ds-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></span>
-                  <input class="ds-search-input" id="s-search" type="text" inputmode="search" enterkeyhint="search" placeholder="Try “drawdown” or “payout”…" autocomplete="off" spellcheck="false" aria-describedby="s-search-status">
+                  <input class="ds-search-input" id="s-search" type="text" inputmode="search" enterkeyhint="search" placeholder="Try “wicks” or “risk”…” autocomplete="off" spellcheck="false" aria-describedby="s-search-status">
                   <button class="ds-search-clear" type="button" data-search-clear aria-label="Clear search" hidden><span aria-hidden="true">×</span></button>
                 </div>
-                <p class="ds-help" id="s-search-status" data-search-status role="status" aria-live="polite">4 rules</p>
+                <p class="ds-help" id="s-search-status" data-search-status role="status" aria-live="polite">4 topics</p>
               </div>
               <ul class="ds-search-list" data-search-list>
-                <li data-keywords="profit target 9% phase rule">Profit target: 9% per phase <span>Rule</span></li>
-                <li data-keywords="daily loss limit 4.5% risk">Daily loss limit: 4.5% <span>Risk</span></li>
-                <li data-keywords="maximum drawdown 9% limit">Maximum drawdown: 9% <span>Limit</span></li>
-                <li data-keywords="payout minimum 100 withdrawal">Payout minimum: $100 <span>Payout</span></li>
+                <li data-keywords="market structure trend range higher highs">Market structure: trends &amp; ranges <span>Module 1</span></li>
+                <li data-keywords="candles wicks rejection momentum">Candles &amp; wicks: reading rejection <span>Module 2</span></li>
+                <li data-keywords="supply demand liquidity zones">Supply, demand &amp; liquidity zones <span>Module 3</span></li>
+                <li data-keywords="risk position sizing stop loss journal">Risk: 1% rule &amp; stop placement <span>Module 5</span></li>
               </ul>
-              <p class="ds-search-empty" data-search-empty hidden>No rules match that search.</p>
+              <p class="ds-search-empty" data-search-empty hidden>No topics match that search.</p>
             </div>
             <div class="ds-stack">
               <div class="ds-field">
-                <span class="ds-label" id="s-sort-label">Sort rules by</span>
-                <div class="ds-dropdown" data-dropdown data-default="Phase order">
+                <span class="ds-label" id="s-sort-label">Sort topics by</span>
+                <div class="ds-dropdown" data-dropdown data-default="Curriculum order">
                   <button class="ds-select ds-dropdown-trigger" type="button" id="s-sort-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="s-sort-label s-sort-value" aria-controls="s-sort-list">
-                    <span class="ds-dropdown-value" id="s-sort-value" data-dropdown-value>Phase order</span><span class="ds-dropdown-caret" aria-hidden="true"></span>
+                    <span class="ds-dropdown-value" id="s-sort-value" data-dropdown-value>Curriculum order</span><span class="ds-dropdown-caret" aria-hidden="true"></span>
                   </button>
                   <ul class="ds-dropdown-menu" id="s-sort-list" role="listbox" aria-labelledby="s-sort-label" hidden>
-                    <li class="ds-dropdown-option" id="s-sort-opt-0" role="option" data-value="Phase order" aria-selected="true"><span>Phase order</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
-                    <li class="ds-dropdown-option" id="s-sort-opt-1" role="option" data-value="Risk level" aria-selected="false"><span>Risk level</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
-                    <li class="ds-dropdown-option" id="s-sort-opt-2" role="option" data-value="Account size" aria-selected="false"><span>Account size</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
-                    <li class="ds-dropdown-option" id="s-sort-opt-3" role="option" data-value="Payout" aria-selected="false"><span>Payout</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
+                    <li class="ds-dropdown-option" id="s-sort-opt-0" role="option" data-value="Curriculum order" aria-selected="true"><span>Curriculum order</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
+                    <li class="ds-dropdown-option" id="s-sort-opt-1" role="option" data-value="Difficulty" aria-selected="false"><span>Difficulty</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
+                    <li class="ds-dropdown-option" id="s-sort-opt-2" role="option" data-value="Module" aria-selected="false"><span>Module</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
+                    <li class="ds-dropdown-option" id="s-sort-opt-3" role="option" data-value="Newest" aria-selected="false"><span>Newest</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
                   </ul>
                 </div>
               </div>
               <div class="ds-field">
-                <span class="ds-label" id="s-time-label">Preferred trading session</span>
+                <span class="ds-label" id="s-time-label">Preferred chart review time</span>
                 <div class="ds-time" data-time data-default="07:30">
                   <button class="ds-select ds-time-trigger" type="button" id="s-time-trigger" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="s-time-label s-time-value">
                     <span class="ds-time-value-wrap"><span class="ds-time-clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ds-time-value" id="s-time-value" data-time-value>07:30</span></span>
@@ -10923,9 +10925,9 @@ function _stElements(b) {
                 <button class="ds-btn ds-btn--primary" type="button" data-dialog-open="s-dialog-layer" aria-haspopup="dialog">Open themed dialog</button>
                 <div class="ds-dialog-layer" id="s-dialog-layer" hidden>
                   <div class="ds-dialog" role="dialog" aria-modal="true" aria-labelledby="s-dialog-title" aria-describedby="s-dialog-desc" tabindex="-1">
-                    <div class="ds-dialog-head"><h4 class="ds-dialog-title" id="s-dialog-title">Reset this challenge?</h4><button class="ds-dialog-x" type="button" data-dialog-close aria-label="Close dialog"><span aria-hidden="true">×</span></button></div>
-                    <p class="ds-dialog-desc" id="s-dialog-desc">This resets the demo account and clears the current evaluation progress.</p>
-                    <div class="ds-dialog-actions"><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-dialog-close>Cancel</button><button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-dialog-confirm data-dialog-message="Challenge reset in this demo.">Reset challenge</button></div>
+                    <div class="ds-dialog-head"><h4 class="ds-dialog-title" id="s-dialog-title">Reset this workshop?</h4><button class="ds-dialog-x" type="button" data-dialog-close aria-label="Close dialog"><span aria-hidden="true">×</span></button></div>
+                    <p class="ds-dialog-desc" id="s-dialog-desc">This clears the demo workshop progress and resets every interactive control.</p>
+                    <div class="ds-dialog-actions"><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-dialog-close>Cancel</button><button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-dialog-confirm data-dialog-message="Workshop reset in this demo.">Reset workshop</button></div>
                   </div>
                 </div>
               </div>
@@ -10933,10 +10935,10 @@ function _stElements(b) {
             </div>
             <div class="ds-stack" style="align-items: flex-start;">
               <p class="ds-help" style="margin: 0;">No OS dialogs or native selects anywhere: these widgets are built from the same radius, border, shadow and palette tokens as everything else.</p>
-              <button class="ds-btn ds-btn--secondary" type="button" data-toast-show="Challenge rules saved." data-toast-title="Saved">Show themed toast</button>
+              <button class="ds-btn ds-btn--secondary" type="button" data-toast-show="Workshop progress saved." data-toast-title="Saved">Show themed toast</button>
               <div class="ds-toast" role="status" aria-live="polite" data-toast hidden>
                 <span class="ds-toast-ico" aria-hidden="true">✓</span>
-                <div class="ds-toast-copy"><strong data-toast-title>Saved</strong><span data-toast-text>Challenge rules saved.</span></div>
+                <div class="ds-toast-copy"><strong data-toast-title>Saved</strong><span data-toast-text>Workshop progress saved.</span></div>
                 <button class="ds-toast-x" type="button" data-toast-close aria-label="Dismiss notification"><span aria-hidden="true">×</span></button>
               </div>
             </div>
@@ -10956,9 +10958,9 @@ function _stSignup(state, targetTxt) {
         </div>
         <form class="ds-stack" id="starter-form" novalidate style="gap: var(--space-4);">
           <div class="ds-field">
-            <label for="starter-email">Where should we send your challenge guide?</label>
+            <label for="starter-email">Where should we send your free starter kit?</label>
             <input class="ds-input" id="starter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="starter-help starter-error">
-            <p class="ds-help" id="starter-help">Challenge rules, tier updates, and trading education — no spam.</p>
+            <p class="ds-help" id="starter-help">A 12-page price action starter kit, weekly chart notes, and course updates — no spam.</p>
             <p class="ds-error" id="starter-error" role="alert" hidden></p>
           </div>
           <div class="ds-field">
@@ -10977,12 +10979,12 @@ function _stSignup(state, targetTxt) {
             </div>
           </div>
           <label class="ds-switch-row" for="starter-weekly">
-            <span class="ds-switch-copy"><strong>Challenge updates</strong><small>Rules, tiers, and Academy notes.</small></span>
+            <span class="ds-switch-copy"><strong>Chart notes</strong><small>Weekly setups, drills, and course updates.</small></span>
             <input class="ds-switch" id="starter-weekly" type="checkbox" role="switch" checked>
             <span class="ds-switch-ui" aria-hidden="true"></span>
           </label>
           <div class="ds-row">
-            <button class="ds-btn ds-btn--primary" id="starter-submit" type="submit">Send my challenge guide</button>
+            <button class="ds-btn ds-btn--primary" id="starter-submit" type="submit">Send my starter kit</button>
             <button class="ds-btn ds-btn--ghost" type="reset">Reset</button>
           </div>
           <p class="ds-status" id="starter-status" role="status"></p>
@@ -10994,19 +10996,19 @@ function _stSignup(state, targetTxt) {
 function _stTestimonials(b) {
   if (b.testimonials === 'off') return '';
   const head = `<div class="ds-section-head">
-      <p class="ds-eyebrow">06 / Team</p>
-      <h2 class="ds-h2" id="testi-title">The team behind <em>EZ2 Trader.</em></h2>
-      <p class="ds-small">25+ years of global trading experience — the firm, the tech, and the counterparty.</p>
+      <p class="ds-eyebrow">06 / Students &amp; Mentors</p>
+      <h2 class="ds-h2" id="testi-title">The people behind <em>Wickline.</em></h2>
+      <p class="ds-small">Price action traders and risk coaches — every lesson comes from screen time, not theory.</p>
     </div>`;
   const cards = [
-    ['TD', 'Trading Desk', 'Global markets · EZ2 Trader', 'ds-avatar--ink', 'Global markets experience across volatility, technology, and market structure — the firm, the tech, and the counterparty.', '25+ YEARS'],
-    ['RT', 'Risk & Technology', 'Risk & Technology · EZ2 Trader', 'ds-avatar--accent', 'Institutional-style monitoring, real-time dashboards, and daily risk tracking built in-house.', 'IN-HOUSE'],
-    ['ES', 'Education & Support', 'Education & Support · EZ Square Labs', 'ds-avatar--soft', 'Guides, webinars, and mentorship — plus a support team that answers in days, not weeks.', 'EZ SQUARE LABS']
+    ['MK', 'Maya Kline', 'Lead mentor · Price action', 'ds-avatar--ink', 'Twelve years trading index futures — 12,000 hours of chart review distilled into six plain-language modules.', 'LEAD MENTOR'],
+    ['JR', 'Jonas Reyes', 'Risk coach · Trading psychology', 'ds-avatar--accent', 'Focuses on position sizing, journaling, and the habits that keep a good setup from becoming a bad loss.', 'RISK COACH'],
+    ['AS', 'Ava Sato', 'Student success · Wickline', 'ds-avatar--soft', 'Answers within one business day and reviews every student\'s trading plan once during the course.', 'STUDENT SUCCESS']
   ];
   const body = b.testimonials === 'quote'
     ? `<figure class="ds-quote-wrap" style="max-width: 62rem;">
-        <blockquote><p>“We built EZ2 Trader for traders who think ahead — with fair funding, robust risk management, and an environment that fosters professional growth.”</p></blockquote>
-        <figcaption><span class="ds-avatar ds-avatar--accent" aria-hidden="true">EZ</span><span><strong>EZ2 Trader</strong>Our mission · 25+ years of global markets</span></figcaption>
+        <blockquote><p>“We built Wickline for traders who want a clear process — read structure, wait for one setup, manage risk, and review the data.”</p></blockquote>
+        <figcaption><span class="ds-avatar ds-avatar--accent" aria-hidden="true">WL</span><span><strong>Wickline</strong>Our approach · Process over prediction</span></figcaption>
       </figure>`
     : `<div class="ds-grid ds-grid--3">${cards.map(c => `<figure class="ds-card ds-testimonial-card"><span class="ds-stars" role="img" aria-label="${c[5]}">${c[5]}</span><blockquote><p>${c[4]}</p></blockquote><figcaption><span class="ds-avatar ${c[3]}" aria-hidden="true">${c[0]}</span><span><strong>${c[1]}</strong>${c[2]}</span></figcaption></figure>`).join('')}</div>`;
   return `<section class="ds-section ds-testimonials" id="testimonials" aria-labelledby="testi-title"><div class="ds-container">${head}${body}</div></section>`;
@@ -11018,19 +11020,19 @@ function _stPricing(b) {
     ? `<a class="ds-btn ${cls}" href="#checkout" data-checkout-plan="${plan}">${label}</a>`
     : `<a class="ds-btn ${cls}" href="#signup">${fallbackLabel || label}</a>`;
   const head = `<div class="ds-section-head">
-      <p class="ds-eyebrow">07 / Challenge Tiers</p>
-      <h2 class="ds-h2" id="pricing-title">Choose your <em>challenge size.</em></h2>
-      <p class="ds-small">Six account sizes from $10,000 to $300,000. Same two-phase rules, one-time fee, 80% profit split.</p>
+      <p class="ds-eyebrow">07 / Course Tiers</p>
+      <h2 class="ds-h2" id="pricing-title">Choose your <em>learning path.</em></h2>
+      <p class="ds-small">Three one-time tiers with lifetime access. Start self-paced, add weekly chart labs, or work 1:1 with a mentor.</p>
     </div>`;
   const body = b.pricing === 'compact'
     ? `<div class="ds-card ds-price-compact">
-        <div class="ds-price-compact-lead"><span class="ds-badge ds-badge--accent">All tiers include</span><h3 class="ds-h3" style="margin: 0;">Same rules at every account size.</h3><p>Two-phase evaluation · 9% target · 4.5% daily loss limit · 80% profit split.</p><p class="ds-price"><strong>$68</strong><span>one-time from</span></p></div>
-        <div class="ds-price-compact-side"><ul class="ds-price-list"><li>Two-phase evaluation</li><li>9% profit target per phase</li><li>4.5% daily / 9% max drawdown</li><li>80% profit split</li><li>Fee refunded on first payout</li><li>Scaling up to $1 million</li></ul>${cta('ds-btn--primary', 'foundation', 'Start Foundation')}</div>
+        <div class="ds-price-compact-lead"><span class="ds-badge ds-badge--accent">Core curriculum included</span><h3 class="ds-h3" style="margin: 0;">Learn the same process at every tier.</h3><p>Market structure · candles &amp; wicks · entry models · risk · journaling.</p><p class="ds-price"><strong>$49</strong><span>one-time from</span></p></div>
+        <div class="ds-price-compact-side"><ul class="ds-price-list"><li>6 core modules · 9h video</li><li>40 annotated chart drills</li><li>Playbook &amp; checklist PDFs</li><li>Weekly labs on Practitioner+</li><li>Lifetime access &amp; updates</li><li>30-day guarantee on Practitioner+</li></ul>${cta('ds-btn--primary', 'foundations', 'Start Foundations')}</div>
       </div>`
     : `<div class="ds-grid ds-grid--3">
-        <article class="ds-card ds-price-card"><div class="ds-price-head"><h3 class="ds-h3" style="margin: 0;">Foundation</h3></div><p class="ds-small" style="margin: 0; color: var(--muted);">For your first funded account.</p><p class="ds-price"><strong>$68</strong><span>one-time fee</span></p><ul class="ds-price-list"><li>$10,000 account</li><li>9% profit target</li><li>9% max / 4.5% daily drawdown</li><li>80% profit split</li></ul>${cta('ds-btn--secondary', 'foundation', 'Start Foundation')}</article>
-        <article class="ds-card ds-price-card is-featured"><div class="ds-price-head"><h3 class="ds-h3" style="margin: 0;">Prime</h3><span class="ds-badge ds-badge--accent">Most popular</span></div><p class="ds-small" style="margin: 0; color: var(--muted);">For serious traders ready to scale.</p><p class="ds-price"><strong>$268</strong><span>one-time fee</span></p><ul class="ds-price-list"><li>$50,000 account</li><li>9% profit target</li><li>9% max / 4.5% daily drawdown</li><li>80% profit split</li><li>Fee refunded on first payout</li></ul>${cta('ds-btn--primary', 'prime', 'Start Prime')}</article>
-        <article class="ds-card ds-price-card"><div class="ds-price-head"><h3 class="ds-h3" style="margin: 0;">Executive</h3></div><p class="ds-small" style="margin: 0; color: var(--muted);">For experienced operators.</p><p class="ds-price"><strong>$528</strong><span>one-time fee</span></p><ul class="ds-price-list"><li>$100,000 account</li><li>9% profit target</li><li>9% max / 4.5% daily drawdown</li><li>80% profit split</li><li>Scaling plan up to $1M</li></ul>${cta('ds-btn--secondary', 'executive', 'Start Executive', 'Talk to us')}</article>
+        <article class="ds-card ds-price-card"><div class="ds-price-head"><h3 class="ds-h3" style="margin: 0;">Foundations</h3></div><p class="ds-small" style="margin: 0; color: var(--muted);">For self-paced learners building the basics.</p><p class="ds-price"><strong>$49</strong><span>one-time fee</span></p><ul class="ds-price-list"><li>6 core modules · 9h video</li><li>40 annotated chart drills</li><li>Playbook &amp; checklist PDFs</li><li>Position-size calculator</li><li>Lifetime access &amp; updates</li></ul>${cta('ds-btn--secondary', 'foundations', 'Start Foundations')}</article>
+        <article class="ds-card ds-price-card is-featured"><div class="ds-price-head"><h3 class="ds-h3" style="margin: 0;">Practitioner</h3><span class="ds-badge ds-badge--accent">Most popular</span></div><p class="ds-small" style="margin: 0; color: var(--muted);">For traders who want weekly chart labs and feedback.</p><p class="ds-price"><strong>$149</strong><span>one-time fee</span></p><ul class="ds-price-list"><li>Everything in Foundations</li><li>Weekly live chart labs</li><li>Private community &amp; monthly Q&amp;A</li><li>Trade-journal review templates</li><li>30-day money-back guarantee</li></ul>${cta('ds-btn--primary', 'practitioner', 'Enroll in Practitioner')}</article>
+        <article class="ds-card ds-price-card"><div class="ds-price-head"><h3 class="ds-h3" style="margin: 0;">Mentorship</h3></div><p class="ds-small" style="margin: 0; color: var(--muted);">For traders who want personal feedback on their playbook.</p><p class="ds-price"><strong>$349</strong><span>one-time fee</span></p><ul class="ds-price-list"><li>Everything in Practitioner</li><li>4 private 1:1 coaching sessions</li><li>Personal playbook review</li><li>8-week accountability check-ins</li></ul>${cta('ds-btn--secondary', 'mentorship', 'Apply for Mentorship', 'Talk to us')}</article>
       </div>`;
   return `<section class="ds-section ds-pricing" id="pricing" aria-labelledby="pricing-title"><div class="ds-container">${head}${body}</div></section>`;
 }
@@ -11038,18 +11040,18 @@ function _stFaq(b, t3) {
   if (b.faq === 'off') return '';
   const three = t3 || { place: 'off' };
   const qa = [
-    ['What is EZ2 Trader Prop Trader Challenge?', 'A structured two-phase evaluation where traders prove discipline and consistency. Successful traders receive funded accounts and keep up to 80% of profits.'],
-    ['What are the profit target and drawdown rules?', 'Phase 1 and Phase 2 each require a 9% profit target with a 4.5% daily loss limit and 9% maximum drawdown. There is no time limit.'],
-    ['How do I pay the challenge fee?', 'Pay by debit or credit card, or cryptocurrency (USDT). The fee is refunded with your first payout from a funded account.'],
-    ['Can I retry the challenge?', 'Yes. Retry as many times as you like, with retry discounts offered to reduce costs.'],
-    ['How often can I withdraw?', 'The minimum withdrawal is $100. After each successful withdrawal, wait 14 days before submitting your next request.']
+    ['What is Wickline?', 'A self-paced price action course that teaches market structure, candles, wicks, supply and demand, entry models, and risk — with clean charts and no indicators required.'],
+    ['Do I need trading experience?', 'No. Module 1 starts from how a candle forms and how to read structure; experienced traders can skip ahead to the entry models and risk modules.'],
+    ['How do I pay for a course tier?', 'Pay by debit or credit card, or cryptocurrency (USDT). Each tier is a one-time fee with lifetime access — there is no subscription.'],
+    ['What is included in Practitioner and Mentorship?', 'Practitioner adds weekly live chart labs, private community, and journal templates. Mentorship adds four private 1:1 sessions plus a personal playbook review and 8-week check-ins.'],
+    ['Is there a refund policy?', 'Foundations includes a 14-day refund window; Practitioner and Mentorship include a 30-day money-back guarantee. Contact support if the course is not the right fit.']
   ];
   return `<section class="ds-section ds-faq-section" id="faq" aria-labelledby="faq-title"><div class="ds-container"><div class="ds-faq">
     <div class="ds-faq-head">
       <p class="ds-eyebrow">08 / FAQ</p>
       <h2 class="ds-h2" id="faq-title">Small questions, answered plainly.</h2>
-      <p class="ds-small">Still curious? Write to <strong>support-proptrader@ez2trader.com</strong> — the team answers within a day.</p>
-      <a class="ds-btn ds-btn--secondary ds-btn--sm" href="${b.checkout !== 'off' ? '#checkout' : '#signup'}"${b.checkout !== 'off' ? ' data-checkout-plan="prime"' : ''}>Start Challenge</a>
+      <p class="ds-small">Still curious? Write to <strong>support@wickline.co</strong> — the team answers within a day.</p>
+      <a class="ds-btn ds-btn--secondary ds-btn--sm" href="${b.checkout !== 'off' ? '#checkout' : '#signup'}"${b.checkout !== 'off' ? ' data-checkout-plan="practitioner"' : ''}>Start learning</a>
       ${_threePlaces(three.place).includes('faq') ? _threeSlot('faq', three) : ''}
     </div>
     <div class="ds-faq-list" data-accordion-group>${qa.map((it, i) => `<div class="ds-acc"><button class="ds-acc-trigger" type="button" id="s-faq-btn-${i + 1}" aria-expanded="${i === 0 ? 'true' : 'false'}" aria-controls="s-faq-body-${i + 1}"><span>${it[0]}</span><span class="ds-acc-ico" aria-hidden="true"></span></button><div class="ds-acc-body" id="s-faq-body-${i + 1}" role="region" aria-labelledby="s-faq-btn-${i + 1}"${i === 0 ? '' : ' hidden'}><p>${it[1]}</p></div></div>`).join('')}</div>
@@ -11060,14 +11062,14 @@ function _stCta(b, t3) {
   const three = t3 || { place: 'off' };
   const co = b.checkout !== 'off';
   const primary = co
-    ? `<a class="ds-btn ds-btn--primary" href="#checkout" data-checkout-plan="prime">Start Challenge</a>`
+    ? `<a class="ds-btn ds-btn--primary" href="#checkout" data-checkout-plan="practitioner">Start learning</a>`
     : `<a class="ds-btn ds-btn--primary" href="#signup">See the toolkit</a>`;
   return `<section class="ds-cta" aria-labelledby="cta-title">
     <div class="ds-container">
       <div class="ds-cta-inner">
-        <span class="ds-kicker">Ready to prove your skill?</span>
-        <h2 class="ds-cta-title" id="cta-title">Trade our capital. Keep up to 80% of profits.</h2>
-        <p class="ds-cta-desc">Join EZ2 Trader and trade with up to $300,000 in capital. Start your evaluation challenge today.</p>
+        <span class="ds-kicker">Ready to read the chart?</span>
+        <h2 class="ds-cta-title" id="cta-title">Learn price action. Trade with a process.</h2>
+        <p class="ds-cta-desc">Join Wickline and build a repeatable playbook from market structure to risk management — self-paced, with lifetime access.</p>
         <div class="ds-btn-row">${primary}<a class="ds-btn ds-btn--secondary" href="#top">Back to top</a></div>
         ${_threePlaces(three.place).includes('cta') ? _threeSlot('cta', three) : ''}
       </div>
@@ -11081,20 +11083,20 @@ function _stFooter(b) {
   if (b.pricing !== 'off') links.push(['#pricing', 'Pricing']);
   if (b.checkout !== 'off') links.push(['#checkout', 'Checkout']);
   if (b.faq !== 'off') links.push(['#faq', 'FAQ']);
-  links.push(['#signup', 'Start Challenge']);
-  const a = l => `<a href="${l[0]}"${l[0] === '#checkout' ? ' data-checkout-link data-checkout-plan="prime"' : ''}>${l[1]}</a>`;
+  links.push(['#signup', 'Start learning']);
+  const a = l => `<a href="${l[0]}"${l[0] === '#checkout' ? ' data-checkout-link data-checkout-plan="practitioner"' : ''}>${l[1]}</a>`;
   const explore = links.slice(0, 5).map(a).join('');
-  const resources = [['#signup', 'Start Challenge'], ['#testimonials', 'Team'], ['#top', 'Back to top']].filter(l => l[0] !== '#testimonials' || b.testimonials !== 'off').map(l => `<a href="${l[0]}">${l[1]}</a>`).join('');
+  const resources = [['#signup', 'Start learning'], ['#testimonials', 'Mentors'], ['#top', 'Back to top']].filter(l => l[0] !== '#testimonials' || b.testimonials !== 'off').map(l => `<a href="${l[0]}">${l[1]}</a>`).join('');
   const compact = links.slice(0, 5).map(a).join('');
   return `<footer class="ds-footer">
     <div class="ds-container">
       <div class="ds-footer-top">
         <div class="ds-footer-lead">
-          <h2 class="ds-footer-title">Empowering traders with institutional funding.</h2>
+          <h2 class="ds-footer-title">Trading clarity comes from a repeatable process.</h2>
           <div class="ds-footer-news">
-            <h2 class="ds-footer-title">Get the EZ2 Trader challenge guide.</h2>
-            <p>Rules, tier updates, and trading education from EZ Square Labs. No spam, ever.</p>
-            <a class="ds-btn ds-btn--primary" href="#signup">Get the challenge guide</a>
+            <h2 class="ds-footer-title">Get the Wickline starter kit.</h2>
+            <p>A 12-page price action primer, weekly chart notes, and course updates. No spam, ever.</p>
+            <a class="ds-btn ds-btn--primary" href="#signup">Get the starter kit</a>
           </div>
         </div>
         <div class="ds-footer-cols">
@@ -11102,12 +11104,12 @@ function _stFooter(b) {
           <div class="ds-footer-col"><h3>Get started</h3>${resources}</div>
         </div>
       </div>
-      <div class="ds-footer-word" aria-hidden="true">EZ2 Trader</div>
+      <div class="ds-footer-word" aria-hidden="true">Wickline</div>
       <div class="ds-footer-compact">
-        <a class="ds-brand" href="#top"><span class="ds-brand-mark" aria-hidden="true">E2</span>EZ2 Trader</a>
+        <a class="ds-brand" href="#top"><span class="ds-brand-mark" aria-hidden="true">WL</span>Wickline</a>
         <div class="ds-footer-compact-links">${compact}</div>
       </div>
-      <div class="ds-footer-bottom"><span>© 2026 EZ2 Trader. All Rights Reserved.</span><span>Made with Selector · DS–07</span></div>
+      <div class="ds-footer-bottom"><span>© 2026 Wickline. All Rights Reserved.</span><span>Made with Selector · DS–07</span></div>
     </div>
   </footer>`;
 }
@@ -11121,14 +11123,14 @@ function _coPopupHtml() {
       <div class="ds-pay-view" id="coForm">
         <p class="ds-pay-kicker"><span class="ds-pay-dot" aria-hidden="true"></span> Demo checkout · no real charge</p>
         <h3 class="ds-pay-title" id="coTitle">Checkout in <em>one tap.</em></h3>
-        <p class="ds-pay-lead">Pick a challenge tier, tap pay, get your receipt. No forms, no card fields — this is a simulation.</p>
-        <div class="ds-pay-plans" id="coPlans" role="radiogroup" aria-label="EZ2 Trader challenge tier"></div>
+        <p class="ds-pay-lead">Pick a course tier, tap pay, get your receipt. No forms, no card fields — this is a simulation.</p>
+        <div class="ds-pay-plans" id="coPlans" role="radiogroup" aria-label="Wickline course tier"></div>
         <div class="ds-pay-row">
-          <div class="ds-pay-bill ds-pay-bill--static"><span>One-time challenge fee</span></div>
-          <div class="ds-pay-due"><span>Due today</span><strong id="coDue">$72.00</strong></div>
+          <div class="ds-pay-bill ds-pay-bill--static"><span>One-time course fee</span></div>
+          <div class="ds-pay-due"><span>Due today</span><strong id="coDue">$149.00</strong></div>
         </div>
         <p class="ds-pay-note" id="coDueNote"></p>
-        <button class="ds-btn ds-btn--primary ds-pay-btn" id="coPayBtn" type="button">Pay $72.00 now</button>
+        <button class="ds-btn ds-btn--primary ds-pay-btn" id="coPayBtn" type="button">Pay $149.00 now</button>
         <p class="ds-pay-fine">Demo card •••• 4242 · nothing is charged or sent. Receipt is simulated.</p>
       </div>
       <div class="ds-pay-view ds-pay-center" id="coPaying" hidden>
@@ -11143,7 +11145,7 @@ function _coPopupHtml() {
           <b class="ds-pay-stamp">PAID</b>
         </div>
         <div class="ds-pay-receipt" id="coReceipt">
-          <div class="ds-pay-rhead"><span>EZ2 TRADER</span><span>RECEIPT · SIMULATED</span></div>
+          <div class="ds-pay-rhead"><span>WICKLINE</span><span>RECEIPT · SIMULATED</span></div>
           <dl class="ds-pay-rows">
             <div><dt>Receipt</dt><dd id="coNo"></dd></div>
             <div><dt>Date</dt><dd id="coDate"></dd></div>
@@ -11153,11 +11155,11 @@ function _coPopupHtml() {
           <div class="ds-pay-line"><span id="coLineLabel"></span><b id="coLineAmt"></b></div>
           <div class="ds-pay-total"><span>Total paid</span><strong id="coTotal"></strong></div>
           <p class="ds-pay-next" id="coNext"></p>
-          <div class="ds-pay-rfoot"><span>Good luck on your challenge.</span><span>Demo only · no real payment</span></div>
+          <div class="ds-pay-rfoot"><span>Good luck with your practice.</span><span>Demo only · no real payment</span></div>
         </div>
         <div class="ds-pay-actions">
           <button class="ds-btn ds-btn--primary" type="button" data-co-close id="coDoneBtn">Done</button>
-          <button class="ds-btn ds-btn--secondary" type="button" data-co-again>Buy another challenge</button>
+          <button class="ds-btn ds-btn--secondary" type="button" data-co-again>Enroll in another tier</button>
         </div>
       </div>
     </section>
@@ -11194,8 +11196,8 @@ function buildStarterHtml(state) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EZ2 Trader — Selector Starter</title>
-  <meta name="description" content="EZ2 Trader landing starter exported from Selector — ${escapeHtml(libLabel)} recipe, ${escapeHtml(typePair)} typography, ${escapeHtml(cLabel)} colour.">
+  <title>Wickline — Selector Starter</title>
+  <meta name="description" content="Wickline landing starter exported from Selector — ${escapeHtml(libLabel)} recipe, ${escapeHtml(typePair)} typography, ${escapeHtml(cLabel)} colour.">
   <link rel="stylesheet" href="design-system.css">
 </head>
 <body ${bodyAttrs}>
@@ -11251,7 +11253,7 @@ ${coMode !== 'off' ? _coPopupHtml() : ''}
             status.textContent = '';
             return;
           }
-          status.textContent = 'You are on the list. Your challenge guide is on its way.';
+          status.textContent = 'You are on the list. Your starter kit is on its way.';
         });
         form.addEventListener('reset', function () {
           error.hidden = true;
@@ -11392,7 +11394,7 @@ ${coMode !== 'off' ? _coPopupHtml() : ''}
             li.hidden = !ok; if (ok) shown++;
           });
           if (empty) empty.hidden = !(q && shown === 0);
-          if (status) status.textContent = !q ? items.length + ' rules' : (shown ? shown + ' of ' + items.length + ' rules' : 'No matches');
+          if (status) status.textContent = !q ? items.length + ' topics' : (shown ? shown + ' of ' + items.length + ' topics' : 'No matches');
         }
         input.addEventListener('input', update);
         input.addEventListener('keydown', function (event) {
@@ -11541,7 +11543,7 @@ ${coMode !== 'off' ? _coPopupHtml() : ''}
       var coPop = document.getElementById('coPop');
       if (coPop) {
         var coToast = document.getElementById('coToast');
-        var coStage = 'form', coPlan = 'prime', coBilling = 'one-time', coReceipt = null, coBusy = 0, coToken = 0, coToastTimer = 0, coReturnFocus = null;
+        var coStage = 'form', coPlan = 'practitioner', coBilling = 'one-time', coReceipt = null, coBusy = 0, coToken = 0, coToastTimer = 0, coReturnFocus = null;
         var coMode = document.body.getAttribute('data-checkout') || 'popup';
         function coEl(id) { return document.getElementById(id); }
         function coAll(sel, root) { return Array.prototype.slice.call((root || coPop).querySelectorAll(sel)); }
@@ -11559,16 +11561,16 @@ ${coMode !== 'off' ? _coPopupHtml() : ''}
         }
         function coMakeReceipt(plan) {
           var q = coQuote(plan), now = new Date();
-          var no = 'EZ-' + String(now.getFullYear()).slice(2) + coPad(now.getMonth() + 1) + coPad(now.getDate()) + '-' + String(1000 + Math.floor(Math.random() * 9000));
+          var no = 'WL-' + String(now.getFullYear()).slice(2) + coPad(now.getMonth() + 1) + coPad(now.getDate()) + '-' + String(1000 + Math.floor(Math.random() * 9000));
           return { no: no, date: coDate(now), planId: plan.id, plan: plan.name, billing: 'one-time', billingLabel: 'One-time',
-            lineLabel: plan.name + ' — ' + plan.account + ' Challenge',
-            amount: q.charge, next: 'Challenge account activates after payment. One-time fee — no subscription.', method: 'Demo card •••• 4242' };
+            lineLabel: plan.name + ' — ' + plan.account,
+            amount: q.charge, next: 'Course access unlocks after payment. One-time fee — no subscription.', method: 'Demo card •••• 4242' };
         }
         function coPlansHTML() {
           var html = '';
           for (var i = 0; i < CO_PLANS.length; i++) {
             var p = CO_PLANS[i];
-            var badge = p.id === 'prime' ? '<span class="ds-badge ds-badge--accent">Most popular</span>' : (p.id === 'executive' ? '<span class="ds-badge ds-badge--neutral">Scaling</span>' : '');
+            var badge = p.id === 'practitioner' ? '<span class="ds-badge ds-badge--accent">Most popular</span>' : (p.id === 'mentorship' ? '<span class="ds-badge ds-badge--neutral">1:1 coaching</span>' : '');
             html += '<button class="ds-pay-plan" type="button" role="radio" aria-checked="false" data-co-plan="' + p.id + '">'
               + '<span class="ds-pay-plan-top"><strong>' + p.name + '</strong>' + badge + '</span>'
               + '<span class="ds-pay-plan-price" data-co-price="' + p.id + '"></span>'
@@ -11586,7 +11588,7 @@ ${coMode !== 'off' ? _coPopupHtml() : ''}
             btn.setAttribute('aria-checked', on ? 'true' : 'false');
             var price = btn.querySelector('[data-co-price]'), sub = btn.querySelector('[data-co-sub]');
             price.innerHTML = '<b>' + coRate(p.fee) + '</b><span>one-time</span>';
-            sub.textContent = p.account + ' account';
+            sub.textContent = p.account;
           });
         }
         function coRender() {
@@ -11599,7 +11601,7 @@ ${coMode !== 'off' ? _coPopupHtml() : ''}
             coSyncPlans();
             var due = coEl('coDue'); if (due) due.textContent = coMoney(q.charge);
             var note = coEl('coDueNote');
-            if (note) note.textContent = plan.name + ' · ' + plan.account + ' account · one-time fee · 80% profit split';
+            if (note) note.textContent = plan.name + ' · ' + plan.account + ' · one-time fee · 30-day guarantee';
             var payBtn = coEl('coPayBtn'); if (payBtn) { payBtn.disabled = false; payBtn.textContent = 'Pay ' + coMoney(q.charge) + ' now'; }
           }
           if (coStage === 'paid' && coReceipt) {
@@ -11654,7 +11656,7 @@ ${coMode !== 'off' ? _coPopupHtml() : ''}
           coToastTimer = window.setTimeout(function () { coHideToast(); }, 5600);
         }
         function coLaunch(planId, trigger) {
-          var id = coFind(planId || 'prime').id;
+          var id = coFind(planId || 'practitioner').id;
           coReturnFocus = trigger || document.activeElement;
           if (coMode === 'toast') { coShowToast(id); return; }
           coOpen(id, 'form', null, 'yearly');
@@ -11692,7 +11694,7 @@ ${coMode !== 'off' ? _coPopupHtml() : ''}
         });
         document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !coPop.hidden) { event.preventDefault(); coClose(); } });
         Array.prototype.forEach.call(document.querySelectorAll('[data-checkout-plan], [data-checkout-link]'), function (a) {
-          a.addEventListener('click', function (event) { event.preventDefault(); coLaunch(a.getAttribute('data-checkout-plan') || 'prime', a); });
+          a.addEventListener('click', function (event) { event.preventDefault(); coLaunch(a.getAttribute('data-checkout-plan') || 'practitioner', a); });
         });
         coRender();
       }
@@ -11820,7 +11822,7 @@ function buildExportJson(state) {
   const auditD = palD.audit.map(a => ({ pair: a.pair, ratio: +a.ratio.toFixed(2), required: a.need, pass: a.ratio >= a.need - 1e-6, nonText: !!a.nonText }));
   const doc = {
     $schema: 'https://design-tokens.github.io/community-group/format/',
-    name: 'EZ2 Trader — Selector Design System',
+    name: 'Wickline — Selector Design System',
     version: '1.0.0',
     generatedAt: new Date().toISOString(),
     generator: 'Selector · Design System Synthesizer',
@@ -12341,7 +12343,7 @@ const ui = {
   pv: null, previewReady: false, springs: null, cards: [], stepEls: [], dots: [],
   atlasFamily: 'all', guideCat: 'all', compGroup: 'all', paletteCat: 'all', atlasShowAll: false, compShowAll: false, imagePalette: null, imageBusy: false,
   styleQuery: '', styleFamily: 'all', styleShowAll: false,
-  pay: { open: false, stage: 'form', plan: 'prime', billing: 'one-time', receipt: null }, payTimer: 0, payToastTimer: 0, payToken: 0, payReturnFocus: null, checkoutBound: false, threeEphemeralFiles: new Map(), threeParseCache: new Map(), threeFileBusy: false, threeUploadSlot: 'hero', morphSeq: 0, morphTimer: 0, morphRaf: 0, morphAnims: [], longPressFired: false, auto: { on: false, interval: 2, timer: 0 }, history: [], historyOpen: false, historyLastFocus: null, morphOrigins: [], panelH: 0, panelDrag: null,
+  pay: { open: false, stage: 'form', plan: 'practitioner', billing: 'one-time', receipt: null }, payTimer: 0, payToastTimer: 0, payToken: 0, payReturnFocus: null, checkoutBound: false, threeEphemeralFiles: new Map(), threeParseCache: new Map(), threeFileBusy: false, threeUploadSlot: 'hero', morphSeq: 0, morphTimer: 0, morphRaf: 0, morphAnims: [], longPressFired: false, auto: { on: false, interval: 2, timer: 0 }, history: [], historyOpen: false, historyLastFocus: null, morphOrigins: [], panelH: 0, panelDrag: null,
   activeStep: 0, springRaf: 0, springLast: 0, scrollQueued: false, decorQueued: false,
   toastTimer: 0, copyTimer: 0, jumpTimer: 0, formTimer: 0, vpTimer: 0, shuffleTimer: 0,
   osReduced: false, expanded: false, expandReturnFocus: null,
@@ -14130,7 +14132,7 @@ function fitHeroHeadline(force) {
       }
     }
   }
-  // Oversized footer wordmark ("EZ2 Trader") — shrink to fit its container so the
+  // Oversized footer wordmark ("Wickline") — shrink to fit its container so the
   // 100% nowrap word never widens the scroller on narrow previews.
   const fw = $q('.pv-footer-word', f);
   if (fw && fw.offsetParent !== null && fw.parentElement) {
@@ -15110,7 +15112,7 @@ function schedulePreviewRefresh() {
 /* ============================================================
    Preview interactions: form, jump links, scrollytelling springs
    ============================================================ */
-const STEP_NAMES = ['Prove', 'Show', 'Funded'];
+const STEP_NAMES = ['Context', 'Setup', 'Risk'];
 const SPRING_KEYS = ['x', 'y', 'rot', 'scale'];
 function effReduced() { return !!state.motion.reduced || !!ui.osReduced; }
 function stackedNow() { return el.pvFrame.clientWidth <= 700; }
@@ -15330,7 +15332,7 @@ function handlePreviewForm() {
   const input = el.pvEmail, value = input.value.trim();
   const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   if (!ok) {
-    el.pvEmailMsg.textContent = value ? 'That address looks incomplete — try name@example.com.' : 'Enter an email address so we can send your challenge guide.';
+    el.pvEmailMsg.textContent = value ? 'That address looks incomplete — try name@example.com.' : 'Enter an email address so we can send your starter kit.';
     el.pvEmailMsg.hidden = false;
     input.classList.add('is-invalid'); input.setAttribute('aria-invalid', 'true');
     el.pvStatus.textContent = '';
@@ -15343,14 +15345,14 @@ function handlePreviewForm() {
   el.pvForm.setAttribute('aria-busy', 'true');
   el.pvSubmitText.textContent = 'Sending…';
   el.pvStatus.style.color = 'var(--muted)';
-  el.pvStatus.textContent = 'Sending your challenge guide…';
+  el.pvStatus.textContent = 'Sending your starter kit…';
   window.clearTimeout(ui.formTimer);
   ui.formTimer = window.setTimeout(() => {
     el.pvSubmit.disabled = false; el.pvSubmit.classList.remove('is-loading');
     el.pvForm.removeAttribute('aria-busy');
-    el.pvSubmitText.textContent = 'Send my challenge guide';
+    el.pvSubmitText.textContent = 'Send my starter kit';
     el.pvStatus.style.color = '';
-    el.pvStatus.textContent = 'Sent. Check your inbox for your challenge guide.';
+    el.pvStatus.textContent = 'Sent. Check your inbox for your starter kit.';
   }, 950);
 }
 /* ============================================================
@@ -15369,16 +15371,16 @@ function coDateOf(d) { return d.toLocaleDateString('en-GB', { day: '2-digit', mo
 function coMakeReceipt(plan) {
   const q = coQuote(plan), now = new Date();
   const p2 = n => String(n).padStart(2, '0');
-  const no = 'EZ-' + String(now.getFullYear()).slice(2) + p2(now.getMonth() + 1) + p2(now.getDate()) + '-' + String(1000 + Math.floor(Math.random() * 9000));
+  const no = 'WL-' + String(now.getFullYear()).slice(2) + p2(now.getMonth() + 1) + p2(now.getDate()) + '-' + String(1000 + Math.floor(Math.random() * 9000));
   return {
     no, date: coDateOf(now), planId: plan.id, plan: plan.name, billing: 'one-time', billingLabel: 'One-time',
-    lineLabel: `${plan.name} — ${plan.account} Challenge`,
-    amount: q.charge, next: 'Challenge account activates after payment. One-time fee — no subscription.', method: 'Demo card •••• 4242'
+    lineLabel: `${plan.name} — ${plan.account}`,
+    amount: q.charge, next: 'Course access unlocks after payment. One-time fee — no subscription.', method: 'Demo card •••• 4242'
   };
 }
 function coPlansHTML() {
   return CHECKOUT_PLANS.map(p => {
-    const badge = p.id === 'prime' ? '<span class="ds-badge ds-badge--accent">Most popular</span>' : (p.id === 'executive' ? '<span class="ds-badge ds-badge--neutral">Scaling</span>' : '');
+    const badge = p.id === 'practitioner' ? '<span class="ds-badge ds-badge--accent">Most popular</span>' : (p.id === 'mentorship' ? '<span class="ds-badge ds-badge--neutral">1:1 coaching</span>' : '');
     return `<button class="pv-pay-plan" type="button" role="radio" aria-checked="false" data-co-plan="${p.id}">
         <span class="pv-pay-plan-top"><strong>${escapeHtml(p.name)}</strong>${badge}</span>
         <span class="pv-pay-plan-price" data-co-price="${p.id}"></span>
@@ -15396,7 +15398,7 @@ function coSyncPay() {
     btn.classList.toggle('is-active', on); btn.setAttribute('aria-checked', String(on));
     const price = $q('[data-co-price]', btn), sub = $q('[data-co-sub]', btn);
     price.innerHTML = `<b>${coRate(p.fee)}</b><span>one-time</span>`;
-    sub.textContent = `${p.account} account`;
+    sub.textContent = p.account;
   });
 }
 function coRenderPay() {
@@ -15410,7 +15412,7 @@ function coRenderPay() {
     coSyncPay();
     const due = $id('pvPayDue'); if (due) due.textContent = coMoney(q.charge);
     const note = $id('pvPayDueNote');
-    if (note) note.textContent = `${plan.name} · ${plan.account} account · one-time fee · 80% profit split`;
+    if (note) note.textContent = `${plan.name} · ${plan.account} · one-time fee · 30-day guarantee`;
     const btn = $id('pvPayBtn'); if (btn) { btn.disabled = false; btn.textContent = `Pay ${coMoney(q.charge)} now`; }
   }
   if (pay.stage === 'paid' && pay.receipt) {
@@ -15502,7 +15504,7 @@ function resetCheckout() {
   const pop = $id('pvPay'); if (pop) pop.hidden = true;
   if (el.pvFrame) el.pvFrame.classList.remove('is-pay-open');
   if (el.pvScroller) { try { el.pvScroller.inert = false; el.pvScroller.removeAttribute('inert'); } catch (e) {} }
-  ui.pay = { open: false, stage: 'form', plan: 'prime', billing: 'one-time', receipt: null };
+  ui.pay = { open: false, stage: 'form', plan: 'practitioner', billing: 'one-time', receipt: null };
   ui.payReturnFocus = null;
 }
 function initCheckout(f) {
@@ -15630,7 +15632,7 @@ function updatePreviewSearch(demo) {
     const ok = !q || hay.includes(q); it.hidden = !ok; if (ok) shown++;
   });
   if (empty) empty.hidden = !(q && shown === 0);
-  if (status) status.textContent = !q ? `${items.length} rules` : shown ? `${shown} of ${items.length} rules` : 'No matches';
+  if (status) status.textContent = !q ? `${items.length} topics` : shown ? `${shown} of ${items.length} topics` : 'No matches';
 }
 function timeParts(t) {
   return {
@@ -17268,7 +17270,7 @@ function resetAll() {
   if (el.pvForm) {
     el.pvForm.reset(); clearPreviewError();
     el.pvStatus.textContent = ''; el.pvSubmit.disabled = false; el.pvSubmit.classList.remove('is-loading');
-    el.pvSubmitText.textContent = 'Send my challenge guide'; el.pvForm.removeAttribute('aria-busy');
+    el.pvSubmitText.textContent = 'Send my starter kit'; el.pvForm.removeAttribute('aria-busy');
   }
   resetPvTabs();
   resetPreviewWidgets();
