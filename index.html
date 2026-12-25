@@ -2240,6 +2240,406 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
 .pv-frame .ds-btn--secondary:hover:not(:disabled):not(.is-disabled), .pv-frame .ds-btn--secondary.is-hover { border-color: var(--accent-2); }
 .pv-frame .ds-badge--accent-2 { background: var(--accent-2); color: var(--accent-2-ink); border-color: var(--accent-2); }
 .pv-frame .ds-badge--accent-3 { background: var(--accent-3); color: var(--accent-3-ink); border-color: var(--accent-3); }
+
+
+/* ============================================================
+   Full Component Atlas demos (99/99 live in Elements)
+   ============================================================ */
+.el-atlas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.el-demo { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: var(--space-3); border: 1px solid var(--line-soft); border-radius: var(--radius-md); background: var(--surface); }
+.el-demo--wide { grid-column: 1 / -1; }
+.el-demo-label { color: var(--muted); font-family: var(--font-mono); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.05em; line-height: 1.35; text-transform: uppercase; }
+.el-input-grid--atlas { gap: var(--space-4); align-items: start; }
+.el-input-grid--atlas .el-input-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.el-input-grid--atlas .ds-field { margin: 0; }
+.pv-frame .ds-input.ds-textarea { min-height: 64px; resize: vertical; line-height: 1.5; padding-block: 8px; }
+.pv-frame .ds-label { display: block; margin: 0 0 4px; color: var(--ink); font-size: 0.72rem; font-weight: 500; line-height: 1.35; }
+.ds-iconbtn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--ink); font-size: 0.85rem; line-height: 1; transition: background-color 0.16s, border-color 0.16s, color 0.16s; }
+.ds-iconbtn .ico, .ds-iconbtn svg { width: 16px; height: 16px; }
+.ds-iconbtn:hover { border-color: var(--accent); color: var(--accent); }
+.ds-iconbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.ds-iconbtn:disabled { opacity: 0.45; }
+.ds-fab { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 13px 0 8px; border: 1px solid var(--accent); border-radius: var(--radius-pill, 999px); background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; font-weight: 600; line-height: 1; box-shadow: var(--shadow-ctl); }
+.ds-fab span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in oklab, var(--accent-ink) 16%, transparent); font-size: 1rem; line-height: 1; }
+.ds-fab:hover { background: var(--accent-hover, var(--accent)); }
+.ds-split, .ds-menu-wrap { position: relative; display: inline-flex; align-items: stretch; max-width: 100%; }
+.ds-split .ds-btn:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.ds-split-caret { padding-inline: 8px; border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; border-left: 1px solid color-mix(in oklab, var(--accent-ink) 22%, transparent) !important; }
+.ds-menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; min-width: 176px; max-width: min(260px, 76cqi); margin: 0; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-card); list-style: none; }
+.ds-menu-wrap .ds-menu { left: 0; right: auto; }
+.ds-menu li { margin: 0; }
+.ds-menu li button { display: block; width: 100%; padding: 8px 9px; border: 0; border-radius: calc(var(--radius-sm) + 1px); background: transparent; color: var(--ink); font-size: 0.72rem; line-height: 1.3; text-align: left; }
+.ds-menu li button:hover, .ds-menu li button:focus-visible { background: var(--surface-2); }
+.ds-menu li button.is-danger { color: var(--critical); }
+.ds-btngroup { display: inline-flex; max-width: 100%; }
+.ds-btngroup .ds-btn { border-radius: 0; margin-left: -1px; }
+.ds-btngroup .ds-btn:first-child { margin-left: 0; border-radius: var(--radius-ctl, 10px) 0 0 var(--radius-ctl, 10px); }
+.ds-btngroup .ds-btn:last-child { border-radius: 0 var(--radius-ctl, 10px) var(--radius-ctl, 10px) 0; }
+.ds-btngroup .ds-btn[aria-pressed="true"], .ds-toggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.ds-link { padding: 0; border: 0; background: transparent; color: var(--accent); font-size: 0.74rem; font-weight: 500; line-height: 1.4; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.ds-link:hover { color: var(--ink); }
+.ds-cmd { display: flex; flex-direction: column; gap: 5px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); }
+.ds-cmd .ds-search-list { margin-top: 0; max-height: 136px; overflow-y: auto; scrollbar-width: thin; }
+.ds-cmd-list li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 7px; font-size: 0.7rem; }
+.ds-cmd-list li span { color: var(--muted); font-family: var(--font-mono); font-size: 0.58rem; }
+.ds-cmd .ds-search-empty { margin: 2px 0 0; font-size: 0.68rem; }
+.ds-cmd-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; font-size: 0.58rem; }
+.ds-cmd-foot .ds-kbd { min-width: 22px; min-height: 22px; padding: 1px 5px; font-size: 0.58rem; }
+.ds-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.ds-toolbar .ds-iconbtn, .ds-toolbar .ds-btn { width: 30px; height: 30px; min-height: 30px; border-radius: 7px; }
+.ds-toolbar .ds-btn { min-width: 34px; padding: 0 6px; font-size: 0.64rem; }
+.ds-toolbar .ds-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.ds-toolbar-sep { width: 1px; height: 22px; margin: 0 3px; background: var(--line-soft); }
+
+/* Selection controls */
+.ds-check { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; line-height: 1.35; cursor: pointer; }
+.ds-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ds-check-box { position: relative; flex: none; width: 18px; height: 18px; border: 2px solid var(--line); border-radius: 5px; background: var(--surface-2); transition: background-color 0.16s, border-color 0.16s; }
+.ds-check-box::after { content: ""; position: absolute; left: 4px; top: 1px; width: 6px; height: 10px; border: solid var(--accent-ink); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform 0.14s; }
+.ds-check input:checked + .ds-check-box { background: var(--accent); border-color: var(--accent); }
+.ds-check input:checked + .ds-check-box::after { transform: rotate(45deg) scale(1); }
+.ds-check input:focus-visible + .ds-check-box { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ds-radio-group { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.ds-radio { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; cursor: pointer; }
+.ds-radio input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ds-radio-dot { position: relative; flex: none; width: 17px; height: 17px; border: 2px solid var(--line); border-radius: 50%; background: var(--surface-2); }
+.ds-radio input:checked + .ds-radio-dot { border-color: var(--accent); }
+.ds-radio input:checked + .ds-radio-dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+.ds-radio input:focus-visible + .ds-radio-dot { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ds-slider-wrap { width: 100%; min-width: 0; }
+.ds-slider-wrap .ds-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
+.ds-slider-wrap output { color: var(--accent); font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; }
+.ds-range { width: 100%; min-height: 30px; accent-color: var(--accent); cursor: pointer; }
+.ds-rating { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.ds-star { width: 26px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--line); font-size: 1.1rem; line-height: 1; }
+.ds-star[aria-pressed="true"] { color: var(--accent); }
+.ds-rating output { margin-left: 6px; font-size: 0.64rem; }
+.ds-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.ds-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 0.68rem; line-height: 1.2; }
+.ds-chip:hover { border-color: var(--accent); }
+.ds-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.ds-chip--sm { min-height: 24px; padding: 2px 7px; font-size: 0.62rem; }
+.ds-chip--removable span { opacity: 0.7; }
+.ds-chip button[data-tag-remove] { padding: 0 1px; border: 0; background: transparent; color: inherit; font-size: 0.78rem; line-height: 1; }
+.ds-stepper { display: inline-flex; align-items: center; max-width: 100%; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); overflow: hidden; }
+.ds-stepper button { width: 32px; height: 32px; padding: 0; border: 0; background: var(--surface); color: var(--ink); font-size: 1rem; line-height: 1; }
+.ds-stepper button:hover { background: var(--accent); color: var(--accent-ink); }
+.ds-step-input { width: 46px; height: 32px; padding: 0; border: 0; border-inline: 1px solid var(--line-soft); background: transparent; color: var(--ink); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; text-align: center; }
+.ds-seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); }
+.ds-seg-btn { min-height: 28px; padding: 0 9px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 0.68rem; font-weight: 500; }
+.ds-seg-btn.is-on, .ds-seg-btn[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.ds-switch-row { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.ds-switch-row .ds-switch-copy strong { font-size: 0.72rem; }
+.ds-switch { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ds-switch-ui { position: relative; flex: none; width: 36px; height: 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); }
+.ds-switch-ui::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--muted); transition: transform 0.22s var(--ease-out, ease), background-color 0.2s; }
+.ds-switch:checked + .ds-switch-ui { background: var(--accent); border-color: var(--accent); }
+.ds-switch:checked + .ds-switch-ui::after { transform: translateX(16px); background: var(--accent-ink); }
+.ds-switch:focus-visible + .ds-switch-ui { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Form fields & pickers */
+.ds-combo-list { margin: 4px 0 0; padding: 4px; max-height: 148px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); list-style: none; scrollbar-width: thin; }
+.ds-combo-list li { padding: 7px 8px; border-radius: 6px; font-size: 0.7rem; cursor: pointer; }
+.ds-combo-list li:hover, .ds-combo-list li.is-active { background: var(--surface-2); }
+.ds-combo-list li[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.ds-multi-box { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 5px 6px; border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--surface-2); }
+.ds-multi-tags { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.ds-multi-trigger { flex: none; width: auto; min-height: 28px; padding: 0 8px; gap: 4px; font-size: 0.64rem; }
+.ds-multi-menu { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: 100%; margin-top: 4px; }
+.ds-multi-menu li button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.ds-cal-trigger { width: 100%; }
+.ds-cal { width: min(100%, 270px); margin-top: 5px; padding: 9px; border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--surface); box-shadow: var(--shadow-card); }
+.ds-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 0.74rem; }
+.ds-cal-head .ds-iconbtn { width: 28px; height: 28px; border-radius: 7px; }
+.ds-cal-week, .ds-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.ds-cal-week { margin-bottom: 3px; color: var(--muted); font-family: var(--font-mono); font-size: 0.55rem; text-align: center; }
+.ds-cal-day { height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font-size: 0.66rem; line-height: 1; }
+.ds-cal-day:hover { background: var(--surface-2); }
+.ds-cal-day.is-other { color: var(--muted); opacity: 0.5; }
+.ds-cal-day.is-selected { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.ds-cal-day.is-today:not(.is-selected) { box-shadow: inset 0 0 0 1px var(--accent); }
+.ds-cal .ds-help { margin: 6px 0 0; font-size: 0.6rem; }
+.ds-dropzone { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px dashed var(--line); border-radius: var(--radius-md, 10px); background: var(--surface-2); font-size: 0.7rem; line-height: 1.4; cursor: pointer; }
+.ds-dropzone:hover { border-color: var(--accent); }
+.ds-drop-ico { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); color: var(--accent); font-size: 0.9rem; font-weight: 700; }
+.ds-swatches { display: flex; flex-wrap: wrap; gap: 8px; padding: 3px 2px; }
+.ds-swatch { width: 28px; height: 28px; padding: 0; border: 2px solid var(--surface); border-radius: 50%; background: var(--sw, var(--accent)); box-shadow: 0 0 0 1px var(--line); }
+.ds-swatch.is-selected { box-shadow: 0 0 0 2px var(--accent); }
+.ds-color-preview { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
+.ds-color-dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); }
+.ds-color-preview code { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink); }
+.ds-otp-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.ds-otp-box { width: 34px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; text-align: center; }
+.ds-otp-box:focus { border-color: var(--accent); outline: 2px solid var(--focus); outline-offset: 1px; }
+.ds-otp-box.is-filled { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
+.ds-tagbox { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 38px; padding: 5px 6px; border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--surface-2); }
+.ds-tag-row { display: flex; gap: 5px; margin-top: 5px; }
+.ds-tag-row .ds-input { flex: 1 1 auto; min-width: 0; min-height: 32px; }
+.ds-rte { border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--surface); overflow: hidden; }
+.ds-rte-bar { display: flex; gap: 3px; padding: 4px; border-bottom: 1px solid var(--line-soft); background: var(--surface-2); }
+.ds-rte-bar button { min-width: 30px; min-height: 26px; padding: 0 7px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font-size: 0.66rem; }
+.ds-rte-bar button:hover { background: var(--surface); }
+.ds-rte-bar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.ds-rte-body { min-height: 62px; padding: 8px 10px; font-size: 0.74rem; line-height: 1.5; outline: none; }
+.ds-rte-body:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+.pv-frame .ds-rte-body ul { padding-left: 1.2em; list-style: disc; }
+
+/* Navigation extras */
+.ds-sidebar { display: flex; flex-direction: column; gap: 2px; width: min(100%, 190px); padding: 5px; border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--surface-2); }
+.ds-sidebar button { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 9px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 0.7rem; line-height: 1.3; text-align: left; }
+.ds-sidebar button:hover { background: var(--surface); color: var(--ink); }
+.ds-sidebar button.is-active, .ds-sidebar button[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.ds-side-count { padding: 1px 6px; border-radius: 99px; background: var(--surface); color: var(--accent); font-family: var(--font-mono); font-size: 0.55rem; font-weight: 600; }
+.ds-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.68rem; color: var(--muted); }
+.ds-breadcrumb a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.ds-breadcrumb a:hover { color: var(--accent); }
+.ds-breadcrumb [aria-current="page"] { color: var(--ink); font-weight: 600; }
+.ds-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.ds-pagination button { min-width: 30px; height: 30px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 0.68rem; }
+.ds-pagination button:hover { border-color: var(--accent); }
+.ds-pagination button.is-current, .ds-pagination button[aria-current="page"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.ds-pagination span { color: var(--muted); font-size: 0.66rem; }
+.ds-stepper-nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ds-stepper-nav button { padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 0.64rem; line-height: 1.3; }
+.ds-stepper-nav .is-complete button { color: var(--positive); border-color: color-mix(in oklab, var(--positive) 45%, var(--line)); }
+.ds-stepper-nav .is-current button { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.ds-toc { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding-left: 7px; border-left: 2px solid var(--line-soft); }
+.ds-toc button { padding: 4px 6px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-size: 0.68rem; text-align: left; }
+.ds-toc button.is-active { color: var(--accent); font-weight: 600; }
+.ds-bottomnav { display: flex; gap: 2px; width: min(100%, 270px); padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.ds-bottomnav button { flex: 1 1 0; min-width: 0; padding: 7px 2px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 0.6rem; }
+.ds-bottomnav button.is-active { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--accent); font-weight: 600; }
+
+/* Overlays extras */
+.ds-stage-mini { position: relative; min-height: 118px; padding: 6px; border: 1px dashed var(--line); border-radius: var(--radius-md, 10px); background: var(--surface-2); overflow: hidden; }
+.ds-drawer { position: absolute; top: 0; right: 0; bottom: 0; z-index: 5; display: flex; flex-direction: column; gap: 8px; width: min(78%, 220px); padding: 9px; border-left: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-card); font-size: 0.68rem; }
+.ds-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 7px 10px 10px; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; background: var(--surface); box-shadow: var(--shadow-card); font-size: 0.68rem; }
+.ds-sheet-handle { display: block; width: 32px; height: 4px; margin: 0 auto 7px; border-radius: 99px; background: var(--line); }
+.ds-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; font-size: 0.72rem; }
+.ds-sheet .ds-help, .ds-drawer .ds-help { margin: 4px 0 0; font-size: 0.62rem; }
+.ds-sheet-head .ds-iconbtn, .ds-drawer .ds-iconbtn { width: 24px; height: 24px; border-radius: 6px; font-size: 0.7rem; }
+.ds-pop { position: absolute; top: 34px; left: 6px; z-index: 5; width: min(230px, calc(100% - 12px)); padding: 9px; border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--surface); box-shadow: var(--shadow-card); font-size: 0.68rem; }
+.ds-pop .ds-help { margin: 3px 0 0; font-size: 0.62rem; }
+.ds-tip-wrap, .ds-hoverwrap { position: relative; display: inline-flex; }
+.ds-tip, .ds-hovercard { position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 25; padding: 6px 8px; border-radius: 8px; opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(2px); transition: opacity 0.14s, transform 0.14s; }
+.ds-tip { width: max-content; max-width: min(210px, 64cqi); background: var(--ink); color: var(--bg); font-size: 0.62rem; line-height: 1.4; text-align: center; }
+.ds-tip-wrap:hover .ds-tip, .ds-tip-wrap:focus-within .ds-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
+.ds-hovercard { display: flex; flex-direction: column; gap: 2px; width: 188px; max-width: min(190px, 64cqi); border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); font-size: 0.68rem; }
+.ds-hovercard strong { font-size: 0.7rem; }
+.ds-hovercard span { color: var(--muted); font-size: 0.6rem; line-height: 1.35; }
+.ds-hoverwrap:hover .ds-hovercard, .ds-hoverwrap:focus-within .ds-hovercard { opacity: 1; transform: translateX(-50%) translateY(0); }
+.ds-coach { display: flex; flex-direction: column; gap: 9px; }
+.ds-coach-target { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px dashed var(--line); border-radius: 9px; background: var(--surface); font-size: 0.68rem; box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent); }
+.ds-coach-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.ds-coach-bubble { padding: 9px; border: 1px solid var(--accent); border-radius: var(--radius-md, 10px); background: var(--surface); box-shadow: var(--shadow-card); font-size: 0.68rem; }
+.ds-coach-bubble strong { display: block; font-size: 0.7rem; margin-bottom: 3px; }
+.ds-coach-bubble .ds-help { margin: 0 0 7px; font-size: 0.62rem; }
+.ds-lightbox { position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column; gap: 6px; padding: 7px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md, 10px); overflow: hidden; }
+.ds-lightbox-art { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 62px; border-radius: 8px; background: var(--surface-2); color: var(--accent); overflow: hidden; transition: transform 0.22s var(--ease-out, ease); }
+.ds-lightbox-art svg { width: 100%; height: auto; max-height: 100%; }
+.ds-lightbox.is-zoomed .ds-lightbox-art { transform: scale(1.32); }
+.ds-lightbox-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.ds-lightbox-bar .ds-help { flex: 1 1 90px; min-width: 0; margin: 0; font-size: 0.58rem; }
+
+/* Feedback */
+.ds-ring { position: relative; width: 76px; height: 76px; }
+.ds-ring svg { width: 100%; height: 100%; }
+.ds-ring-bg { fill: none; stroke: var(--line-soft); stroke-width: 6; }
+.ds-ring-fg { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
+.ds-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.74rem; }
+.ds-progress-wrap { width: 100%; }
+.ds-progress-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 0.68rem; }
+.ds-progress-head strong { font-family: var(--font-mono); font-size: 0.62rem; color: var(--accent); }
+.ds-progress { height: 8px; border: 1px solid var(--line-soft); border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.ds-progress i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.ds-skel-card { display: flex; flex-direction: column; gap: 7px; padding: 10px; border: 1px solid var(--line-soft); border-radius: var(--radius-md, 10px); background: var(--surface); }
+.ds-skel { display: block; height: 9px; border-radius: 99px; background: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in oklab, var(--line-soft) 78%, var(--surface-2)) 50%, var(--surface-2) 75%); background-size: 200% 100%; animation: ds-shimmer 1.5s linear infinite; }
+.ds-skel--title { width: 54%; height: 13px; }
+.ds-skel--line { width: 100%; }
+.ds-skel--short { width: 68%; }
+@keyframes ds-shimmer { to { background-position: -200% 0; } }
+.ds-statusdots { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.68rem; }
+.ds-statusdots > span { display: inline-flex; align-items: center; gap: 5px; }
+.ds-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.ds-dot.is-online { background: var(--positive); }
+.ds-dot.is-busy { background: var(--accent); animation: ds-pulse 1s ease-in-out infinite alternate; }
+.ds-dot.is-offline { background: var(--muted); }
+@keyframes ds-pulse { to { opacity: 0.35; } }
+.ds-empty { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; padding: var(--space-4); border: 1px dashed var(--line); border-radius: var(--radius-md, 10px); background: var(--surface-2); text-align: center; }
+.ds-empty-ico { color: var(--accent); font-size: 1.4rem; line-height: 1; }
+.ds-empty strong { font-size: 0.78rem; }
+.ds-empty .ds-help { max-width: 34ch; margin: 0 0 3px; font-size: 0.64rem; }
+
+/* Data display extras */
+.ds-section-mini { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ds-mini-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.72rem; }
+.ds-table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--surface); scrollbar-width: thin; }
+.ds-table { width: 100%; border-collapse: collapse; font-size: 0.68rem; }
+.ds-table th { padding: 7px 8px; color: var(--muted); font-family: var(--font-mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.04em; text-align: left; text-transform: uppercase; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ds-table th button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.ds-table th button:hover { color: var(--accent); }
+.ds-table td { padding: 7px 8px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+.ds-table tr:last-child td { border-bottom: 0; }
+.ds-list { display: flex; flex-direction: column; margin: 0; padding: 0; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--surface); overflow: hidden; list-style: none; }
+.ds-list li { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-bottom: 1px solid var(--line-soft); font-size: 0.68rem; }
+.ds-list li:last-child { border-bottom: 0; }
+.ds-list li > span:nth-child(2) { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ds-list strong { font-weight: 600; }
+.ds-list small { color: var(--muted); font-size: 0.58rem; line-height: 1.35; }
+.ds-list-ico { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); color: var(--accent); font-family: var(--font-mono); font-size: 0.55rem; font-weight: 600; }
+.ds-codeblock { border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--surface-2); overflow: hidden; }
+.ds-codehead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; border-bottom: 1px solid var(--line-soft); color: var(--muted); font-family: var(--font-mono); font-size: 0.56rem; }
+.ds-copybtn { min-height: 24px; padding: 0 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font-family: var(--font-mono); font-size: 0.56rem; }
+.ds-copybtn:hover { border-color: var(--accent); color: var(--accent); }
+.ds-codeblock pre { margin: 0; padding: 8px 10px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.64rem; line-height: 1.55; color: var(--ink); }
+.ds-codeblock code { font: inherit; }
+.ds-timeline { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+.ds-timeline li { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; position: relative; padding: 0 0 9px; font-size: 0.68rem; }
+.ds-timeline li:last-child { padding-bottom: 0; }
+.ds-timeline li > span { color: var(--muted); font-family: var(--font-mono); font-size: 0.56rem; line-height: 1.5; }
+.ds-timeline strong { display: block; font-weight: 600; line-height: 1.35; }
+.ds-timeline small { color: var(--muted); font-size: 0.58rem; line-height: 1.35; }
+.ds-timeline li.is-complete > span { color: var(--positive); }
+.ds-timeline li.is-current > span { color: var(--accent); font-weight: 600; }
+.ds-timeline li.is-current strong { color: var(--accent); }
+.ds-desc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; }
+.ds-desc > div { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border: 1px solid var(--line-soft); border-radius: 8px; background: var(--surface); min-width: 0; }
+.ds-desc dt { color: var(--muted); font-family: var(--font-mono); font-size: 0.54rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.ds-desc dd { margin: 0; font-size: 0.7rem; font-weight: 600; }
+.ds-carousel { display: flex; flex-direction: column; gap: 7px; padding: var(--space-3); border: 1px solid var(--line-soft); border-radius: var(--radius-md, 10px); background: var(--surface-2); }
+.ds-car-track { min-height: 84px; }
+.ds-car-slide { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.ds-car-slide strong { font-size: 0.86rem; }
+.ds-car-slide .ds-help { margin: 0; font-size: 0.66rem; }
+.ds-car-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ds-car-foot .ds-iconbtn { width: 28px; height: 28px; border-radius: 7px; }
+.ds-car-foot .ds-help { flex: 1; text-align: center; margin: 0; font-size: 0.6rem; }
+.ds-chart { display: flex; flex-direction: column; gap: 5px; padding: var(--space-3); border: 1px solid var(--line-soft); border-radius: var(--radius-md, 10px); background: var(--surface); }
+.ds-chart-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.7rem; }
+.ds-legend { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 0.56rem; }
+.ds-legend i { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.ds-chart svg { width: 100%; height: auto; }
+.ds-chart-axis { stroke: var(--line); stroke-width: 1; }
+.ds-chart-bar { fill: var(--accent); }
+.ds-chart-bar--soft { fill: color-mix(in oklab, var(--accent) 42%, var(--surface-2)); }
+.ds-chart figcaption { font-size: 0.58rem; margin: 0; }
+.ds-spark { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line-soft); border-radius: var(--radius-md, 10px); background: var(--surface); }
+.ds-spark svg { width: 112px; height: 32px; flex: none; color: var(--positive); }
+.ds-spark span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ds-spark strong { font-size: 0.76rem; }
+.ds-spark small { color: var(--muted); font-size: 0.56rem; }
+.ds-heatmap { padding: var(--space-3); border: 1px solid var(--line-soft); border-radius: var(--radius-md, 10px); background: var(--surface); }
+.ds-heatmap-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; font-size: 0.7rem; }
+.ds-heatmap-head .ds-help { margin: 0; font-size: 0.58rem; }
+.ds-heatmap-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.ds-heatmap-grid button { height: 20px; padding: 0; border: 0; border-radius: 5px; cursor: pointer; }
+.ds-heatmap-grid button.is-selected { box-shadow: 0 0 0 2px var(--ink); }
+.ds-heatmap .h0 { background: var(--surface-2); }
+.ds-heatmap .h1 { background: color-mix(in oklab, var(--accent) 24%, var(--surface-2)); }
+.ds-heatmap .h2 { background: color-mix(in oklab, var(--accent) 46%, var(--surface-2)); }
+.ds-heatmap .h3 { background: color-mix(in oklab, var(--accent) 68%, var(--surface-2)); }
+.ds-heatmap .h4 { background: var(--accent); }
+.ds-heatmap-legend { display: flex; align-items: center; gap: 4px; margin-top: 7px; color: var(--muted); font-size: 0.54rem; }
+.ds-heatmap-legend i { width: 10px; height: 10px; border-radius: 2px; }
+.ds-heatmap-legend span:first-child { margin-right: 2px; }
+.ds-heatmap-legend span:last-child { margin-left: 2px; }
+
+/* Structure & media */
+.ds-divider { display: flex; align-items: center; gap: 9px; color: var(--muted); font-family: var(--font-mono); font-size: 0.54rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.ds-divider::before, .ds-divider::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+.ds-scroll { max-height: 108px; overflow-y: auto; padding: 8px 9px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--surface); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.ds-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ds-checklist { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; font-size: 0.66rem; color: var(--muted); }
+.ds-checklist li { display: flex; align-items: center; gap: 6px; line-height: 1.4; }
+.ds-checklist li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.ds-ratio-box { aspect-ratio: 16 / 9; width: 100%; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: linear-gradient(135deg, var(--surface-2), color-mix(in oklab, var(--accent) 20%, var(--surface))); overflow: hidden; }
+.ds-ratio-box span { padding: 3px 8px; border-radius: 99px; background: color-mix(in oklab, var(--surface) 82%, transparent); color: var(--ink); font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.03em; }
+.ds-figure { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.ds-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line-soft); border-radius: var(--radius-md, 10px); }
+.ds-figure .ds-help { margin: 0; font-size: 0.58rem; }
+.ds-player { border: 1px solid var(--line); border-radius: var(--radius-md, 10px); overflow: hidden; background: var(--surface-2); }
+.ds-video .ds-player-screen { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; aspect-ratio: 16 / 8; padding: 9px; background: radial-gradient(circle at 76% 22%, color-mix(in oklab, var(--accent) 42%, transparent), transparent 55%), linear-gradient(140deg, var(--surface-2), color-mix(in oklab, var(--accent-2) 20%, var(--surface))); }
+.ds-video .ds-player-screen strong { font-size: 0.82rem; line-height: 1.25; }
+.ds-player-badge { align-self: flex-start; padding: 2px 6px; border-radius: 99px; background: color-mix(in oklab, var(--surface) 82%, transparent); color: var(--ink); font-family: var(--font-mono); font-size: 0.54rem; }
+.ds-player-bar { display: flex; align-items: center; gap: 7px; padding: 6px 8px; background: var(--surface); border-top: 1px solid var(--line-soft); }
+.ds-player-btn { width: 28px; height: 28px; min-width: 28px; border-color: transparent; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 0.62rem; }
+.ds-player-btn:hover { background: var(--accent-hover, var(--accent)); color: var(--accent-ink); }
+.ds-player-track { flex: 1 1 auto; height: 4px; border-radius: 99px; background: var(--line-soft); overflow: hidden; }
+.ds-player-track i { display: block; width: 38%; height: 100%; border-radius: 99px; background: var(--accent); transition: width 0.25s linear; }
+.ds-video.is-playing .ds-player-track i { width: 100%; transition: width 9s linear; }
+.ds-player-time { flex: none; color: var(--muted); font-family: var(--font-mono); font-size: 0.54rem; white-space: nowrap; }
+.ds-audio .ds-wave { display: flex; align-items: center; gap: 3px; height: 38px; padding: 0 10px; }
+.ds-audio .ds-wave i { flex: 1; height: 28%; border-radius: 2px; background: var(--line); transition: height 0.2s; }
+.ds-audio .ds-wave i:nth-child(3n) { height: 62%; }
+.ds-audio .ds-wave i:nth-child(3n+1) { height: 44%; }
+.ds-audio .ds-wave i:nth-child(5n) { height: 82%; }
+.ds-audio.is-playing .ds-wave i { animation: ds-wave 0.8s ease-in-out infinite alternate; }
+.ds-audio.is-playing .ds-wave i:nth-child(even) { animation-delay: 0.18s; }
+.ds-audio.is-playing .ds-wave i:nth-child(3n) { animation-delay: 0.32s; }
+@keyframes ds-wave { from { height: 18%; } to { height: 88%; } }
+.ds-attachment { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: 1px solid var(--line-soft); border-radius: var(--radius-md, 10px); background: var(--surface); }
+.ds-attach-ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: color-mix(in oklab, var(--accent) 14%, var(--surface-2)); color: var(--accent); font-family: var(--font-mono); font-size: 0.52rem; font-weight: 700; }
+.ds-attach-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ds-attach-copy strong { overflow: hidden; font-size: 0.68rem; text-overflow: ellipsis; white-space: nowrap; }
+.ds-attach-copy small { color: var(--muted); font-size: 0.56rem; }
+.ds-attachment .ds-iconbtn { width: 26px; height: 26px; border-radius: 7px; font-size: 0.72rem; }
+.ds-emoji-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ds-emoji-pop { width: 100%; margin-top: 5px; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--surface); }
+.ds-emoji-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.ds-emoji-grid button { height: 32px; padding: 0; border: 1px solid transparent; border-radius: 7px; background: var(--surface-2); font-size: 0.98rem; line-height: 1; }
+.ds-emoji-grid button:hover { border-color: var(--accent); }
+.ds-emoji-out { width: 100%; color: var(--muted); font-size: 0.62rem; }
+.ds-reactions { display: flex; flex-wrap: wrap; gap: 5px; }
+.ds-reaction { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 0.7rem; }
+.ds-reaction[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+.ds-reaction b { font-size: 0.62rem; font-weight: 600; }
+.ds-ai-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ds-ai-label { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid color-mix(in oklab, var(--accent-2) 45%, var(--line)); border-radius: 999px; background: color-mix(in oklab, var(--accent-2) 12%, var(--surface)); color: var(--ink); font-size: 0.6rem; font-weight: 600; line-height: 1.3; }
+.ds-ai-cite-wrap { position: relative; display: inline-flex; }
+.ds-citation { padding: 3px 4px; border: 0; background: transparent; color: var(--muted); font-size: 0.6rem; line-height: 1.3; text-decoration: underline; text-underline-offset: 2px; }
+.ds-citation:hover { color: var(--accent); }
+.ds-cite-pop { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; width: min(240px, 74cqi); padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); font-size: 0.62rem; line-height: 1.45; }
+.ds-ai-composer { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--surface-2); }
+.ds-ai-composer > textarea.ds-textarea { min-height: 54px; background: var(--surface); }
+.ds-ai-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.ds-ai-model { flex: 1 1 128px; min-width: 0; }
+.ds-ai-model .ds-select { min-height: 30px; padding: 0 8px; font-size: 0.64rem; }
+.ds-ai-model .ds-dropdown-menu { left: 0; right: auto; min-width: 176px; }
+.ds-ai-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.ds-ai-chips .ds-chip { min-height: 25px; padding: 2px 8px; font-size: 0.62rem; }
+.ds-streaming { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid var(--line-soft); border-radius: 8px; background: var(--surface); font-size: 0.64rem; }
+.ds-stream-dots { display: inline-flex; gap: 3px; }
+.ds-stream-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: ds-bounce 0.85s ease-in-out infinite alternate; }
+.ds-stream-dots i:nth-child(2) { animation-delay: 0.15s; }
+.ds-stream-dots i:nth-child(3) { animation-delay: 0.3s; }
+.ds-streaming .ds-btn { margin-left: auto; min-height: 26px; padding: 0 8px; font-size: 0.62rem; }
+.ds-streaming.is-done .ds-stream-dots { display: none; }
+@keyframes ds-bounce { from { transform: translateY(1px); opacity: 0.45; } to { transform: translateY(-1px); opacity: 1; } }
+.ds-voice-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ds-voice { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 0.68rem; }
+.ds-voice[aria-pressed="true"] { border-color: var(--critical); background: color-mix(in oklab, var(--critical) 12%, var(--surface)); }
+.ds-voice-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.ds-voice[aria-pressed="true"] .ds-voice-dot { background: var(--critical); animation: ds-pulse 0.8s ease-in-out infinite alternate; }
+.ds-voice-wrap .ds-help { margin: 0; font-size: 0.62rem; }
+.pv-frame .ds-demo-hidden { display: none !important; }
+
+@container pv (max-width: 700px) {
+  .el-atlas-grid { grid-template-columns: minmax(0, 1fr); }
+  .el-demo--wide { grid-column: auto; }
+}
+@container pv (max-width: 560px) {
+  .el-input-grid--atlas { grid-template-columns: minmax(0, 1fr); }
+  .ds-desc { grid-template-columns: minmax(0, 1fr); }
+  .ds-sidebar, .ds-bottomnav { width: 100%; }
+}
+.app[data-reduced-motion="true"] .pv-frame .ds-skel,
+.app[data-reduced-motion="true"] .pv-frame .ds-dot.is-busy,
+.app[data-reduced-motion="true"] .pv-frame .ds-stream-dots i,
+.app[data-reduced-motion="true"] .pv-frame .ds-audio.is-playing .ds-wave i,
+.app[data-reduced-motion="true"] .pv-frame .ds-voice[aria-pressed="true"] .ds-voice-dot { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .pv-frame .ds-skel, .pv-frame .ds-dot.is-busy, .pv-frame .ds-stream-dots i, .pv-frame .ds-audio.is-playing .ds-wave i, .pv-frame .ds-voice[aria-pressed="true"] .ds-voice-dot { animation: none !important; }
+}
 </style>
 </head>
 <body>
@@ -2331,7 +2731,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
           <div class="pv-progress" aria-hidden="true"><i id="pvProgress"></i></div>
 
           <div class="pv-scroller" id="pvScroller" tabindex="0" role="region" aria-label="ตัวอย่างเว็บไซต์สดของคอร์ส Wickline — เลื่อนเพื่อดูทุกส่วนและ Scrollytelling">
-            <header class="pv-nav" lang="en">
+            <header class="pv-nav" lang="en" data-comp="navbar">
               <div class="pv-wrap pv-nav-inner">
                 <a class="pv-brand" href="#pvTop" data-pv-jump="top" aria-label="Wickline — back to top">
                   <svg class="pv-brand-mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
@@ -2352,7 +2752,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
 
             <main id="pvTop" tabindex="-1" lang="en">
               <!-- ============ HERO ============ -->
-              <section class="pv-section pv-hero" aria-labelledby="pvHeroTitle">
+              <section class="pv-section pv-hero" aria-labelledby="pvHeroTitle" data-comp="hero">
                 <div class="pv-wrap pv-hero-grid">
                   <div class="pv-columns" id="pvColumns" aria-hidden="true"></div>
                   <div class="hero-copy">
@@ -2443,7 +2843,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                 <div class="pv-wrap">
                   <div class="pv-proof-stats">
                     <div class="pv-stats">
-                      <div class="pv-stat">
+                      <div class="pv-stat" data-comp="stat">
                         <span class="pv-stat-num">12K+</span>
                         <span class="pv-stat-label">students in 60 countries</span>
                       </div>
@@ -2481,29 +2881,29 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
               <!-- ============ FEATURES ============ -->
               <section class="pv-section pv-features" id="pv-features" tabindex="-1" aria-labelledby="pvFeaturesTitle">
                 <div class="pv-wrap">
-                  <div class="pv-section-head">
+                  <div class="pv-section-head" data-comp="section-head">
                     <p class="pv-index">02 / Why Wickline</p>
                     <h2 class="pv-h2" id="pvFeaturesTitle">Built for traders who want <em>clarity.</em></h2>
                     <p class="pv-section-desc">Four reasons traders learn with Wickline — a plain-language method, annotated charts, a repeatable playbook, and drills that build real screen time.</p>
                   </div>
 
-                  <div class="feat-grid">
-                    <article class="ds-card feat-card">
+                  <div class="feat-grid" data-comp="feature-grid">
+                    <article class="ds-card feat-card" data-comp="card">
                       <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 7 3 3"/></svg></span>
                       <h3 class="pv-h3">Plain-Language Market Structure</h3>
                       <p class="feat-text">Read trends, ranges, and shifts without a screen full of indicators. One clean chart, one clear story.</p>
                     </article>
-                    <article class="ds-card feat-card">
+                    <article class="ds-card feat-card" data-comp="card">
                       <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="17.5" cy="6.5" r="2.4"/><circle cx="17.5" cy="17.5" r="2.4"/><path d="m8.2 10.9 7.1-3.3M8.2 13.1l7.1 3.3"/></svg></span>
                       <h3 class="pv-h3">Candles &amp; Wicks That Mean Something</h3>
                       <p class="feat-text">Learn what rejection, momentum, and exhaustion look like — and where to wait for confirmation.</p>
                     </article>
-                    <article class="ds-card feat-card">
+                    <article class="ds-card feat-card" data-comp="card">
                       <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2.5"/></svg></span>
                       <h3 class="pv-h3">A Repeatable Entry Model</h3>
                       <p class="feat-text">One setup checklist from context to entry, stop, and target — practiced across 40 annotated chart drills.</p>
                     </article>
-                    <article class="ds-card feat-card">
+                    <article class="ds-card feat-card" data-comp="card">
                       <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/><circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"/></svg></span>
                       <h3 class="pv-h3">Risk &amp; Psychology First</h3>
                       <p class="feat-text">Position sizing, R-multiples, and a journal routine that keeps one bad trade from becoming a bad week.</p>
@@ -2554,7 +2954,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                     </article>
                   </div>
 
-                  <div class="feat-showcase">
+                  <div class="feat-showcase" data-comp="bento">
                     <div class="feat-board" aria-hidden="true">
                       <div class="feat-board-tile feat-board-tile--accent"><span class="pv-mono">Modules</span><strong>6</strong><span>core lessons</span></div>
                       <div class="feat-board-tile"><span class="pv-mono">Drills</span><strong>40</strong><span>annotated charts</span></div>
@@ -2589,9 +2989,9 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                       <form class="pv-form" id="pvForm" novalidate>
                         <div class="ds-field">
                           <label for="pvEmail">Where should we send your free starter kit?</label>
-                          <input class="ds-input" id="pvEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="pvEmailHelp pvEmailMsg">
+                          <input class="ds-input" id="pvEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="pvEmailHelp pvEmailMsg" data-comp="text-field">
                           <p class="ds-help" id="pvEmailHelp">A 12-page price action starter kit, weekly chart notes, and course updates — no spam.</p>
-                          <p class="ds-error" id="pvEmailMsg" role="alert" hidden></p>
+                          <p class="ds-error" id="pvEmailMsg" role="alert" hidden data-comp="inline-validation"></p>
                         </div>
                         <div class="pv-field-row">
                           <div class="ds-field">
@@ -2673,7 +3073,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         </div>
                       </div>
                       <div class="pv-badge-row">
-                        <span class="ds-badge ds-badge--accent">Accent</span>
+                        <span class="ds-badge ds-badge--accent" data-comp="badge">Accent</span>
                         <span class="ds-badge ds-badge--positive">Positive</span>
                         <span class="ds-badge ds-badge--critical">Critical</span>
                         <span class="ds-badge ds-badge--neutral">Neutral</span>
@@ -2698,11 +3098,11 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <span class="ds-badge ds-badge--neutral">.ds-btn</span>
                       </div>
                       <div class="el-row">
-                        <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="lab" data-pv-focus="pvEmail">Primary action</button>
+                        <button class="ds-btn ds-btn--primary" type="button" data-pv-jump="lab" data-pv-focus="pvEmail" data-comp="button">Primary action</button>
                         <button class="ds-btn ds-btn--secondary" type="button" data-pv-jump="method">Secondary</button>
                         <button class="ds-btn ds-btn--ghost" type="button" data-pv-jump="start">Ghost button</button>
                         <button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-pv-jump="lab" data-pv-focus="pvEmail">Small</button>
-                        <button class="ds-btn ds-btn--primary is-loading" type="button" disabled><span class="ds-spinner" aria-hidden="true"></span><span>Loading</span></button>
+                        <button class="ds-btn ds-btn--primary is-loading" type="button" disabled data-comp="spinner"><span class="ds-spinner" aria-hidden="true"></span><span>Loading</span></button>
                         <button class="ds-btn ds-btn--secondary" type="button" disabled>Disabled</button>
                       </div>
                       <div class="el-row el-row--between">
@@ -2714,7 +3114,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                           <span class="ds-badge ds-badge--critical">Critical</span>
                           <span class="ds-badge ds-badge--neutral">Neutral</span>
                         </div>
-                        <div class="el-row el-row--tight" aria-label="Keyboard shortcut example">
+                        <div class="el-row el-row--tight" aria-label="Keyboard shortcut example" data-comp="kbd">
                           <kbd class="ds-kbd">⌘</kbd><kbd class="ds-kbd">K</kbd>
                           <span class="pv-small">Read structure first</span>
                         </div>
@@ -2726,7 +3126,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <h3 class="pv-h3">Alerts</h3>
                         <span class="ds-badge ds-badge--neutral">.ds-alert</span>
                       </div>
-                      <div class="ds-alert ds-alert--info">
+                      <div class="ds-alert ds-alert--info" data-comp="banner">
                         <span class="ds-alert-ico" aria-hidden="true">i</span>
                         <div><strong>New: Module 4 entry-model drills.</strong><p>Breakout, pullback, and failed-break setups with 40 annotated charts.</p></div>
                       </div>
@@ -2745,7 +3145,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <h3 class="pv-h3">Accordion</h3>
                         <span class="ds-badge ds-badge--neutral">.ds-acc · custom</span>
                       </div>
-                      <div class="el-acc-list" data-accordion-group>
+                      <div class="el-acc-list" data-accordion-group data-comp="accordion">
                         <div class="ds-acc">
                           <button class="ds-acc-trigger" type="button" id="elAccBtn1" aria-expanded="true" aria-controls="elAccBody1"><span>Do I need indicators to follow this course?</span><span class="ds-acc-ico" aria-hidden="true"></span></button>
                           <div class="ds-acc-body" id="elAccBody1" role="region" aria-labelledby="elAccBtn1"><p>No. Everything is taught on price action alone — structure, candles, wicks, levels, and risk.</p></div>
@@ -2766,7 +3166,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <h3 class="pv-h3">Tabs</h3>
                         <span class="ds-badge ds-badge--accent">Interactive</span>
                       </div>
-                      <div class="ds-tabset">
+                      <div class="ds-tabset" data-comp="tabs">
                         <div class="ds-tabs" role="tablist" aria-label="Wickline design notes">
                           <button class="ds-tab" type="button" role="tab" id="pvTabOverview" aria-selected="true" aria-controls="pvTabPanelOverview" data-tab-target="pvTabPanelOverview" tabindex="0">Overview</button>
                           <button class="ds-tab" type="button" role="tab" id="pvTabDetails" aria-selected="false" aria-controls="pvTabPanelDetails" data-tab-target="pvTabPanelDetails" tabindex="-1">Details</button>
@@ -2793,7 +3193,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <div class="el-input-col" data-search-demo>
                           <div class="ds-field">
                             <label for="pvSearch">Search course topics</label>
-                            <div class="ds-search" data-search>
+                            <div class="ds-search" data-search data-comp="search">
                               <span class="ds-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></span>
                               <input class="ds-search-input" id="pvSearch" type="text" inputmode="search" enterkeyhint="search" placeholder="Try “wicks” or “risk”…" autocomplete="off" spellcheck="false" aria-describedby="pvSearchStatus">
                               <button class="ds-search-clear" type="button" data-search-clear aria-label="Clear search" hidden><span aria-hidden="true">×</span></button>
@@ -2811,7 +3211,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <div class="el-input-col">
                           <div class="ds-field">
                             <span class="ds-label" id="pvSortLabel">Sort topics by</span>
-                            <div class="ds-dropdown" data-dropdown data-default="Curriculum order">
+                            <div class="ds-dropdown" data-dropdown data-default="Curriculum order" data-comp="select">
                               <button class="ds-select ds-dropdown-trigger" type="button" id="pvSortTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="pvSortLabel pvSortValue" aria-controls="pvSortList">
                                 <span class="ds-dropdown-value" id="pvSortValue" data-dropdown-value>Curriculum order</span>
                                 <span class="ds-dropdown-caret" aria-hidden="true"></span>
@@ -2826,7 +3226,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                           </div>
                           <div class="ds-field">
                             <span class="ds-label" id="pvTimeLabel">Preferred chart review time</span>
-                            <div class="ds-time" data-time data-default="07:30">
+                            <div class="ds-time" data-time data-default="07:30" data-comp="time-picker">
                               <button class="ds-select ds-time-trigger" type="button" id="pvTimeTrigger" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="pvTimeLabel pvTimeValue">
                                 <span class="ds-time-value-wrap"><span class="ds-time-clock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ds-time-value" id="pvTimeValue" data-time-value>07:30</span></span>
                                 <span class="ds-dropdown-caret" aria-hidden="true"></span>
@@ -2858,7 +3258,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                           <div class="el-dialog-stage">
                             <div class="el-dialog-under" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                             <button class="ds-btn ds-btn--primary" type="button" data-dialog-open="pvDialogLayer" aria-haspopup="dialog">Open themed dialog</button>
-                            <div class="ds-dialog-layer" id="pvDialogLayer" hidden>
+                            <div class="ds-dialog-layer" id="pvDialogLayer" hidden data-comp="dialog alert-dialog">
                               <div class="ds-dialog" role="dialog" aria-modal="true" aria-labelledby="pvDialogTitle" aria-describedby="pvDialogDesc" tabindex="-1">
                                 <div class="ds-dialog-head">
                                   <h4 class="ds-dialog-title" id="pvDialogTitle">Reset this workshop?</h4>
@@ -2877,7 +3277,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <div class="el-toast-demo">
                           <p class="ds-help">OS dialogs, confirm sheets and native toasts are never used inside the specimen. The modal and the notification below are plain theme elements: they inherit radius, border, shadow, motion and palette from whichever Style Pack is active.</p>
                           <button class="ds-btn ds-btn--secondary" type="button" data-toast-show="Workshop progress saved." data-toast-title="Saved">Show themed toast</button>
-                          <div class="ds-toast" role="status" aria-live="polite" data-toast hidden>
+                          <div class="ds-toast" role="status" aria-live="polite" data-toast hidden data-comp="toast">
                             <span class="ds-toast-ico" aria-hidden="true">✓</span>
                             <div class="ds-toast-copy"><strong data-toast-title>Saved</strong><span data-toast-text>Workshop progress saved.</span></div>
                             <button class="ds-toast-x" type="button" data-toast-close aria-label="Dismiss notification"><span aria-hidden="true">×</span></button>
@@ -2892,15 +3292,665 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                         <span class="ds-badge ds-badge--neutral">Data display</span>
                       </div>
                       <div class="el-people">
-                        <div class="el-avatars">
-                          <span class="ds-avatar ds-avatar--accent" aria-hidden="true">WL</span>
+                        <div class="el-avatars" data-comp="avatar-group">
+                          <span class="ds-avatar ds-avatar--accent" aria-hidden="true" data-comp="avatar">WL</span>
                           <span class="ds-avatar ds-avatar--ink" aria-hidden="true">MK</span>
                           <span class="ds-avatar ds-avatar--soft" aria-hidden="true">JR</span>
                           <div class="el-avatar-copy"><strong>Wickline mentors</strong><span>Price action traders &amp; risk coaches</span></div>
                         </div>
                         <div class="el-meter-wrap">
                           <div class="el-meter-head"><span>Module 4 progress</span><strong>72%</strong></div>
-                          <div class="ds-meter" role="progressbar" aria-label="Module 4 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><i style="width:72%"></i></div>
+                          <div class="ds-meter" role="progressbar" aria-label="Module 4 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" data-comp="progress-meter"><i style="width:72%"></i></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- ===== Live Component Atlas cards (all 99 components) ===== -->
+                    <div class="ds-card el-card el-card--wide" data-comp="link" data-el-new>
+                      <div class="el-head">
+                        <h3 class="pv-h3">Actions &amp; command</h3>
+                        <span class="ds-badge ds-badge--neutral">Actions · 10/10 live</span>
+                      </div>
+                      <div class="el-atlas-grid">
+                        <div class="el-demo">
+                          <span class="el-demo-label">Icon button &amp; FAB</span>
+                          <div class="el-row el-row--tight">
+                            <button class="ds-iconbtn" type="button" data-comp="icon-button" data-toast-show="Bookmarked this drill." data-toast-title="Saved" aria-label="Bookmark drill" title="Bookmark">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg>
+                            </button>
+                            <button class="ds-fab" type="button" data-comp="fab" data-toast-show="Quick note added." data-toast-title="Note" aria-label="Add quick note"><span aria-hidden="true">+</span><b>Note</b></button>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Split button</span>
+                          <div class="ds-split" data-comp="split-button">
+                            <button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-toast-show="Draft saved." data-toast-title="Saved">Save</button>
+                            <button class="ds-btn ds-btn--primary ds-btn--sm ds-split-caret" type="button" data-demo-toggle="dsSplitMenu" aria-haspopup="menu" aria-expanded="false" aria-controls="dsSplitMenu" aria-label="More save options">▾</button>
+                            <ul class="ds-menu" id="dsSplitMenu" role="menu" aria-label="More save options" hidden>
+                              <li role="none"><button type="button" role="menuitem" data-toast-show="Saved as template." data-toast-title="Template">Save as template</button></li>
+                              <li role="none"><button type="button" role="menuitem" data-toast-show="Exported as PDF." data-toast-title="Export">Export PDF</button></li>
+                            </ul>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Button group &amp; toggle</span>
+                          <div class="el-row el-row--tight">
+                            <div class="ds-btngroup" role="group" aria-label="Text alignment" data-comp="button-group" data-select-group>
+                              <button class="ds-btn ds-btn--secondary ds-btn--sm is-on" type="button" aria-pressed="true">Left</button>
+                              <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" aria-pressed="false">Center</button>
+                              <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" aria-pressed="false">Right</button>
+                            </div>
+                            <button class="ds-btn ds-btn--secondary ds-btn--sm ds-toggle" type="button" data-comp="toggle-button" aria-pressed="true" data-press-toggle>Bold</button>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Link</span>
+                          <a class="ds-link" href="#pv-lab" data-pv-jump="lab" data-comp="link">Open the toolkit →</a>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Menu</span>
+                          <div class="ds-menu-wrap" data-comp="menu">
+                            <button class="ds-iconbtn" type="button" data-demo-toggle="dsActionMenu" aria-haspopup="menu" aria-expanded="false" aria-controls="dsActionMenu" aria-label="Open action menu">⋮</button>
+                            <ul class="ds-menu" id="dsActionMenu" role="menu" aria-label="Action menu" hidden>
+                              <li role="none"><button type="button" role="menuitem" data-toast-show="Opened journal." data-toast-title="Journal">Open journal</button></li>
+                              <li role="none"><button type="button" role="menuitem" data-toast-show="Copied share link." data-toast-title="Shared">Share setup</button></li>
+                              <li role="none"><button type="button" role="menuitem" class="is-danger" data-toast-show="Setup archived." data-toast-title="Archived">Archive setup</button></li>
+                            </ul>
+                          </div>
+                        </div>
+                        <div class="el-demo el-demo--wide">
+                          <span class="el-demo-label">Command palette</span>
+                          <div class="ds-cmd" data-comp="command-palette" data-search-demo>
+                            <div class="ds-search" data-search>
+                              <span class="ds-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></span>
+                              <input class="ds-search-input" id="demoCmdInput" type="text" inputmode="search" placeholder="Type a command…" autocomplete="off" spellcheck="false" aria-label="Command palette" aria-describedby="demoCmdStatus">
+                              <button class="ds-search-clear" type="button" data-search-clear aria-label="Clear command search" hidden><span aria-hidden="true">×</span></button>
+                            </div>
+                            <p class="ds-help" id="demoCmdStatus" data-search-status role="status" aria-live="polite">4 commands</p>
+                            <ul class="ds-search-list ds-cmd-list" data-search-list>
+                              <li data-keywords="new drill journal practice">New drill <span>⌘N</span></li>
+                              <li data-keywords="open chart lesson market structure">Open chart notes <span>⌘O</span></li>
+                              <li data-keywords="randomize lock theme style">Lock current choice <span>Alt+↵</span></li>
+                              <li data-keywords="export css tokens zip">Export design system <span>⌘E</span></li>
+                            </ul>
+                            <p class="ds-search-empty" data-search-empty hidden>No commands match that search.</p>
+                            <p class="ds-help ds-cmd-foot"><kbd class="ds-kbd">⌘</kbd><kbd class="ds-kbd">K</kbd> open · ↑↓ navigate · Esc close</p>
+                          </div>
+                        </div>
+                        <div class="el-demo el-demo--wide">
+                          <span class="el-demo-label">Toolbar</span>
+                          <div class="ds-toolbar" role="toolbar" aria-label="Chart toolbar" data-comp="toolbar" data-toolbar>
+                            <button class="ds-iconbtn" type="button" data-press-toggle aria-pressed="true" aria-label="Cursor tool" title="Cursor">↖</button>
+                            <button class="ds-iconbtn" type="button" data-press-toggle aria-pressed="false" aria-label="Line tool" title="Trend line">╱</button>
+                            <button class="ds-iconbtn" type="button" data-press-toggle aria-pressed="false" aria-label="Measure tool" title="Measure">↔</button>
+                            <span class="ds-toolbar-sep" aria-hidden="true"></span>
+                            <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-press-toggle aria-pressed="true">1H</button>
+                            <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-press-toggle aria-pressed="false">4H</button>
+                            <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-press-toggle aria-pressed="false">1D</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-card el-card el-card--wide" data-el-new>
+                      <div class="el-head">
+                        <h3 class="pv-h3">Selection controls</h3>
+                        <span class="ds-badge ds-badge--neutral">Selection · 8/8 live</span>
+                      </div>
+                      <div class="el-atlas-grid">
+                        <div class="el-demo">
+                          <span class="el-demo-label">Checkbox</span>
+                          <label class="ds-check" data-comp="checkbox"><input type="checkbox" data-check-demo checked><span class="ds-check-box" aria-hidden="true"></span><span>Email me weekly chart notes</span></label>
+                          <p class="ds-help" data-check-out role="status">Checked · notes on</p>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Radio group</span>
+                          <div class="ds-radio-group" role="radiogroup" aria-label="Risk per trade" data-comp="radio">
+                            <label class="ds-radio"><input type="radio" name="demoRisk" value="0.5"><span class="ds-radio-dot" aria-hidden="true"></span>0.5%</label>
+                            <label class="ds-radio"><input type="radio" name="demoRisk" value="1" checked><span class="ds-radio-dot" aria-hidden="true"></span>1.0%</label>
+                            <label class="ds-radio"><input type="radio" name="demoRisk" value="2"><span class="ds-radio-dot" aria-hidden="true"></span>2.0%</label>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Slider</span>
+                          <div class="ds-slider-wrap" data-comp="slider">
+                            <label class="ds-label" for="demoRiskSlider">Max daily loss <output data-slider-out="demoRiskSlider">2.0%</output></label>
+                            <input class="ds-range" id="demoRiskSlider" type="range" min="0.5" max="5" step="0.5" value="2" data-slider-suffix="%" aria-label="Max daily loss percent">
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Rating</span>
+                          <div class="ds-rating" role="group" aria-label="Lesson rating" data-comp="rating" data-rating>
+                            <button class="ds-star" type="button" aria-pressed="true" aria-label="1 star">★</button>
+                            <button class="ds-star" type="button" aria-pressed="true" aria-label="2 stars">★</button>
+                            <button class="ds-star" type="button" aria-pressed="true" aria-label="3 stars">★</button>
+                            <button class="ds-star" type="button" aria-pressed="true" aria-label="4 stars">★</button>
+                            <button class="ds-star" type="button" aria-pressed="false" aria-label="5 stars">★</button>
+                            <output class="ds-help" data-rating-out>4 / 5</output>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Filter chips</span>
+                          <div class="ds-chips" role="group" aria-label="Chart topics" data-comp="chip">
+                            <button class="ds-chip" type="button" aria-pressed="true" data-press-toggle>Breakouts</button>
+                            <button class="ds-chip" type="button" aria-pressed="false" data-press-toggle>Reversal</button>
+                            <button class="ds-chip" type="button" aria-pressed="false" data-press-toggle>Range</button>
+                            <button class="ds-chip ds-chip--removable" type="button" aria-pressed="false" data-press-toggle>Liquidity <span aria-hidden="true">×</span></button>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Number stepper</span>
+                          <div class="ds-stepper" data-comp="stepper-number" data-stepper data-min="1" data-max="10" data-value="2">
+                            <button type="button" data-step="-1" aria-label="Decrease contracts">−</button>
+                            <input class="ds-step-input" type="text" inputmode="numeric" value="2" aria-label="Contracts">
+                            <button type="button" data-step="1" aria-label="Increase contracts">+</button>
+                          </div>
+                          <p class="ds-help" data-stepper-out>2 contracts · risk 1%</p>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Existing live selection</span>
+                          <div class="el-row el-row--tight">
+                            <span class="ds-seg" data-comp="segmented" role="radiogroup" aria-label="Chart period demo">
+                              <button class="ds-seg-btn is-on" type="button" role="radio" aria-checked="true" data-select-group>15m</button>
+                              <button class="ds-seg-btn" type="button" role="radio" aria-checked="false" data-select-group>1H</button>
+                            </span>
+                            <label class="ds-switch-row" data-comp="switch" for="demoSwitchMini">
+                              <span class="ds-switch-copy"><strong>Chart grid</strong></span>
+                              <input class="ds-switch" id="demoSwitchMini" type="checkbox" role="switch" checked>
+                              <span class="ds-switch-ui" aria-hidden="true"></span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-card el-card el-card--wide" data-el-new>
+                      <div class="el-head">
+                        <h3 class="pv-h3">Form fields &amp; pickers</h3>
+                        <span class="ds-badge ds-badge--neutral">Inputs · 13/13 live</span>
+                      </div>
+                      <div class="el-input-grid el-input-grid--atlas">
+                        <div class="el-input-col">
+                          <div class="ds-field" data-comp="textarea">
+                            <label class="ds-label" for="demoNote">Trade journal note</label>
+                            <textarea class="ds-input ds-textarea" id="demoNote" rows="2" maxlength="80" data-counter="demoNoteCount" placeholder="What did you see at the level?"></textarea>
+                            <p class="ds-help"><span id="demoNoteCount">0</span> / 80 · auto-resize friendly</p>
+                          </div>
+                          <div class="ds-field" data-comp="combobox" data-combobox>
+                            <label class="ds-label" for="demoCombo">Search setups (combobox)</label>
+                            <input class="ds-input" id="demoCombo" type="text" role="combobox" aria-expanded="false" aria-controls="demoComboList" aria-autocomplete="list" placeholder="Type “flag”…" autocomplete="off">
+                            <ul class="ds-combo-list" id="demoComboList" role="listbox" aria-label="Setups" hidden>
+                              <li role="option" tabindex="-1" data-combo-opt="Bull flag">Bull flag</li>
+                              <li role="option" tabindex="-1" data-combo-opt="Failed break">Failed break</li>
+                              <li role="option" tabindex="-1" data-combo-opt="Range fade">Range fade</li>
+                              <li role="option" tabindex="-1" data-combo-opt="Opening drive">Opening drive</li>
+                            </ul>
+                            <p class="ds-help" data-combo-status role="status" aria-live="polite">4 setups</p>
+                          </div>
+                          <div class="ds-field" data-comp="multi-select" data-multi>
+                            <span class="ds-label" id="demoMultiLabel">Markets (multi-select)</span>
+                            <div class="ds-multi-box">
+                              <span class="ds-multi-tags" data-multi-tags><span class="ds-chip ds-chip--sm">Futures</span></span>
+                              <button class="ds-select ds-multi-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="demoMultiLabel" data-demo-toggle="demoMultiMenu"><span>Edit</span><span class="ds-dropdown-caret" aria-hidden="true"></span></button>
+                            </div>
+                            <ul class="ds-menu ds-multi-menu" id="demoMultiMenu" role="listbox" aria-multiselectable="true" aria-label="Markets" hidden>
+                              <li role="none"><button type="button" role="option" data-multi-opt="Futures" aria-selected="true">Futures</button></li>
+                              <li role="none"><button type="button" role="option" data-multi-opt="Forex" aria-selected="false">Forex</button></li>
+                              <li role="none"><button type="button" role="option" data-multi-opt="Crypto" aria-selected="false">Crypto</button></li>
+                              <li role="none"><button type="button" role="option" data-multi-opt="Gold" aria-selected="false">Gold</button></li>
+                            </ul>
+                            <p class="ds-help" data-multi-out role="status">1 selected</p>
+                          </div>
+                          <div class="ds-field" data-comp="date-picker" data-calendar>
+                            <span class="ds-label" id="demoCalLabel">Session date</span>
+                            <button class="ds-select ds-cal-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="demoCal" aria-labelledby="demoCalLabel demoCalOut" data-demo-toggle="demoCal">
+                              <span id="demoCalOut">15 Dec 2026</span><span class="ds-dropdown-caret" aria-hidden="true"></span>
+                            </button>
+                            <div class="ds-cal" id="demoCal" role="dialog" aria-label="Choose date" hidden>
+                              <div class="ds-cal-head">
+                                <button class="ds-iconbtn" type="button" data-cal-prev aria-label="Previous month">‹</button>
+                                <strong data-cal-title>December 2026</strong>
+                                <button class="ds-iconbtn" type="button" data-cal-next aria-label="Next month">›</button>
+                              </div>
+                              <div class="ds-cal-week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+                              <div class="ds-cal-grid" data-cal-grid role="grid" aria-label="December 2026"></div>
+                              <p class="ds-help">Chosen: <b data-cal-picked>15 Dec 2026</b></p>
+                            </div>
+                          </div>
+                          <div class="ds-field" data-comp="file-upload">
+                            <span class="ds-label">Chart screenshot (file upload)</span>
+                            <label class="ds-dropzone" for="demoFile">
+                              <input type="file" id="demoFile" accept="image/*,.pdf" hidden>
+                              <span class="ds-drop-ico" aria-hidden="true">↑</span>
+                              <span><strong>Drop or choose a chart</strong><br><span class="ds-help">PNG, JPG or PDF · max 5 MB</span></span>
+                            </label>
+                            <p class="ds-help" data-file-out role="status" aria-live="polite">No file selected</p>
+                          </div>
+                        </div>
+                        <div class="el-input-col">
+                          <div class="ds-field" data-comp="color-picker" data-colorpick>
+                            <span class="ds-label" id="demoColorLabel">Setup colour</span>
+                            <div class="ds-swatches" role="group" aria-labelledby="demoColorLabel">
+                              <button class="ds-swatch is-selected" type="button" data-colorpick-val="#0a37b7" style="--sw:#0a37b7" aria-label="Blue" aria-pressed="true"></button>
+                              <button class="ds-swatch" type="button" data-colorpick-val="#c0392b" style="--sw:#c0392b" aria-label="Red" aria-pressed="false"></button>
+                              <button class="ds-swatch" type="button" data-colorpick-val="#d99a1a" style="--sw:#d99a1a" aria-label="Amber" aria-pressed="false"></button>
+                              <button class="ds-swatch" type="button" data-colorpick-val="#2f8f5b" style="--sw:#2f8f5b" aria-label="Green" aria-pressed="false"></button>
+                              <button class="ds-swatch" type="button" data-colorpick-val="#1f2933" style="--sw:#1f2933" aria-label="Ink" aria-pressed="false"></button>
+                            </div>
+                            <div class="ds-color-preview"><span class="ds-color-dot" data-colorpick-dot style="background:#0a37b7"></span><code data-colorpick-hex>#0a37b7</code></div>
+                          </div>
+                          <div class="ds-field" data-comp="otp-input" data-otp>
+                            <span class="ds-label" id="demoOtpLabel">Verify email code (OTP)</span>
+                            <div class="ds-otp-row" role="group" aria-labelledby="demoOtpLabel">
+                              <input class="ds-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1">
+                              <input class="ds-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                              <input class="ds-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                              <input class="ds-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                              <input class="ds-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                              <input class="ds-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+                            </div>
+                            <p class="ds-help" data-otp-out role="status" aria-live="polite">Enter 6 digits</p>
+                          </div>
+                          <div class="ds-field" data-comp="tag-input" data-taginput>
+                            <label class="ds-label" for="demoTagInput">Strategy tags (tag input)</label>
+                            <div class="ds-tagbox" data-tag-list>
+                              <span class="ds-chip ds-chip--sm">breakout <button type="button" data-tag-remove aria-label="Remove breakout">×</button></span>
+                            </div>
+                            <div class="ds-tag-row">
+                              <input class="ds-input" id="demoTagInput" type="text" placeholder="Add a tag then press Enter" autocomplete="off">
+                              <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-tag-add>Add</button>
+                            </div>
+                          </div>
+                          <div class="ds-field" data-comp="rich-text" data-richtext>
+                            <span class="ds-label" id="demoRichLabel">Plan note (rich text)</span>
+                            <div class="ds-rte">
+                              <div class="ds-rte-bar" role="toolbar" aria-label="Text formatting">
+                                <button type="button" data-rte-cmd="bold" aria-pressed="false" aria-label="Bold"><b>B</b></button>
+                                <button type="button" data-rte-cmd="italic" aria-pressed="false" aria-label="Italic"><i>I</i></button>
+                                <button type="button" data-rte-cmd="insertUnorderedList" aria-pressed="false">• List</button>
+                              </div>
+                              <div class="ds-rte-body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="demoRichLabel">Wait for the retest before entering.</div>
+                            </div>
+                            <p class="ds-help" data-rte-out role="status">Rich text · 36 characters</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-card el-card el-card--wide" data-el-new>
+                      <div class="el-head">
+                        <h3 class="pv-h3">Navigation &amp; wayfinding</h3>
+                        <span class="ds-badge ds-badge--neutral">Navigation · 9/9 live</span>
+                      </div>
+                      <div class="el-atlas-grid">
+                        <div class="el-demo">
+                          <span class="el-demo-label">Sidebar / rail</span>
+                          <nav class="ds-sidebar" data-comp="sidebar" data-nav-demo aria-label="Course sidebar demo">
+                            <button type="button" class="is-active" aria-current="page">Dashboard</button>
+                            <button type="button">Lessons</button>
+                            <button type="button">Journal <span class="ds-side-count">3</span></button>
+                          </nav>
+                        </div>
+                        <div class="el-demo el-demo--wide">
+                          <span class="el-demo-label">Breadcrumb</span>
+                          <nav class="ds-breadcrumb" data-comp="breadcrumb" aria-label="Breadcrumb">
+                            <a href="#pv-method" data-pv-jump="method">Course</a><span aria-hidden="true">/</span>
+                            <a href="#pv-lab" data-pv-jump="lab">Toolkit</a><span aria-hidden="true">/</span>
+                            <span aria-current="page">Risk checklist</span>
+                          </nav>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Pagination</span>
+                          <nav class="ds-pagination" data-comp="pagination" data-pagination aria-label="Journal pages">
+                            <button type="button" data-page="prev" aria-label="Previous page">‹</button>
+                            <button type="button" class="is-current" data-page="1" aria-current="page">1</button>
+                            <button type="button" data-page="2">2</button>
+                            <button type="button" data-page="3">3</button>
+                            <span aria-hidden="true">…</span>
+                            <button type="button" data-page="8">8</button>
+                            <button type="button" data-page="next" aria-label="Next page">›</button>
+                          </nav>
+                          <p class="ds-help" data-pagination-out role="status">Page 1 of 8</p>
+                        </div>
+                        <div class="el-demo el-demo--wide">
+                          <span class="el-demo-label">Stepper / wizard</span>
+                          <ol class="ds-stepper-nav" data-comp="stepper" data-stepper-nav>
+                            <li><button type="button" class="is-complete" data-step-nav="1">1 · Context</button></li>
+                            <li><button type="button" class="is-current" data-step-nav="2" aria-current="step">2 · Setup</button></li>
+                            <li><button type="button" data-step-nav="3">3 · Risk</button></li>
+                          </ol>
+                          <p class="ds-help" data-stepper-nav-out role="status">Step 2 of 3 · Setup</p>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Table of contents</span>
+                          <nav class="ds-toc" data-comp="toc" data-toc aria-label="On this page">
+                            <button type="button" class="is-active" data-toc-item>Overview</button>
+                            <button type="button" data-toc-item>Market structure</button>
+                            <button type="button" data-toc-item>Entry model</button>
+                          </nav>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Bottom navigation</span>
+                          <nav class="ds-bottomnav" data-comp="bottom-nav" data-nav-demo aria-label="Mobile navigation demo">
+                            <button type="button" class="is-active" aria-current="page">Home</button>
+                            <button type="button">Charts</button>
+                            <button type="button">Journal</button>
+                            <button type="button">Profile</button>
+                          </nav>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-card el-card el-card--wide" data-el-new>
+                      <div class="el-head">
+                        <h3 class="pv-h3">Overlays &amp; guidance</h3>
+                        <span class="ds-badge ds-badge--accent">Overlays · 11/11 live</span>
+                      </div>
+                      <div class="el-atlas-grid">
+                        <div class="el-demo">
+                          <span class="el-demo-label">Drawer</span>
+                          <div class="ds-stage-mini" data-comp="drawer">
+                            <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-demo-toggle="demoDrawer" aria-expanded="false" aria-controls="demoDrawer">Open filters</button>
+                            <div class="ds-drawer" id="demoDrawer" role="dialog" aria-label="Lesson filters" hidden>
+                              <div class="ds-sheet-head"><strong>Filters</strong><button class="ds-iconbtn" type="button" data-demo-toggle="demoDrawer" aria-label="Close drawer">×</button></div>
+                              <p class="ds-help">Modules · Levels · Duration</p>
+                              <div class="ds-chips"><button class="ds-chip" type="button" aria-pressed="true" data-press-toggle>Entry model</button><button class="ds-chip" type="button" aria-pressed="false" data-press-toggle>Risk</button></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Bottom sheet</span>
+                          <div class="ds-stage-mini" data-comp="bottom-sheet">
+                            <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-demo-toggle="demoSheet" aria-expanded="false" aria-controls="demoSheet">Open sheet</button>
+                            <div class="ds-sheet" id="demoSheet" role="dialog" aria-label="Share setup" hidden>
+                              <span class="ds-sheet-handle" aria-hidden="true"></span>
+                              <div class="ds-sheet-head"><strong>Share setup</strong><button class="ds-iconbtn" type="button" data-demo-toggle="demoSheet" aria-label="Close sheet">×</button></div>
+                              <p class="ds-help">Copy a link to this chart drill.</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Popover</span>
+                          <div class="ds-stage-mini" data-comp="popover">
+                            <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-demo-toggle="demoPop" aria-expanded="false" aria-controls="demoPop">Show popover</button>
+                            <div class="ds-pop" id="demoPop" role="dialog" aria-label="Risk tip" hidden><strong>Stop behind structure</strong><p class="ds-help">Place the stop beyond the wick, not the candle body.</p></div>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Tooltip &amp; hover card</span>
+                          <div class="el-row el-row--tight">
+                            <span class="ds-tip-wrap" data-comp="tooltip">
+                              <button class="ds-iconbtn" type="button" aria-describedby="demoTip">?</button>
+                              <span class="ds-tip" id="demoTip" role="tooltip">Stop goes behind the wick, not the body.</span>
+                            </span>
+                            <span class="ds-hoverwrap" data-comp="hover-card">
+                              <button class="ds-link" type="button">@wickline_mentor</button>
+                              <span class="ds-hovercard" role="tooltip"><strong>Maya Kline</strong><span>Lead mentor · 12y index futures</span></span>
+                            </span>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Coach mark</span>
+                          <div class="ds-coach" data-comp="coachmark" data-coach>
+                            <div class="ds-coach-target"><span class="ds-coach-dot" aria-hidden="true"></span> Journal tab</div>
+                            <div class="ds-coach-bubble">
+                              <strong data-coach-title>1 / 2 · Track every setup</strong>
+                              <p class="ds-help" data-coach-text>Log entry, stop and R multiple before placing the trade.</p>
+                              <div class="el-row el-row--tight"><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-coach-skip>Skip</button><button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-coach-next>Next</button></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Lightbox</span>
+                          <div class="ds-stage-mini" data-comp="lightbox">
+                            <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-demo-toggle="demoLightbox" aria-expanded="false" aria-controls="demoLightbox">Open chart</button>
+                            <div class="ds-lightbox" id="demoLightbox" role="dialog" aria-label="Chart preview" hidden>
+                              <div class="ds-lightbox-art">
+                                <svg viewBox="0 0 300 150" role="img" aria-label="Bull flag chart sketch"><rect width="300" height="150" class="art-bg"/><path d="M18 120 70 82 106 98 152 54 198 76 258 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="258" cy="28" r="6" fill="currentColor"/></svg>
+                              </div>
+                              <div class="ds-lightbox-bar"><span class="ds-help" data-lightbox-cap>FIG. 02 — Bull flag retest</span><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-lightbox-zoom>Zoom 100%</button><button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-demo-toggle="demoLightbox">Close</button></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-card el-card el-card--wide" data-el-new>
+                      <div class="el-head">
+                        <h3 class="pv-h3">Feedback &amp; status</h3>
+                        <span class="ds-badge ds-badge--neutral">Feedback · 8/8 live</span>
+                      </div>
+                      <div class="el-atlas-grid">
+                        <div class="el-demo">
+                          <span class="el-demo-label">Progress ring</span>
+                          <div class="ds-ring" data-comp="progress-ring" role="img" aria-label="72 percent complete">
+                            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="ds-ring-bg"/><circle cx="32" cy="32" r="26" class="ds-ring-fg" stroke-dasharray="117 164" transform="rotate(-90 32 32)"/></svg>
+                            <b>72%</b>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Progress bar</span>
+                          <div class="ds-progress-wrap" data-comp="progress">
+                            <div class="ds-progress-head"><span>Course progress</span><strong>4 / 6 modules</strong></div>
+                            <div class="ds-progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67"><i style="width:67%"></i></div>
+                          </div>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Skeleton</span>
+                          <div class="ds-skel-card" data-comp="skeleton" aria-label="Loading content">
+                            <span class="ds-skel ds-skel--title"></span>
+                            <span class="ds-skel ds-skel--line"></span>
+                            <span class="ds-skel ds-skel--short"></span>
+                          </div>
+                          <p class="ds-help">Skeleton placeholder · respects reduced motion</p>
+                        </div>
+                        <div class="el-demo">
+                          <span class="el-demo-label">Status dots</span>
+                          <div class="ds-statusdots" data-comp="status-dot">
+                            <span><i class="ds-dot is-online" aria-hidden="true"></i>Online</span>
+                            <span><i class="ds-dot is-busy" aria-hidden="true"></i>Syncing</span>
+                            <span><i class="ds-dot is-offline" aria-hidden="true"></i>Offline</span>
+                          </div>
+                        </div>
+                        <div class="el-demo el-demo--wide">
+                          <span class="el-demo-label">Empty state</span>
+                          <div class="ds-empty" data-comp="empty-state">
+                            <span class="ds-empty-ico" aria-hidden="true">◌</span>
+                            <strong>No saved setups yet</strong>
+                            <p class="ds-help">Save a drill you want to revisit and it will appear here.</p>
+                            <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-toast-show="First drill saved." data-toast-title="Saved">Save a drill</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-card el-card el-card--wide" data-el-new>
+                      <div class="el-head">
+                        <h3 class="pv-h3">Data display &amp; content</h3>
+                        <span class="ds-badge ds-badge--neutral">Data · 15/15 live</span>
+                      </div>
+                      <div class="el-input-grid el-input-grid--atlas">
+                        <div class="el-input-col">
+                          <div class="ds-section-mini" data-comp="data-table" data-table>
+                            <div class="ds-mini-head"><strong>Trade log</strong><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-table-sort="name">Sort A–Z ↕</button></div>
+                            <div class="ds-table-wrap">
+                              <table class="ds-table">
+                                <thead><tr><th>Setup</th><th>R</th><th>Result</th></tr></thead>
+                                <tbody>
+                                  <tr><td>Bull flag</td><td>2.0R</td><td><span class="ds-badge ds-badge--positive">Win</span></td></tr>
+                                  <tr><td>Failed break</td><td>1.5R</td><td><span class="ds-badge ds-badge--positive">Win</span></td></tr>
+                                  <tr><td>Range fade</td><td>−1.0R</td><td><span class="ds-badge ds-badge--critical">Loss</span></td></tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                          <div class="ds-section-mini" data-comp="list">
+                            <span class="el-demo-label">Contained list</span>
+                            <ul class="ds-list">
+                              <li><span class="ds-list-ico" aria-hidden="true">01</span><span><strong>Read structure</strong><small>Trend, range, or transition?</small></span><span class="ds-badge ds-badge--neutral">Done</span></li>
+                              <li><span class="ds-list-ico" aria-hidden="true">02</span><span><strong>Wait for the retest</strong><small>Confirm the level holds</small></span><span class="ds-badge ds-badge--accent">Now</span></li>
+                              <li><span class="ds-list-ico" aria-hidden="true">03</span><span><strong>Place the stop</strong><small>Behind the wick</small></span><span class="ds-badge ds-badge--neutral">Next</span></li>
+                            </ul>
+                          </div>
+                          <div class="ds-codeblock" data-comp="code-block">
+                            <div class="ds-codehead"><span>JS · risk.js</span><button class="ds-copybtn" type="button" data-copy-demo="const risk = account * 0.01;">Copy</button></div>
+                            <pre><code>const risk = account * 0.01;
+const stop = entry - wick;</code></pre>
+                          </div>
+                          <div class="ds-section-mini" data-comp="timeline">
+                            <span class="el-demo-label">Timeline</span>
+                            <ol class="ds-timeline">
+                              <li class="is-complete"><span>09:30</span><div><strong>Context mapped</strong><small>Opening range marked</small></div></li>
+                              <li class="is-current"><span>10:15</span><div><strong>Retest confirmed</strong><small>Wick rejection at demand</small></div></li>
+                              <li><span>10:20</span><div><strong>Entry &amp; stop</strong><small>Risk fixed at 1R</small></div></li>
+                            </ol>
+                          </div>
+                          <dl class="ds-desc" data-comp="description-list">
+                            <div><dt>Entry</dt><dd>4,812.5</dd></div>
+                            <div><dt>Stop</dt><dd>4,798.0</dd></div>
+                            <div><dt>Risk</dt><dd>1.0% · $62</dd></div>
+                            <div><dt>Target</dt><dd>2.0R · 4,841.5</dd></div>
+                          </dl>
+                        </div>
+                        <div class="el-input-col">
+                          <div class="ds-carousel" data-comp="carousel" data-carousel>
+                            <div class="ds-car-track" data-car-track>
+                              <article class="ds-car-slide"><span class="ds-badge ds-badge--accent">01</span><strong>Read the market</strong><p class="ds-help">Trend, range, and the levels that matter.</p></article>
+                              <article class="ds-car-slide" hidden><span class="ds-badge ds-badge--accent">02</span><strong>Wait for the setup</strong><p class="ds-help">One checklist for every entry model.</p></article>
+                              <article class="ds-car-slide" hidden><span class="ds-badge ds-badge--accent">03</span><strong>Manage the risk</strong><p class="ds-help">Size in R, stop behind structure.</p></article>
+                            </div>
+                            <div class="ds-car-foot"><button class="ds-iconbtn" type="button" data-car-prev aria-label="Previous slide">‹</button><span class="ds-help" data-car-out role="status">1 / 3</span><button class="ds-iconbtn" type="button" data-car-next aria-label="Next slide">›</button></div>
+                          </div>
+                          <figure class="ds-chart" data-comp="chart">
+                            <div class="ds-chart-head"><strong>Win rate by month</strong><span class="ds-legend"><i></i>Win %</span></div>
+                            <svg viewBox="0 0 220 92" role="img" aria-label="Bar chart: win rate 48, 55, 61, 58, 67, 72 percent">
+                              <line x1="12" y1="80" x2="208" y2="80" class="ds-chart-axis"/>
+                              <rect x="20" y="48" width="18" height="32" rx="3" class="ds-chart-bar--soft"/>
+                              <rect x="52" y="43" width="18" height="37" rx="3" class="ds-chart-bar--soft"/>
+                              <rect x="84" y="36" width="18" height="44" rx="3" class="ds-chart-bar--soft"/>
+                              <rect x="116" y="40" width="18" height="40" rx="3" class="ds-chart-bar--soft"/>
+                              <rect x="148" y="30" width="18" height="50" rx="3" class="ds-chart-bar"/>
+                              <rect x="180" y="24" width="18" height="56" rx="3" class="ds-chart-bar"/>
+                            </svg>
+                            <figcaption class="ds-help">Last 6 months · avg 60.2%</figcaption>
+                          </figure>
+                          <div class="ds-spark" data-comp="sparkline">
+                            <svg viewBox="0 0 120 32" role="img" aria-label="Equity curve trending up"><polyline points="2,26 18,22 34,24 50,16 66,18 82,10 98,12 118,4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span><strong>+2.4R</strong><small>last 20 trades</small></span>
+                          </div>
+                          <div class="ds-heatmap" data-comp="heatmap" data-heatmap>
+                            <div class="ds-heatmap-head"><strong>Practice consistency</strong><span class="ds-help" data-heat-out>12 sessions</span></div>
+                            <div class="ds-heatmap-grid" role="group" aria-label="Practice heatmap">
+                              <button type="button" class="h1" aria-label="Week 1: 1 session" data-heat="1"></button><button type="button" class="h0" aria-label="Week 2: 0 sessions" data-heat="0"></button><button type="button" class="h2" aria-label="Week 3: 2 sessions" data-heat="2"></button><button type="button" class="h4" aria-label="Week 4: 4 sessions" data-heat="4"></button><button type="button" class="h3" aria-label="Week 5: 3 sessions" data-heat="3"></button><button type="button" class="h1" aria-label="Week 6: 1 session" data-heat="1"></button><button type="button" class="h0" aria-label="Week 7: 0 sessions" data-heat="0"></button><button type="button" class="h2" aria-label="Week 8: 2 sessions" data-heat="2"></button><button type="button" class="h4" aria-label="Week 9: 4 sessions" data-heat="4"></button><button type="button" class="h3" aria-label="Week 10: 3 sessions" data-heat="3"></button><button type="button" class="h1" aria-label="Week 11: 1 session" data-heat="1"></button><button type="button" class="h2" aria-label="Week 12: 2 sessions" data-heat="2"></button>
+                            </div>
+                            <div class="ds-heatmap-legend" aria-hidden="true"><span>Less</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>More</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-card el-card el-card--wide" data-el-new>
+                      <div class="el-head">
+                        <h3 class="pv-h3">Structure &amp; media</h3>
+                        <span class="ds-badge ds-badge--neutral">Structure 12/12 · Media &amp; AI 13/13</span>
+                      </div>
+                      <div class="el-input-grid el-input-grid--atlas">
+                        <div class="el-input-col">
+                          <div class="ds-divider" data-comp="divider" role="separator"><span>Module 04</span></div>
+                          <div class="ds-scroll" data-comp="scroll-area" tabindex="0" aria-label="Course checklist scroll area">
+                            <ul class="ds-checklist">
+                              <li>Wait for the retest</li>
+                              <li>Confirm the wick rejection</li>
+                              <li>Place stop behind structure</li>
+                              <li>Size in R, not in lots</li>
+                              <li>Define 2R target before entry</li>
+                              <li>Log the trade in the journal</li>
+                            </ul>
+                          </div>
+                          <div class="ds-ratio" data-comp="aspect-ratio">
+                            <div class="ds-ratio-box" role="img" aria-label="16 by 9 chart frame"><span>16 : 9 · Chart frame</span></div>
+                          </div>
+                          <figure class="ds-figure" data-comp="image">
+                            <img alt="Bull flag chart sketch" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%23e8eef5'/%3E%3Cpath d='M20 140 L80 100 L120 118 L170 70 L220 90 L280 40' fill='none' stroke='%230a37b7' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='280' cy='40' r='6' fill='%230a37b7'/%3E%3C/svg%3E" width="320" height="180" loading="lazy">
+                            <figcaption class="ds-help">FIG. 01 — Clean 4H structure, no indicators.</figcaption>
+                          </figure>
+                          <div class="ds-player ds-video" data-comp="video" data-media>
+                            <div class="ds-player-screen"><span class="ds-player-badge">Lesson 04 · 12:40</span><strong>Breakout → retest → entry</strong></div>
+                            <div class="ds-player-bar">
+                              <button class="ds-iconbtn ds-player-btn" type="button" data-media-toggle aria-label="Play video" data-play-label="Play video" data-pause-label="Pause video">▶</button>
+                              <span class="ds-player-track" aria-hidden="true"><i></i></span>
+                              <span class="ds-player-time">04:48 / 12:40</span>
+                            </div>
+                          </div>
+                          <div class="ds-player ds-audio" data-comp="audio" data-media>
+                            <div class="ds-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            <div class="ds-player-bar">
+                              <button class="ds-iconbtn ds-player-btn" type="button" data-media-toggle aria-label="Play audio" data-play-label="Play audio" data-pause-label="Pause audio">▶</button>
+                              <span class="ds-player-time">Weekly review · 08:12</span>
+                            </div>
+                          </div>
+                          <div class="ds-attachment" data-comp="attachment" data-dismissable>
+                            <span class="ds-attach-ico" aria-hidden="true">PDF</span>
+                            <span class="ds-attach-copy"><strong>risk-checklist.pdf</strong><small>1.2 MB · Ready</small></span>
+                            <button class="ds-iconbtn" type="button" data-dismiss-parent aria-label="Remove attachment">×</button>
+                          </div>
+                        </div>
+                        <div class="el-input-col">
+                          <div class="ds-emoji-wrap" data-comp="emoji-picker">
+                            <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-demo-toggle="demoEmoji" aria-expanded="false" aria-controls="demoEmoji">😀 Pick reaction</button>
+                            <div class="ds-emoji-pop" id="demoEmoji" role="dialog" aria-label="Choose emoji" hidden>
+                              <div class="ds-emoji-grid">
+                                <button type="button" data-emoji="📈" aria-label="Chart up">📈</button>
+                                <button type="button" data-emoji="🎯" aria-label="Target">🎯</button>
+                                <button type="button" data-emoji="🔥" aria-label="Fire">🔥</button>
+                                <button type="button" data-emoji="🧠" aria-label="Brain">🧠</button>
+                                <button type="button" data-emoji="✅" aria-label="Check">✅</button>
+                                <button type="button" data-emoji="⚠️" aria-label="Warning">⚠️</button>
+                              </div>
+                            </div>
+                            <span class="ds-emoji-out" data-emoji-out>No reaction yet</span>
+                          </div>
+                          <div class="ds-reactions" data-comp="reaction-bar" role="group" aria-label="Reactions">
+                            <button class="ds-reaction" type="button" data-reaction aria-pressed="true">👍 <b>12</b></button>
+                            <button class="ds-reaction" type="button" data-reaction aria-pressed="false">❤️ <b>4</b></button>
+                            <button class="ds-reaction" type="button" data-reaction aria-pressed="false">🎉 <b>2</b></button>
+                          </div>
+                          <div class="ds-ai-row">
+                            <span class="ds-ai-label" data-comp="ai-label" title="AI-generated summary — verify with the lesson source">✦ AI summary</span>
+                            <span class="ds-ai-cite-wrap" data-comp="citation">
+                              <button class="ds-citation" type="button" data-demo-toggle="demoCite" aria-expanded="false" aria-controls="demoCite">Source · Candles §04</button>
+                              <span class="ds-cite-pop" id="demoCite" role="note" hidden>Lesson 4 · “Wick rejection at demand” · updated 12 Dec 2026</span>
+                            </span>
+                          </div>
+                          <div class="ds-ai-composer" data-comp="ai-prompt" data-ai-prompt>
+                            <textarea class="ds-input ds-textarea" data-ai-input rows="2" aria-label="Ask the Wickline tutor">How do I confirm a failed break?</textarea>
+                            <div class="ds-ai-bar">
+                              <div class="ds-dropdown ds-ai-model" data-dropdown data-default="Wickline Tutor" data-comp="model-picker">
+                                <button class="ds-select ds-dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="AI model picker">
+                                  <span class="ds-dropdown-value" data-dropdown-value>Wickline Tutor</span><span class="ds-dropdown-caret" aria-hidden="true"></span>
+                                </button>
+                                <ul class="ds-dropdown-menu" role="listbox" aria-label="AI models" hidden>
+                                  <li class="ds-dropdown-option" id="demoModelOpt1" role="option" data-value="Wickline Tutor" aria-selected="true"><span>Wickline Tutor</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
+                                  <li class="ds-dropdown-option" id="demoModelOpt2" role="option" data-value="Chart Critic" aria-selected="false"><span>Chart Critic · slower review</span><span class="ds-dropdown-check" aria-hidden="true"></span></li>
+                                </ul>
+                              </div>
+                              <button class="ds-iconbtn" type="button" data-toast-show="Chart attached to this prompt." data-toast-title="Attached" aria-label="Attach chart">＋</button>
+                              <button class="ds-btn ds-btn--primary ds-btn--sm" type="button" data-ai-send>Ask</button>
+                            </div>
+                            <div class="ds-ai-chips" data-comp="ai-chips" role="group" aria-label="Suggested prompts">
+                              <button class="ds-chip" type="button" data-ai-chip="Explain the entry trigger">Entry trigger</button>
+                              <button class="ds-chip" type="button" data-ai-chip="Show a failed-break example">Failed break</button>
+                            </div>
+                            <div class="ds-streaming" data-comp="streaming-status" data-streaming hidden role="status" aria-live="polite">
+                              <span class="ds-stream-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                              <span data-stream-text>Thinking…</span>
+                              <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-stream-stop>Stop</button>
+                            </div>
+                          </div>
+                          <div class="ds-voice-wrap">
+                            <button class="ds-voice" type="button" data-comp="voice-input" data-voice aria-pressed="false" aria-label="Start voice input"><span class="ds-voice-dot" aria-hidden="true"></span><span data-voice-label>Voice input</span></button>
+                            <span class="ds-help" data-voice-out role="status" aria-live="polite">Idle</span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -2925,7 +3975,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                           <span class="sc-orb sc-orb--1" id="scOrb1"></span>
                           <span class="sc-orb sc-orb--2" id="scOrb2"></span>
                           <span class="sc-orb sc-orb--3" id="scOrb3"></span>
-                          <div class="sc-marquee sc-marquee--a"><div class="sc-marquee-track" id="scMqA">Context · Setup · Risk · Review · Repeat ·&nbsp;</div></div>
+                          <div class="sc-marquee sc-marquee--a" data-comp="marquee"><div class="sc-marquee-track" id="scMqA">Context · Setup · Risk · Review · Repeat ·&nbsp;</div></div>
                           <div class="sc-marquee sc-marquee--b"><div class="sc-marquee-track" id="scMqB">Setup · Context · Risk · Repeat · Review ·&nbsp;</div></div>
                         </div>
                         <div class="sc-deck" id="scDeck" aria-hidden="true">
@@ -3013,7 +4063,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                     </figure>
                   </div>
 
-                  <div class="testi-grid">
+                  <div class="testi-grid" data-comp="testimonial">
                     <figure class="ds-card testi-card">
                       <span class="testi-stars" role="img" aria-label="Lead mentor">LEAD MENTOR</span>
                       <blockquote><p>Twelve years trading index futures — 12,000 hours of chart review distilled into six plain-language modules.</p></blockquote>
@@ -3051,7 +4101,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
                     <p class="pv-section-desc">Three one-time tiers with lifetime access. Start self-paced, add weekly chart labs, or work 1:1 with a mentor.</p>
                   </div>
 
-                  <div class="price-cards">
+                  <div class="price-cards" data-comp="pricing">
                     <article class="ds-card price-card">
                       <div class="price-head"><h3 class="pv-h3">Foundations</h3><p class="pv-small">For self-paced learners building the basics.</p></div>
                       <p class="price-amount"><strong>$49</strong><span>one-time fee</span></p>
@@ -3175,7 +4225,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
               </section>
 
               <!-- ============ START CTA ============ -->
-              <section class="pv-section pv-start" id="pv-start" tabindex="-1" aria-labelledby="pvStartTitle">
+              <section class="pv-section pv-start" id="pv-start" tabindex="-1" aria-labelledby="pvStartTitle" data-comp="cta">
                 <div class="pv-wrap">
                   <p class="pv-start-kicker">Ready to read the chart?</p>
                   <h2 class="pv-start-title" id="pvStartTitle">Learn price action. Trade with a process.</h2>
@@ -3219,7 +4269,7 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
             </main>
 
             <!-- ============ FOOTER ============ -->
-            <footer class="pv-footer" id="pv-footer" tabindex="-1" lang="en">
+            <footer class="pv-footer" id="pv-footer" tabindex="-1" lang="en" data-comp="footer">
               <div class="pv-wrap">
                 <div class="pv-footer-top">
                   <div class="pv-footer-lead">
@@ -7965,7 +9015,7 @@ const COMPONENT_ATLAS = [
   "name": "Icon button",
   "th": "ปุ่มไอคอน",
   "group": "actions",
-  "live": false,
+  "live": true,
   "summary": "ปุ่มไอคอนล้วนสำหรับ toolbar/แถบแคบ ต้องมี aria-label เสมอ",
   "states": "default · hover · pressed · focus · disabled",
   "source": "Material 3 · Primer"
@@ -7975,7 +9025,7 @@ const COMPONENT_ATLAS = [
   "name": "Floating action button",
   "th": "ปุ่มลอย",
   "group": "actions",
-  "live": false,
+  "live": true,
   "summary": "ปุ่มลอยมุมจอสำหรับ action หลักเดียวของหน้า; มี extended FAB แบบมีข้อความ",
   "states": "default · hover · pressed · focus · extended",
   "source": "Material 3"
@@ -7985,7 +9035,7 @@ const COMPONENT_ATLAS = [
   "name": "Split button",
   "th": "ปุ่มแยก",
   "group": "actions",
-  "live": false,
+  "live": true,
   "summary": "ปุ่มหลัก + ปุ่มลูกศรสำหรับตัวเลือกเสริม (เช่น Save / Save as…)",
   "states": "default · menu-open · disabled",
   "source": "Material 3 · Carbon"
@@ -7995,7 +9045,7 @@ const COMPONENT_ATLAS = [
   "name": "Button group",
   "th": "กลุ่มปุ่ม",
   "group": "actions",
-  "live": false,
+  "live": true,
   "summary": "ปุ่มหลายปุ่มที่ทำงานสัมพันธ์กัน (ชิดกัน/แบ่งกลุ่ม) ใช้ segmented control เมื่อเลือกได้หนึ่งค่า",
   "states": "default · selected · disabled",
   "source": "Material 3 · Primer"
@@ -8005,7 +9055,7 @@ const COMPONENT_ATLAS = [
   "name": "Toggle button",
   "th": "ปุ่มสลับสถานะ",
   "group": "actions",
-  "live": false,
+  "live": true,
   "summary": "ปุ่มที่คงสถานะเปิด/ปิดด้วย aria-pressed เหมาะกับ format หรือ filter",
   "states": "off · hover · pressed (on) · focus · disabled",
   "source": "Material 3 · WAI-ARIA"
@@ -8025,7 +9075,7 @@ const COMPONENT_ATLAS = [
   "name": "Menu / Action menu",
   "th": "เมนูคำสั่ง",
   "group": "actions",
-  "live": false,
+  "live": true,
   "summary": "รายการคำสั่งในปุ่ม (⋮) รองรับ role=menu, arrow keys, Esc, typeahead",
   "states": "closed · open · item-hover · item-disabled · danger",
   "source": "Primer · WAI-ARIA APG"
@@ -8035,7 +9085,7 @@ const COMPONENT_ATLAS = [
   "name": "Command palette",
   "th": "พาเลตต์คำสั่ง",
   "group": "actions",
-  "live": false,
+  "live": true,
   "summary": "ค้นหาและรันคำสั่ง/ไปหน้า ด้วยคีย์ลัด ⌘K หรือ / พร้อม recent และ keyboard hint",
   "states": "idle · typing · results · empty · loading",
   "source": "Linear/Raycast pattern · shadcn/ui"
@@ -8045,7 +9095,7 @@ const COMPONENT_ATLAS = [
   "name": "Toolbar",
   "th": "แถบเครื่องมือ",
   "group": "actions",
-  "live": false,
+  "live": true,
   "summary": "แถว action ตามบริบท (จัดรูป, แก้ไข) ใช้ arrow-key roving focus และ separators",
   "states": "default · sticky · overflow",
   "source": "Material 3 · Carbon"
@@ -8065,7 +9115,7 @@ const COMPONENT_ATLAS = [
   "name": "Checkbox",
   "th": "ช่องทำเครื่องหมาย",
   "group": "selection",
-  "live": false,
+  "live": true,
   "summary": "เลือกได้หลายรายการหรือยอมรับเงื่อนไข มี indeterminate state; ใช้ hidden input + visual ที่วาดเอง",
   "states": "unchecked · hover · checked · indeterminate · focus · disabled · error",
   "source": "Material 3 · Primer"
@@ -8095,7 +9145,7 @@ const COMPONENT_ATLAS = [
   "name": "Slider",
   "th": "แถบเลื่อน",
   "group": "selection",
-  "live": false,
+  "live": true,
   "summary": "เลือกค่าตัวเลขต่อเนื่อง/ช่วง ต้องรองรับ keyboard arrows/Home/End และแสดงค่าปัจจุบัน",
   "states": "default · hover · dragging · focus · disabled · range",
   "source": "Material 3 · WAI-ARIA"
@@ -8105,7 +9155,7 @@ const COMPONENT_ATLAS = [
   "name": "Rating",
   "th": "ให้คะแนน",
   "group": "selection",
-  "live": false,
+  "live": true,
   "summary": "ดาว/ไอคอนให้คะแนน (readonly หรือ interactive) ต้องมี label ข้อความกำกับ",
   "states": "empty · hover · selected · readonly · error",
   "source": "Pattern library"
@@ -8115,7 +9165,7 @@ const COMPONENT_ATLAS = [
   "name": "Filter chip / Tag",
   "th": "ชิปตัวกรอง",
   "group": "selection",
-  "live": false,
+  "live": true,
   "summary": "ตัวเลือกสั้น ๆ ที่กดเลือก/ยกเลิกได้ หรือแสดง tag; ใช้ aria-pressed และปุ่มลบ",
   "states": "unselected · selected · removable · disabled",
   "source": "Material 3 · shadcn/ui"
@@ -8125,7 +9175,7 @@ const COMPONENT_ATLAS = [
   "name": "Number field / Stepper",
   "th": "ช่องตัวเลข",
   "group": "selection",
-  "live": false,
+  "live": true,
   "summary": "กรอกจำนวนเต็ม/ทศนิยม พร้อมปุ่ม +/- และ keyboard ArrowUp/Down",
   "states": "default · hover · focus · invalid · disabled · min/max",
   "source": "Apple HIG · Carbon"
@@ -8145,7 +9195,7 @@ const COMPONENT_ATLAS = [
   "name": "Textarea",
   "th": "ช่องกรอกหลายบรรทัด",
   "group": "inputs",
-  "live": false,
+  "live": true,
   "summary": "ข้อความยาว รองรับ counter และ auto-resize; ตรวจความยาวสูงสุด",
   "states": "default · focus · invalid · disabled · counter",
   "source": "Carbon · shadcn/ui"
@@ -8175,7 +9225,7 @@ const COMPONENT_ATLAS = [
   "name": "Combobox / Autocomplete",
   "th": "ช่องค้นหา+เลือก",
   "group": "inputs",
-  "live": false,
+  "live": true,
   "summary": "พิมพ์เพื่อกรองตัวเลือกจาก listbox รองรับ free text หรือเลือกเฉพาะ",
   "states": "closed · typing · results · loading · empty · selected",
   "source": "WAI-ARIA APG · Carbon"
@@ -8185,7 +9235,7 @@ const COMPONENT_ATLAS = [
   "name": "Multi-select",
   "th": "เลือกหลายค่า",
   "group": "inputs",
-  "live": false,
+  "live": true,
   "summary": "เลือกได้หลายรายการ แสดงเป็น chip/tag ภายในช่อง พร้อม select-all/clear",
   "states": "closed · open · selected · overflow",
   "source": "Carbon · shadcn/ui"
@@ -8205,7 +9255,7 @@ const COMPONENT_ATLAS = [
   "name": "Date picker & calendar",
   "th": "ตัวเลือกวันที่",
   "group": "inputs",
-  "live": false,
+  "live": true,
   "summary": "ปฏิทินรายเดือน/ปี + ช่องกรอกวันที่ ต้องรองรับ keyboard grid และ locale",
   "states": "closed · open · selected · range · disabled-date · focus",
   "source": "Material 3 · Carbon · WAI-ARIA"
@@ -8215,7 +9265,7 @@ const COMPONENT_ATLAS = [
   "name": "File uploader / Dropzone",
   "th": "อัปโหลดไฟล์",
   "group": "inputs",
-  "live": false,
+  "live": true,
   "summary": "ลากวางหรือเลือกไฟล์ แสดงรายการ ประเภท ขนาด และความคืบหน้า/ลบ",
   "states": "idle · drag-over · uploading · success · error · disabled",
   "source": "Carbon · shadcn/ui"
@@ -8225,7 +9275,7 @@ const COMPONENT_ATLAS = [
   "name": "Color picker",
   "th": "ตัวเลือกสี",
   "group": "inputs",
-  "live": false,
+  "live": true,
   "summary": "เลือกสีด้วยสวอตช์/แถบเลื่อน/HEX พร้อม preview และค่า contrast",
   "states": "closed · open · editing · invalid",
   "source": "Pattern library"
@@ -8235,7 +9285,7 @@ const COMPONENT_ATLAS = [
   "name": "One-time code input",
   "th": "ช่องรหัส OTP",
   "group": "inputs",
-  "live": false,
+  "live": true,
   "summary": "ช่องตัวเลขแยกช่องสำหรับ OTP พร้อม paste ทั้งชุดและ autofill",
   "states": "empty · typing · complete · error · disabled",
   "source": "shadcn/ui · Primer"
@@ -8245,7 +9295,7 @@ const COMPONENT_ATLAS = [
   "name": "Tag input",
   "th": "ช่องเพิ่มแท็ก",
   "group": "inputs",
-  "live": false,
+  "live": true,
   "summary": "พิมพ์แล้ว Enter เพื่อเพิ่มแท็ก แสดง chip ลบได้ และกันค่าซ้ำ",
   "states": "empty · typing · with-tags · max-reached",
   "source": "Pattern library"
@@ -8255,7 +9305,7 @@ const COMPONENT_ATLAS = [
   "name": "Rich text editor",
   "th": "ตัวแก้ข้อความ",
   "group": "inputs",
-  "live": false,
+  "live": true,
   "summary": "แถบเครื่องมือ + พื้นที่แก้ไข รองรับ keyboard shortcuts, paste, undo/redo",
   "states": "empty · focus · toolbar-active · disabled",
   "source": "Pattern library"
@@ -8275,7 +9325,7 @@ const COMPONENT_ATLAS = [
   "name": "Sidebar / Navigation rail",
   "th": "แถบข้าง",
   "group": "navigation",
-  "live": false,
+  "live": true,
   "summary": "นำทางหลักแบบแนวตั้ง รองรับ collapsed/rail, active indicator, badge",
   "states": "expanded · collapsed · hover · active · mobile-drawer",
   "source": "Material 3 · Carbon"
@@ -8285,7 +9335,7 @@ const COMPONENT_ATLAS = [
   "name": "Breadcrumb",
   "th": "เส้นทางหน้า",
   "group": "navigation",
-  "live": false,
+  "live": true,
   "summary": "บอกลำดับชั้นหน้า ปัจจุบันใช้ aria-current=page และยุบด้วย ellipsis เมื่อยาว",
   "states": "default · overflow · collapsed",
   "source": "Primer · Carbon"
@@ -8315,7 +9365,7 @@ const COMPONENT_ATLAS = [
   "name": "Pagination",
   "th": "แบ่งหน้า",
   "group": "navigation",
-  "live": false,
+  "live": true,
   "summary": "นำทางระหว่างหน้าผลลัพธ์: prev/next, หน้าแรก/สุดท้าย, ellipsis, page-size",
   "states": "default · current · disabled · compact",
   "source": "Material 3 · Primer"
@@ -8325,7 +9375,7 @@ const COMPONENT_ATLAS = [
   "name": "Stepper / Wizard",
   "th": "ขั้นตอน",
   "group": "navigation",
-  "live": false,
+  "live": true,
   "summary": "แสดงความคืบหน้าหลายขั้น: upcoming, current, complete, error; มี vertical ได้",
   "states": "upcoming · current · complete · error · clickable",
   "source": "Material 3 · Carbon"
@@ -8335,7 +9385,7 @@ const COMPONENT_ATLAS = [
   "name": "Table of contents / Anchor",
   "th": "สารบัญในหน้า",
   "group": "navigation",
-  "live": false,
+  "live": true,
   "summary": "ลิงก์ไปหัวข้อในหน้า พร้อม active indicator ตาม scroll และ sticky",
   "states": "default · active · hidden-mobile",
   "source": "Pattern library"
@@ -8345,7 +9395,7 @@ const COMPONENT_ATLAS = [
   "name": "Bottom navigation",
   "th": "แถบนำทางล่าง",
   "group": "navigation",
-  "live": false,
+  "live": true,
   "summary": "แท็บนำทางหลัก 3–7 รายการบนมือถือ ใช้ aria-current และ safe-area",
   "states": "active · inactive · badge · with-label",
   "source": "Material 3 · Apple HIG"
@@ -8375,7 +9425,7 @@ const COMPONENT_ATLAS = [
   "name": "Drawer / Side sheet",
   "th": "แผงเลื่อนข้าง",
   "group": "overlays",
-  "live": false,
+  "live": true,
   "summary": "แผงเลื่อนจากขอบจอสำหรับฟิลเตอร์/รายละเอียด เหมาะบนมือถือ",
   "states": "closed · opening · open · resizable",
   "source": "Material 3 · shadcn/ui"
@@ -8385,7 +9435,7 @@ const COMPONENT_ATLAS = [
   "name": "Bottom sheet",
   "th": "แผงล่าง",
   "group": "overlays",
-  "live": false,
+  "live": true,
   "summary": "แผงเลื่อนขึ้นจากด้านล่างบนมือถือ รองรับ drag handle, snap points, backdrop",
   "states": "peek · half · expanded · dragging",
   "source": "Material 3 · Apple HIG"
@@ -8395,7 +9445,7 @@ const COMPONENT_ATLAS = [
   "name": "Popover",
   "th": "ป๊อปโอเวอร์",
   "group": "overlays",
-  "live": false,
+  "live": true,
   "summary": "แผงลอยผูกกับ anchor สำหรับเนื้อหา/ฟอร์มสั้น ๆ ปิดด้วย Esc/คลิกนอก",
   "states": "closed · open · anchored · focus",
   "source": "WAI-ARIA APG · shadcn/ui"
@@ -8405,7 +9455,7 @@ const COMPONENT_ATLAS = [
   "name": "Tooltip",
   "th": "ทูลทิป",
   "group": "overlays",
-  "live": false,
+  "live": true,
   "summary": "คำอธิบายสั้นเมื่อ hover/focus ต้องไม่ซ่อนข้อมูลสำคัญและไม่ติดบน touch ค้าง",
   "states": "hidden · visible · hover · focus",
   "source": "WAI-ARIA APG · Carbon"
@@ -8415,7 +9465,7 @@ const COMPONENT_ATLAS = [
   "name": "Hover card",
   "th": "การ์ดพรีวิว",
   "group": "overlays",
-  "live": false,
+  "live": true,
   "summary": "พรีวิวเนื้อหาเมื่อ hover (เช่น โปรไฟล์/ลิงก์) ต้องมี delay และปิดได้ด้วย Esc",
   "states": "hidden · visible · pinned",
   "source": "Radix · shadcn/ui"
@@ -8445,7 +9495,7 @@ const COMPONENT_ATLAS = [
   "name": "Coach mark / Spotlight",
   "th": "ไกด์ชี้จุด",
   "group": "overlays",
-  "live": false,
+  "live": true,
   "summary": "ไฮไลต์องค์ประกอบพร้อมคำอธิบายสำหรับ onboarding ทีละขั้น",
   "states": "step · popover · skip",
   "source": "Pattern library"
@@ -8455,7 +9505,7 @@ const COMPONENT_ATLAS = [
   "name": "Lightbox / Media viewer",
   "th": "ตัวดูภาพ",
   "group": "overlays",
-  "live": false,
+  "live": true,
   "summary": "ดูภาพ/วิดีโอขยายเต็มจอ พร้อมปุ่ม prev/next, zoom, caption, Esc",
   "states": "open · zoomed · loading · error",
   "source": "Pattern library"
@@ -8475,7 +9525,7 @@ const COMPONENT_ATLAS = [
   "name": "Progress ring",
   "th": "วงแหวนความคืบหน้า",
   "group": "feedback",
-  "live": false,
+  "live": true,
   "summary": "ความคืบหน้าแบบวงกลมสำหรับพื้นที่แคบ/แดชบอร์ด รองรับ determinate/indeterminate",
   "states": "determinate · indeterminate · complete",
   "source": "Pattern library"
@@ -8495,7 +9545,7 @@ const COMPONENT_ATLAS = [
   "name": "Skeleton",
   "th": "โครงร่างโหลด",
   "group": "feedback",
-  "live": false,
+  "live": true,
   "summary": "บล็อก placeholder ระหว่างรอข้อมูล ควรมี shimmer เบา ๆ และตรงกับ layout จริง",
   "states": "text · card · table · media · reduced-motion",
   "source": "Material 3 · Carbon"
@@ -8505,7 +9555,7 @@ const COMPONENT_ATLAS = [
   "name": "Empty state",
   "th": "สภาวะว่าง",
   "group": "feedback",
-  "live": false,
+  "live": true,
   "summary": "บอกว่าทำไมยังไม่มีข้อมูล และมี action ถัดไป (create/import/learn)",
   "states": "first-use · cleared · error · no-results",
   "source": "Pattern · Primer Blankslate"
@@ -8555,7 +9605,7 @@ const COMPONENT_ATLAS = [
   "name": "Data table",
   "th": "ตารางข้อมูล",
   "group": "data",
-  "live": false,
+  "live": true,
   "summary": "ตารางข้อมูลหลายคอลัมน์: sort, filter, pagination, sticky header, row selection, responsive",
   "states": "loading · empty · sorted · selected · row-hover · dense",
   "source": "Carbon · Primer"
@@ -8565,7 +9615,7 @@ const COMPONENT_ATLAS = [
   "name": "List / Contained list",
   "th": "รายการ",
   "group": "data",
-  "live": false,
+  "live": true,
   "summary": "แถวรายการเดียว/หลายบรรทัดพร้อม leading/trailing (icon, avatar, action)",
   "states": "default · hover · selected · disabled · grouped",
   "source": "Material 3 · Carbon"
@@ -8625,7 +9675,7 @@ const COMPONENT_ATLAS = [
   "name": "Code block",
   "th": "บล็อกโค้ด",
   "group": "data",
-  "live": false,
+  "live": true,
   "summary": "โค้ดแบบ monospace พร้อม copy, language label, line numbers, tabs",
   "states": "default · copied · with-tabs",
   "source": "Carbon · shadcn/ui"
@@ -8635,7 +9685,7 @@ const COMPONENT_ATLAS = [
   "name": "Timeline",
   "th": "ไทม์ไลน์",
   "group": "data",
-  "live": false,
+  "live": true,
   "summary": "เหตุการณ์เรียงตามเวลา มีจุด/เส้นเชื่อม และสถานะปัจจุบัน",
   "states": "past · current · upcoming · loading",
   "source": "Pattern library"
@@ -8645,7 +9695,7 @@ const COMPONENT_ATLAS = [
   "name": "Carousel / Slider",
   "th": "สไลเดอร์เนื้อหา",
   "group": "data",
-  "live": false,
+  "live": true,
   "summary": "เลื่อนชุดการ์ด/ภาพในแนวนอน พร้อม pagination, autoplay/pause, swipe",
   "states": "idle · autoplay · dragging · paused",
   "source": "Pattern library"
@@ -8655,7 +9705,7 @@ const COMPONENT_ATLAS = [
   "name": "Chart",
   "th": "กราฟ",
   "group": "data",
-  "live": false,
+  "live": true,
   "summary": "กราฟเส้น/แท่ง/วงกลม/แผนที่ ต้องมี legend, tooltip, ตารางข้อมูลalt และสีที่ผ่าน CVD",
   "states": "loading · default · hover · empty · error",
   "source": "Data viz patterns"
@@ -8665,7 +9715,7 @@ const COMPONENT_ATLAS = [
   "name": "Sparkline",
   "th": "กราฟเส้นจิ๋ว",
   "group": "data",
-  "live": false,
+  "live": true,
   "summary": "แนวโน้มสั้น ๆ ในบรรทัดเดียว เหมาะกับการ์ด KPI",
   "states": "default · positive · negative",
   "source": "Pattern library"
@@ -8675,7 +9725,7 @@ const COMPONENT_ATLAS = [
   "name": "Heatmap / Calendar heatmap",
   "th": "แผนที่ความร้อน",
   "group": "data",
-  "live": false,
+  "live": true,
   "summary": "ตารางสีตามความเข้มของค่า ต้องมี legend และค่า tooltip",
   "states": "empty · low · high · selected",
   "source": "GitHub contribution pattern"
@@ -8685,7 +9735,7 @@ const COMPONENT_ATLAS = [
   "name": "Description list",
   "th": "รายการรายละเอียด",
   "group": "data",
-  "live": false,
+  "live": true,
   "summary": "คู่ term/value สำหรับรายละเอียดสินค้า/บัญชี (dl/dt/dd)",
   "states": "inline · stacked · two-column",
   "source": "Primer · HTML dl"
@@ -8785,7 +9835,7 @@ const COMPONENT_ATLAS = [
   "name": "Divider / Separator",
   "th": "เส้นคั่น",
   "group": "structure",
-  "live": false,
+  "live": true,
   "summary": "เส้นแบ่งกลุ่มเนื้อหา รองรับแนวตั้ง/แนวนอนและ label",
   "states": "horizontal · vertical · with-label",
   "source": "Material 3 · shadcn/ui"
@@ -8795,7 +9845,7 @@ const COMPONENT_ATLAS = [
   "name": "Scroll area",
   "th": "พื้นที่เลื่อน",
   "group": "structure",
-  "live": false,
+  "live": true,
   "summary": "กล่องเลื่อนแบบกำหนดเอง พร้อม scrollbar ของธีมและ keyboard scroll",
   "states": "vertical · horizontal · both",
   "source": "shadcn/ui · Selector"
@@ -8805,7 +9855,7 @@ const COMPONENT_ATLAS = [
   "name": "Aspect ratio",
   "th": "กรอบอัตราส่วน",
   "group": "structure",
-  "live": false,
+  "live": true,
   "summary": "ล็อกอัตราส่วนภาพ/วิดีโอ (16:9, 4:3, 1:1) ไม่ให้ layout กระโดด",
   "states": "fixed · responsive",
   "source": "shadcn/ui"
@@ -8815,7 +9865,7 @@ const COMPONENT_ATLAS = [
   "name": "Image",
   "th": "รูปภาพ",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "รูปพร้อม alt, caption, lazy loading, fallback และ aspect ratio",
   "states": "loaded · loading · fallback · zoomable",
   "source": "MDN · WCAG"
@@ -8825,7 +9875,7 @@ const COMPONENT_ATLAS = [
   "name": "Video player",
   "th": "วิดีโอ",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "วิดีโอพร้อม caption, poster, play/pause, fullscreen และ keyboard",
   "states": "idle · playing · paused · buffering · error",
   "source": "WCAG · Pattern"
@@ -8835,7 +9885,7 @@ const COMPONENT_ATLAS = [
   "name": "Audio player",
   "th": "เสียง",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "ตัวเล่นเสียงพร้อม waveform/progress, ระดับเสียง และ playback rate",
   "states": "idle · playing · paused · loading",
   "source": "Pattern library"
@@ -8845,7 +9895,7 @@ const COMPONENT_ATLAS = [
   "name": "Attachment",
   "th": "ไฟล์แนบ",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "การ์ดไฟล์แนบ: ไอคอนประเภท, ชื่อ, ขนาด, สถานะอัปโหลด, ปุ่มลบ",
   "states": "uploading · uploaded · error · removable",
   "source": "shadcn/ui · Carbon"
@@ -8855,7 +9905,7 @@ const COMPONENT_ATLAS = [
   "name": "Emoji picker",
   "th": "ตัวเลือกอีโมจิ",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "แผงเลือกอีโมจิ/สติกเกอร์ พร้อมค้นหาและ category tabs",
   "states": "closed · open · search · recent",
   "source": "Pattern library"
@@ -8865,7 +9915,7 @@ const COMPONENT_ATLAS = [
   "name": "Reaction bar",
   "th": "แถบรีแอ็กชัน",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "ปุ่มรีแอ็กชัน (👍❤️🎉) พร้อมจำนวนและสถานะ selected",
   "states": "default · hover · selected · adding",
   "source": "Pattern library"
@@ -8875,7 +9925,7 @@ const COMPONENT_ATLAS = [
   "name": "AI prompt composer",
   "th": "ช่องพิมพ์คำสั่ง AI",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "ช่องข้อความหลายบรรทัดสำหรับ prompt พร้อม model picker, แนบไฟล์, suggestion chips, streaming state",
   "states": "idle · typing · generating · stopping · error",
   "source": "UI Trends 2026 · OpenDesigner"
@@ -8885,7 +9935,7 @@ const COMPONENT_ATLAS = [
   "name": "AI suggestion chips",
   "th": "ชิปคำแนะนำ AI",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "ปุ่มข้อความสั้น ๆ แนะนำคำถาม/คำสั่งถัดไป กดแล้วเติมลง prompt",
   "states": "default · hover · used · loading",
   "source": "UI Trends 2026"
@@ -8895,7 +9945,7 @@ const COMPONENT_ATLAS = [
   "name": "AI label / Badge",
   "th": "ป้ายกำกับ AI",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "บอกว่าข้อความนี้สร้างโดย AI พร้อม datum/แหล่งที่มา (Carbon AI label)",
   "states": "default · hover · explain",
   "source": "Carbon Design System"
@@ -8905,7 +9955,7 @@ const COMPONENT_ATLAS = [
   "name": "Source citation",
   "th": "อ้างอิงแหล่งที่มา",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "ลิงก์/ป้ายแหล่งที่มาใต้คำตอบ AI กดเพื่อดูเอกสารต้นทาง",
   "states": "inline · popover · missing",
   "source": "UI Trends 2026"
@@ -8915,7 +9965,7 @@ const COMPONENT_ATLAS = [
   "name": "Streaming / Thinking indicator",
   "th": "สถานะกำลังคิด",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "บอกความคืบหน้าของ AI (กำลังค้นหา/อ่าน/เขียน) พร้อมปุ่มหยุด",
   "states": "thinking · searching · writing · done · stopped",
   "source": "UI Trends 2026"
@@ -8925,7 +9975,7 @@ const COMPONENT_ATLAS = [
   "name": "Voice input button",
   "th": "ปุ่มสั่งด้วยเสียง",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "ปุ่มไมค์สำหรับพิมพ์ด้วยเสียง พร้อมสถานะกำลังฟัง/ถอดเสียง",
   "states": "idle · listening · transcribing · error",
   "source": "UI Trends 2026 · Material 3"
@@ -8935,7 +9985,7 @@ const COMPONENT_ATLAS = [
   "name": "Model picker",
   "th": "ตัวเลือกรุ่น AI",
   "group": "media",
-  "live": false,
+  "live": true,
   "summary": "dropdown เลือกรุ่น/โหมด AI พร้อมคำอธิบายความสามารถและข้อจำกัด",
   "states": "closed · open · selected · disabled",
   "source": "AI product patterns 2026"
@@ -13178,7 +14228,7 @@ function libraryPanelBody() {
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">E</span>Component Atlas</h3><span class="sec-note">${COMPONENT_ATLAS.length} elements · live ${COMPONENT_ATLAS.filter(c => c.live).length}</span></div>
-    <p class="audit-note">รายการ element ที่ design system สมัยใหม่มีครบ — ป้าย <strong>live</strong> คือมีให้ดู/ใช้งานจริงในพรีวิวแล้ว (04 / Elements และ Component Lab) ที่เหลือเป็นแนวทางสำหรับเพิ่มเป็นคอมโพเนนต์ธีมในอนาคต โดยไม่ใช้ widget สำเร็จรูปจาก OS</p>
+    <p class="audit-note">รายการ element ที่ design system สมัยใหม่มีครบ — ทั้ง <strong>99/99 live 100%</strong> มีให้ดู/ใช้งานจริงในพรีวิวแล้ว (04 / Elements: การ์ด Component Atlas แบบโต้ตอบครบทุกตัว) โดยไม่ใช้ widget สำเร็จรูปจาก OS</p>
     <div class="kb-tools"><input class="kb-search" id="compSearch" type="text" placeholder="ค้นหา เช่น table, command palette, tooltip, AI prompt…" autocomplete="off" spellcheck="false" aria-label="ค้นหา component"></div>
     <div class="kb-chips" role="group" aria-label="หมวด component">
       <button class="kb-chip" type="button" data-comp-group="all" aria-pressed="${(ui.compGroup || 'all') === 'all'}">ทั้งหมด</button>
@@ -13560,9 +14610,9 @@ function renderCompAtlasList() {
   const q = (($id('compSearch') || {}).value || '').trim().toLowerCase();
   const grp = ui.compGroup || 'all';
   const items = COMPONENT_ATLAS.filter(c => (grp === 'all' || c.group === grp) && (!q || kbFilterText([c.name, c.th, c.summary, c.states, c.source, c.group, (COMPONENT_GROUPS.find(g => g.id === c.group) || {}).label]).includes(q)));
-  const trimmed = !q && grp === 'all' && !ui.compShowAll && items.length > 24;
-  const shown = trimmed ? items.slice(0, 24) : items;
-  const cnt = $id('compCount'); if (cnt) cnt.textContent = `แสดง ${shown.length} / ${COMPONENT_ATLAS.length} elements · live ${COMPONENT_ATLAS.filter(c => c.live).length} ตัวในพรีวิว${trimmed ? ' · พิมพ์ค้นหาหรือเลือกหมวดเพื่อดูทั้งหมด' : ''}`;
+  const trimmed = false;
+  const shown = items;
+  const cnt = $id('compCount'); if (cnt) cnt.textContent = `แสดง ${shown.length} / ${COMPONENT_ATLAS.length} elements · live ${COMPONENT_ATLAS.filter(c => c.live).length}/${COMPONENT_ATLAS.length} (100%)`;
   host.innerHTML = items.length ? shown.map(c => `<div class="kb-item">
     <button class="kb-head" type="button" aria-expanded="false" aria-controls="comp-${c.id}">
       <span class="kb-main"><span class="kb-name">${escapeHtml(c.name)} <em>${escapeHtml(c.th)}</em></span><span class="kb-sub">${escapeHtml((COMPONENT_GROUPS.find(g => g.id === c.group) || {}).label || c.group)}</span></span>
@@ -15692,8 +16742,340 @@ function hidePreviewToast() {
   const toast = $q('[data-toast]', el.pvFrame); if (toast) toast.hidden = true;
   window.clearTimeout(ui.toastTimer);
 }
+/* ---------- Component Atlas demos (all 99 live) — small themed interactions ---------- */
+function demoSetExpanded(id, open) {
+  $qa('[data-demo-toggle]', el.pvFrame).forEach(b => { if (b.dataset.demoToggle === id) b.setAttribute('aria-expanded', String(open)); });
+}
+function demoClosePop(target) {
+  if (!target) return;
+  target.hidden = true;
+  if (target.id) demoSetExpanded(target.id, false);
+  if (target.classList.contains('ds-lightbox')) target.classList.remove('is-zoomed');
+}
+function demoCloseAll(except) {
+  const sel = '.ds-menu, .ds-drawer, .ds-sheet, .ds-pop, .ds-emoji-pop, .ds-cal, .ds-lightbox, .ds-cite-pop';
+  $qa(sel, el.pvFrame).forEach(n => { if (n !== except && !n.hidden) demoClosePop(n); });
+}
+function demoToggle(btn) {
+  const id = btn.dataset.demoToggle; const target = id && $id(id); if (!target) return;
+  const open = target.hidden;
+  if (open) {
+    demoCloseAll(target);
+    if (target.classList.contains('ds-cal')) {
+      const root = target.closest('[data-calendar]'); if (root) demoCalEnsure(root);
+    }
+  }
+  target.hidden = !open;
+  demoSetExpanded(id, open);
+  if (open && target.classList.contains('ds-cal')) {
+    const d = target.querySelector('.ds-cal-day.is-selected') || target.querySelector('.ds-cal-day:not(.is-other)');
+    if (d) { try { d.focus({ preventScroll: true }); } catch (e) {} }
+  }
+}
+function demoCalEnsure(root) {
+  if (root._cal) { demoCalRender(root); return; }
+  root._cal = { y: 2026, m: 11, sel: 15 };
+  demoCalRender(root);
+}
+const DEMO_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DEMO_MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function demoCalLabel(d, m, y) { return `${String(d).padStart(2, '0')} ${DEMO_MONTHS[m]} ${y}`; }
+function demoCalRender(root) {
+  const st = root._cal; if (!st) return;
+  const cal = root.querySelector('.ds-cal'); if (!cal) return;
+  const title = cal.querySelector('[data-cal-title]'); if (title) title.textContent = `${DEMO_MONTHS_FULL[st.m]} ${st.y}`;
+  const grid = cal.querySelector('[data-cal-grid]'); if (!grid) return;
+  grid.setAttribute('aria-label', `${DEMO_MONTHS_FULL[st.m]} ${st.y}`);
+  const first = new Date(st.y, st.m, 1), start = (first.getDay() + 6) % 7, days = new Date(st.y, st.m + 1, 0).getDate();
+  const prevDays = new Date(st.y, st.m, 0).getDate();
+  grid.innerHTML = '';
+  const total = Math.ceil((start + days) / 7) * 7;
+  for (let i = 0; i < total; i++) {
+    const dayNum = i - start + 1;
+    let d = dayNum, m = st.m, y = st.y, other = false;
+    if (d < 1) { d = prevDays + d; m = st.m - 1; if (m < 0) { m = 11; y--; } other = true; }
+    else if (d > days) { d = d - days; m = st.m + 1; if (m > 11) { m = 0; y++; } other = true; }
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ds-cal-day' + (other ? ' is-other' : '') + (!other && d === st.sel && m === st.m && y === st.y ? ' is-selected' : '');
+    b.dataset.calDay = String(d); b.dataset.calM = String(m); b.dataset.calY = String(y);
+    b.setAttribute('aria-label', demoCalLabel(d, m, y));
+    if (b.classList.contains('is-selected')) b.setAttribute('aria-pressed', 'true');
+    b.textContent = String(d);
+    grid.appendChild(b);
+  }
+}
+function demoAddTag(root, raw) {
+  const v = String(raw || '').trim().replace(/^#/, ''); if (!v) return false;
+  const list = root.querySelector('[data-tag-list]'); if (!list) return false;
+  const has = Array.from(list.querySelectorAll('.ds-chip')).some(c => (c.textContent || '').replace(/×/g, '').trim().toLowerCase() === v.toLowerCase());
+  if (has) return false;
+  const chip = document.createElement('span'); chip.className = 'ds-chip ds-chip--sm';
+  chip.appendChild(document.createTextNode(v + ' '));
+  const rm = document.createElement('button'); rm.type = 'button'; rm.dataset.tagRemove = ''; rm.setAttribute('aria-label', `Remove ${v}`); rm.textContent = '×';
+  chip.appendChild(rm); list.appendChild(chip); return true;
+}
+function demoOtpSync(root) {
+  const boxes = $qa('.ds-otp-box', root); const val = boxes.map(b => b.value || '').join('');
+  boxes.forEach(b => b.classList.toggle('is-filled', !!b.value));
+  const complete = val.length === boxes.length;
+  const out = $q('[data-otp-out]', root);
+  if (out) out.textContent = complete ? `Code ready · ${val}` : val.length ? `${boxes.length - val.length} digits left` : 'Enter 6 digits';
+}
+function demoUpdateMulti(root) {
+  const opts = $qa('[data-multi-opt]', root), picked = opts.filter(o => o.getAttribute('aria-selected') === 'true').map(o => o.dataset.multiOpt);
+  const tags = $q('[data-multi-tags]', root);
+  if (tags) tags.innerHTML = picked.length ? picked.map(v => `<span class="ds-chip ds-chip--sm">${escapeHtml(v)}</span>`).join('') : '<span class="ds-chip ds-chip--sm">None</span>';
+  const out = $q('[data-multi-out]', root); if (out) out.textContent = `${picked.length} selected`;
+}
+function demoSetSliderOut(inp) {
+  const out = inp && $q(`[data-slider-out="${inp.id}"]`, el.pvFrame);
+  if (out) out.textContent = `${(+inp.value).toFixed(1)}${inp.dataset.sliderSuffix || ''}`;
+}
+function demoSortTable(root) {
+  const tbody = root.querySelector('tbody'); if (!tbody) return;
+  const btn = root.querySelector('[data-table-sort]'); const dir = root.dataset.sortDir === 'asc' ? 'desc' : 'asc';
+  root.dataset.sortDir = dir;
+  const rows = $qa('tr', tbody).sort((a, b) => {
+    const A = (a.cells[0]?.textContent || '').trim(), B = (b.cells[0]?.textContent || '').trim();
+    return dir === 'asc' ? A.localeCompare(B) : B.localeCompare(A);
+  });
+  rows.forEach(r => tbody.appendChild(r));
+  if (btn) btn.textContent = dir === 'asc' ? 'Sort Z–A ↕' : 'Sort A–Z ↕';
+}
+function demoCarousel(root, dir) {
+  const slides = $qa('.ds-car-slide', root); if (!slides.length) return;
+  let cur = slides.findIndex(x => !x.hidden); if (cur < 0) cur = 0;
+  const next = (cur + dir + slides.length) % slides.length;
+  slides.forEach((s, i) => { s.hidden = i !== next; });
+  const out = $q('[data-car-out]', root); if (out) out.textContent = `${next + 1} / ${slides.length}`;
+}
+function demoCycleStepper(root, delta) {
+  const input = root.querySelector('.ds-step-input'); if (!input) return;
+  const min = +(root.dataset.min || 0), max = +(root.dataset.max || 99);
+  let v = parseInt(input.value, 10); if (!Number.isFinite(v)) v = +(root.dataset.value || min);
+  v = Math.min(max, Math.max(min, v + delta));
+  input.value = String(v); root.dataset.value = String(v);
+  const out = root.parentNode && $q('[data-stepper-out]', root.parentNode);
+  if (out) out.textContent = `${v} contract${v === 1 ? '' : 's'}`;
+}
+function demoUpdatePagination(root, dir) {
+  const pageBtns = $qa('button[data-page]', root).filter(b => /^\d+$/.test(b.dataset.page));
+  let cur = pageBtns.findIndex(b => b.classList.contains('is-current')); if (cur < 0) cur = 0;
+  let next = cur;
+  if (dir === 'prev') next = Math.max(0, cur - 1);
+  else if (dir === 'next') next = Math.min(pageBtns.length - 1, cur + 1);
+  else if (typeof dir === 'number') next = dir;
+  pageBtns.forEach((b, i) => { b.classList.toggle('is-current', i === next); if (i === next) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  const out = root.parentNode && $q('[data-pagination-out]', root.parentNode);
+  if (out) out.textContent = `Page ${pageBtns[next].dataset.page} of 8`;
+}
+function demoCalendarClick(btn) {
+  const root = btn.closest('[data-calendar]'); if (!root || !root._cal) return;
+  const d = +btn.dataset.calDay, m = +btn.dataset.calM, y = +btn.dataset.calY;
+  root._cal = { y, m, sel: d };
+  if (m !== 11 || y !== 2026) { root._cal.y = 2026; root._cal.m = 11; }
+  const label = demoCalLabel(d, m, y);
+  const out = $q('#demoCalOut', root); if (out) out.textContent = label;
+  const picked = $q('[data-cal-picked]', root); if (picked) picked.textContent = label;
+  const cal = root.querySelector('.ds-cal'); if (cal) demoClosePop(cal);
+}
+function demoAiStart() {
+  const root = q => el.pvFrame && $q(q, el.pvFrame);
+  const box = root('[data-ai-prompt]'); if (!box) return;
+  const st = root('[data-streaming]'); if (!st) return;
+  window.clearTimeout(ui.aiStreamTimer);
+  st.hidden = false; st.classList.remove('is-done');
+  const txt = $q('[data-stream-text]', st); if (txt) txt.textContent = 'Thinking… searching 6 modules';
+  ui.aiStreamTimer = window.setTimeout(() => {
+    if (!st || st.hidden) return;
+    st.classList.add('is-done');
+    if (txt) txt.textContent = 'Answer ready · based on Module 4';
+  }, 1100);
+}
+function demoCloseDemosForReset() {
+  window.clearTimeout(ui.aiStreamTimer); ui.aiStreamTimer = 0;
+}
 function handlePreviewWidgetClick(e) {
   const f = el.pvFrame, tgt = e.target;
+  if (!tgt || !tgt.closest) return;
+  const demoBtn = tgt.closest('[data-demo-toggle]');
+  if (demoBtn) { e.preventDefault(); demoToggle(demoBtn); return; }
+  const groupBtn = tgt.closest('[data-select-group] button, .ds-seg[data-comp="segmented"] .ds-seg-btn');
+  if (groupBtn) {
+    const group = groupBtn.closest('[data-select-group], .ds-seg');
+    $qa('button', group).forEach(b => {
+      const on = b === groupBtn;
+      b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-checked', String(on)); b.classList.toggle('is-on', on);
+    });
+    return;
+  }
+  const pressBtn = tgt.closest('[data-press-toggle]');
+  if (pressBtn) { pressBtn.setAttribute('aria-pressed', String(pressBtn.getAttribute('aria-pressed') !== 'true')); return; }
+  const star = tgt.closest('.ds-rating .ds-star');
+  if (star) {
+    const root = star.closest('.ds-rating'), stars = $qa('.ds-star', root), n = stars.indexOf(star) + 1;
+    stars.forEach((b, i) => b.setAttribute('aria-pressed', String(i < n)));
+    const out = root.querySelector('[data-rating-out]'); if (out) out.textContent = `${n} / 5`;
+    return;
+  }
+  const stepBtn = tgt.closest('[data-stepper] [data-step]');
+  if (stepBtn) { demoCycleStepper(stepBtn.closest('[data-stepper]'), +stepBtn.dataset.step); return; }
+  const tagRm = tgt.closest('[data-tag-remove]');
+  if (tagRm) { const chip = tagRm.closest('.ds-chip'); if (chip) chip.remove(); return; }
+  const tagAdd = tgt.closest('[data-tag-add]');
+  if (tagAdd) {
+    const root = tagAdd.closest('[data-taginput]'), inp = root && root.querySelector('input');
+    if (inp && demoAddTag(root, inp.value)) { inp.value = ''; inp.focus(); }
+    return;
+  }
+  const multiOpt = tgt.closest('[data-multi-opt]');
+  if (multiOpt) {
+    const on = multiOpt.getAttribute('aria-selected') === 'true';
+    multiOpt.setAttribute('aria-selected', String(!on));
+    demoUpdateMulti(multiOpt.closest('[data-multi]'));
+    return;
+  }
+  const comboOpt = tgt.closest('[data-combo-opt]');
+  if (comboOpt) {
+    const root = comboOpt.closest('[data-combobox]'), inp = root && root.querySelector('input'), list = root && root.querySelector('.ds-combo-list');
+    if (inp) { inp.value = comboOpt.dataset.comboOpt; inp.setAttribute('aria-expanded', 'false'); inp.focus(); }
+    if (list) list.hidden = true;
+    $qa('[data-combo-opt]', root).forEach(o => o.setAttribute('aria-selected', String(o === comboOpt)));
+    const st = root && root.querySelector('[data-combo-status]'); if (st) st.textContent = `Selected: ${comboOpt.dataset.comboOpt}`;
+    return;
+  }
+  const sw = tgt.closest('[data-colorpick-val]');
+  if (sw) {
+    const root = sw.closest('[data-colorpick]');
+    $qa('[data-colorpick-val]', root).forEach(s => { const on = s === sw; s.classList.toggle('is-selected', on); s.setAttribute('aria-pressed', String(on)); });
+    const val = sw.dataset.colorpickVal;
+    const dot = root.querySelector('[data-colorpick-dot]'); if (dot) dot.style.background = val;
+    const hex = root.querySelector('[data-colorpick-hex]'); if (hex) hex.textContent = val;
+    return;
+  }
+  const calPrev = tgt.closest('[data-cal-prev], [data-cal-next]');
+  if (calPrev) {
+    const root = calPrev.closest('[data-calendar]'); if (!root) return;
+    demoCalEnsure(root); const st = root._cal;
+    st.m += calPrev.hasAttribute('data-cal-next') ? 1 : -1;
+    if (st.m < 0) { st.m = 11; st.y--; } else if (st.m > 11) { st.m = 0; st.y++; }
+    demoCalRender(root); return;
+  }
+  const calDay = tgt.closest('[data-cal-day]');
+  if (calDay) { demoCalendarClick(calDay); return; }
+  const sortBtn = tgt.closest('[data-table-sort]');
+  if (sortBtn) { demoSortTable(sortBtn.closest('[data-table]')); return; }
+  const carPrev = tgt.closest('[data-car-prev], [data-car-next]');
+  if (carPrev) { demoCarousel(carPrev.closest('[data-carousel]'), carPrev.hasAttribute('data-car-next') ? 1 : -1); return; }
+  const pageBtn = tgt.closest('[data-pagination] [data-page]');
+  if (pageBtn) {
+    const root = pageBtn.closest('[data-pagination]'), p = pageBtn.dataset.page;
+    demoUpdatePagination(root, p === 'prev' || p === 'next' ? p : (+p - 1));
+    return;
+  }
+  const stepNav = tgt.closest('[data-stepper-nav] [data-step-nav]');
+  if (stepNav) {
+    const root = stepNav.closest('[data-stepper-nav]'), n = +stepNav.dataset.stepNav;
+    $qa('li', root).forEach((li, i) => {
+      li.classList.toggle('is-complete', i + 1 < n); li.classList.toggle('is-current', i + 1 === n);
+      const b = li.querySelector('button'); if (b) { if (i + 1 === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }
+    });
+    const out = $q('[data-stepper-nav-out]', root.parentNode); if (out) out.textContent = `Step ${n} of 3 · ${stepNav.textContent.split('·')[1].trim()}`;
+    return;
+  }
+  const tocItem = tgt.closest('[data-toc] [data-toc-item]');
+  if (tocItem) {
+    const root = tocItem.closest('[data-toc]');
+    $qa('[data-toc-item]', root).forEach(b => b.classList.toggle('is-active', b === tocItem));
+    return;
+  }
+  const navItem = tgt.closest('[data-nav-demo] button');
+  if (navItem) {
+    const root = navItem.closest('[data-nav-demo]');
+    $qa('button', root).forEach(b => { const on = b === navItem; b.classList.toggle('is-active', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    return;
+  }
+  const coachNext = tgt.closest('[data-coach] [data-coach-next]');
+  if (coachNext) {
+    const root = coachNext.closest('[data-coach]'), bubble = root.querySelector('.ds-coach-bubble');
+    if (root.dataset.coachStep === '1') { if (bubble) bubble.hidden = true; return; }
+    root.dataset.coachStep = '1';
+    const t = root.querySelector('[data-coach-title]'), p = root.querySelector('[data-coach-text]');
+    if (t) t.textContent = '2 / 2 · Review the journal';
+    if (p) p.textContent = 'After the session mark the setup, R multiple, and one lesson learned.';
+    coachNext.textContent = 'Done';
+    return;
+  }
+  const coachSkip = tgt.closest('[data-coach] [data-coach-skip]');
+  if (coachSkip) { const bubble = coachSkip.closest('[data-coach]').querySelector('.ds-coach-bubble'); if (bubble) bubble.hidden = true; return; }
+  const zoomBtn = tgt.closest('[data-lightbox-zoom]');
+  if (zoomBtn) {
+    const lb = zoomBtn.closest('.ds-lightbox'); if (!lb) return;
+    const z = lb.classList.toggle('is-zoomed'); zoomBtn.textContent = z ? 'Zoom 140%' : 'Zoom 100%';
+    return;
+  }
+  const copyDemo = tgt.closest('[data-copy-demo]');
+  if (copyDemo) { copyTextSmart(copyDemo.dataset.copyDemo, 'คัดลอกโค้ดตัวอย่างแล้ว'); return; }
+  const aiChip = tgt.closest('[data-ai-chip]');
+  if (aiChip) {
+    const root = aiChip.closest('[data-ai-prompt]'), inp = root && root.querySelector('[data-ai-input]');
+    if (inp) { inp.value = aiChip.dataset.aiChip; inp.focus(); }
+    return;
+  }
+  const aiSend = tgt.closest('[data-ai-send]');
+  if (aiSend) { demoAiStart(); return; }
+  const streamStop = tgt.closest('[data-stream-stop]');
+  if (streamStop) {
+    window.clearTimeout(ui.aiStreamTimer); ui.aiStreamTimer = 0;
+    const st = streamStop.closest('[data-streaming]'); if (st) st.hidden = true;
+    return;
+  }
+  const voice = tgt.closest('[data-voice]');
+  if (voice) {
+    const on = voice.getAttribute('aria-pressed') !== 'true';
+    voice.setAttribute('aria-pressed', String(on));
+    const lab = voice.querySelector('[data-voice-label]'); if (lab) lab.textContent = on ? 'Listening…' : 'Voice input';
+    const out = voice.parentNode && voice.parentNode.querySelector('[data-voice-out]'); if (out) out.textContent = on ? 'Listening — speak your note (demo)' : 'Idle';
+    return;
+  }
+  const mediaBtn = tgt.closest('[data-media] [data-media-toggle]');
+  if (mediaBtn) {
+    const root = mediaBtn.closest('[data-media]'); const on = root.classList.toggle('is-playing');
+    mediaBtn.textContent = on ? '❚❚' : '▶';
+    mediaBtn.setAttribute('aria-label', on ? (mediaBtn.dataset.pauseLabel || 'Pause') : (mediaBtn.dataset.playLabel || 'Play'));
+    return;
+  }
+  const dismiss = tgt.closest('[data-dismiss-parent]');
+  if (dismiss) { const root = dismiss.closest('[data-dismissable]'); if (root) { root.hidden = true; const out = root.parentNode && $q('[data-file-out]', root.parentNode); if (out) out.textContent = 'Attachment removed'; } return; }
+  const emoji = tgt.closest('[data-emoji]');
+  if (emoji) {
+    const wrap = emoji.closest('.ds-emoji-wrap'), out = wrap && wrap.querySelector('[data-emoji-out]'); if (out) out.textContent = `Reaction: ${emoji.dataset.emoji}`;
+    const pop = emoji.closest('.ds-emoji-pop'); if (pop) demoClosePop(pop);
+    return;
+  }
+  const reaction = tgt.closest('[data-reaction]');
+  if (reaction) {
+    const on = reaction.getAttribute('aria-pressed') !== 'true';
+    reaction.setAttribute('aria-pressed', String(on));
+    const b = reaction.querySelector('b'); if (b) { const n = Math.max(0, parseInt(b.textContent, 10) + (on ? 1 : -1)); b.textContent = String(n); }
+    return;
+  }
+  const heat = tgt.closest('[data-heat]');
+  if (heat) {
+    const root = heat.closest('[data-heatmap]'); const cells = $qa('[data-heat]', root), n = cells.indexOf(heat) + 1;
+    cells.forEach(c => c.classList.toggle('is-selected', c === heat));
+    const out = root && root.querySelector('[data-heat-out]'); if (out) out.textContent = `Week ${n} · ${heat.dataset.heat} session${heat.dataset.heat === '1' ? '' : 's'}`;
+    return;
+  }
+  const rteCmd = tgt.closest('[data-rte-cmd]');
+  if (rteCmd) {
+    const root = rteCmd.closest('[data-richtext]'), body = root && root.querySelector('.ds-rte-body'); if (!body) return;
+    body.focus();
+    try { document.execCommand(rteCmd.dataset.rteCmd, false, null); } catch (err) {}
+    const on = rteCmd.getAttribute('aria-pressed') !== 'true'; rteCmd.setAttribute('aria-pressed', String(on));
+    const out = root.querySelector('[data-rte-out]'); if (out) { const len = (body.textContent || '').trim().length; out.textContent = `Rich text · ${len} characters`; }
+    return;
+  }
   const ddTrigger = tgt.closest('.ds-dropdown-trigger');
   if (ddTrigger) {
     const dd = ddTrigger.closest('[data-dropdown]');
@@ -15734,7 +17116,11 @@ function handlePreviewWidgetClick(e) {
   }
   if (tgt.classList && tgt.classList.contains('ds-dialog-layer')) { closePreviewDialog(tgt); return; }
   const toastBtn = tgt.closest('[data-toast-show]');
-  if (toastBtn) { showPreviewToast(toastBtn.dataset.toastTitle || 'Notification', toastBtn.dataset.toastShow || ''); return; }
+  if (toastBtn) {
+    const menu = toastBtn.closest('.ds-menu'); if (menu) demoClosePop(menu);
+    showPreviewToast(toastBtn.dataset.toastTitle || 'Notification', toastBtn.dataset.toastShow || '');
+    return;
+  }
   const toastCls = tgt.closest('[data-toast-close]');
   if (toastCls) { hidePreviewToast(); return; }
   if (!tgt.closest('[data-dropdown], [data-time]')) closeAllPreviewPops();
@@ -15775,26 +17161,127 @@ function handlePreviewWidgetKeydown(e) {
   if (searchInput && e.key === 'Escape' && searchInput.value) {
     e.preventDefault(); searchInput.value = ''; updatePreviewSearch(searchInput.closest('[data-search-demo]'));
   }
+  const toolWrap = tgt.closest && tgt.closest('[data-toolbar], .ds-rte-bar');
+  if (toolWrap && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+    const btns = $qa('button', toolWrap), cur = btns.indexOf(tgt.closest('button'));
+    if (cur >= 0) {
+      e.preventDefault(); let next = cur;
+      if (e.key === 'Home') next = 0; else if (e.key === 'End') next = btns.length - 1;
+      else next = (cur + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length;
+      if (btns[next]) btns[next].focus();
+    }
+    return;
+  }
+  const comboInput = tgt.closest && tgt.closest('[data-combobox] input');
+  if (comboInput) {
+    const root = comboInput.closest('[data-combobox]'), list = root.querySelector('.ds-combo-list');
+    if (e.key === 'Escape') { if (list) list.hidden = true; comboInput.setAttribute('aria-expanded', 'false'); return; }
+    if (e.key === 'ArrowDown') { if (list) list.hidden = false; comboInput.setAttribute('aria-expanded', 'true'); e.preventDefault(); return; }
+    if (e.key === 'Enter') {
+      const first = list && $qa('[data-combo-opt]', list).find(o => !o.hidden);
+      if (first) { e.preventDefault(); first.click(); }
+      return;
+    }
+  }
+  const otpInp = tgt.closest && tgt.closest('.ds-otp-box');
+  if (otpInp && e.key === 'Backspace' && !otpInp.value) {
+    const prev = otpInp.previousElementSibling; if (prev && prev.classList.contains('ds-otp-box')) { prev.focus(); prev.value = ''; demoOtpSync(otpInp.closest('[data-otp]')); }
+    return;
+  }
+  const tagInp = tgt.closest && tgt.closest('[data-taginput] input');
+  if (tagInp && e.key === 'Enter') {
+    e.preventDefault(); const root = tagInp.closest('[data-taginput]');
+    if (demoAddTag(root, tagInp.value)) { tagInp.value = ''; tagInp.focus(); }
+    return;
+  }
+  if (e.key === 'Escape') {
+    const open = $qa('.ds-menu:not([hidden]), .ds-drawer:not([hidden]), .ds-sheet:not([hidden]), .ds-pop:not([hidden]), .ds-emoji-pop:not([hidden]), .ds-cal:not([hidden]), .ds-lightbox:not([hidden]), .ds-cite-pop:not([hidden])', f);
+    if (open.length) { e.preventDefault(); open.forEach(demoClosePop); }
+  }
 }
 function initPreviewWidgets(f) {
+  ui.elAtlasSnapshots = $qa('[data-el-new]', f).map(node => ({ el: node, html: node.innerHTML }));
   $qa('.ds-acc', f).forEach(acc => {
     const btn = $q('.ds-acc-trigger', acc);
     if (btn) acc.dataset.defaultOpen = btn.getAttribute('aria-expanded') === 'true' ? 'true' : 'false';
   });
   f.addEventListener('click', handlePreviewWidgetClick);
   f.addEventListener('keydown', handlePreviewWidgetKeydown);
+  f.addEventListener('focusin', e => {
+    const combo = e.target.closest && e.target.closest('[data-combobox]');
+    if (combo && e.target.matches('input')) {
+      const list = combo.querySelector('.ds-combo-list');
+      if (list) { list.hidden = false; e.target.setAttribute('aria-expanded', 'true'); }
+    }
+  });
   f.addEventListener('input', e => {
     const inp = e.target.closest && e.target.closest('.ds-search-input');
     if (inp) updatePreviewSearch(inp.closest('[data-search-demo]'));
+    const t = e.target;
+    if (t.classList && t.classList.contains('ds-range') && t.id) {
+      const out = $q(`[data-slider-out="${t.id}"]`, f); if (out) out.textContent = `${(+t.value).toFixed(1)}${t.dataset.sliderSuffix || ''}`;
+      return;
+    }
+    if (t.dataset && t.dataset.counter) { const out = $id(t.dataset.counter); if (out) out.textContent = String(t.value.length); return; }
+    const combo = t.closest && t.closest('[data-combobox]');
+    if (combo && t.matches('input')) {
+      const q = t.value.trim().toLowerCase(), list = combo.querySelector('.ds-combo-list');
+      const opts = $qa('[data-combo-opt]', list); let shown = 0;
+      opts.forEach(o => { const ok = !q || o.dataset.comboOpt.toLowerCase().includes(q); o.hidden = !ok; if (ok) shown++; });
+      if (list) list.hidden = false; t.setAttribute('aria-expanded', 'true');
+      const st = combo.querySelector('[data-combo-status]'); if (st) st.textContent = shown ? `${shown} setup${shown === 1 ? '' : 's'}` : 'No setups match';
+      return;
+    }
+    const otp = t.closest && t.closest('[data-otp]');
+    if (otp && t.classList.contains('ds-otp-box')) {
+      const clean = (t.value || '').replace(/[^0-9]/g, '').slice(-1);
+      if (t.value !== clean) t.value = clean;
+      demoOtpSync(otp);
+      if (clean) { const next = t.nextElementSibling; if (next && next.classList.contains('ds-otp-box')) next.focus(); }
+      return;
+    }
+    const stepper = t.closest && t.closest('[data-stepper]');
+    if (stepper && t.classList.contains('ds-step-input')) {
+      const clean = (t.value || '').replace(/[^0-9]/g, '');
+      t.value = clean;
+      const min = +(stepper.dataset.min || 0), max = +(stepper.dataset.max || 99);
+      stepper.dataset.value = String(Math.min(max, Math.max(min, parseInt(clean || String(min), 10) || min)));
+      const out = $q('[data-stepper-out]', stepper.parentNode); if (out) out.textContent = `${stepper.dataset.value} contracts`;
+      return;
+    }
+    const rte = t.closest && t.closest('[data-richtext]');
+    if (rte && t.classList.contains('ds-rte-body')) {
+      const out = rte.querySelector('[data-rte-out]'); if (out) out.textContent = `Rich text · ${(t.textContent || '').trim().length} characters`;
+    }
+  });
+  f.addEventListener('change', e => {
+    const t = e.target;
+    if (!t || !t.matches) return;
+    if (t.matches('[data-check-demo]')) {
+      const out = t.closest('.ds-check')?.parentNode?.querySelector('[data-check-out]');
+      if (out) out.textContent = t.checked ? 'Checked · notes on' : 'Unchecked · notes off';
+      return;
+    }
+    if (t.id === 'demoFile') {
+      const out = $q('[data-file-out]', t.closest('[data-comp="file-upload"]'));
+      const file = t.files && t.files[0];
+      if (out) out.textContent = file ? `${file.name} · ${Math.max(1, Math.round(file.size / 1024))} KB` : 'No file selected';
+    }
   });
   document.addEventListener('click', e => {
     if (!ui.previewReady) return;
-    if (e.target.closest && e.target.closest('[data-dropdown], [data-time]')) return;
+    if (e.target.closest && e.target.closest('[data-dropdown], [data-time], [data-demo-toggle]')) return;
     closeAllPreviewPops();
+    if (!e.target.closest || !e.target.closest('.ds-menu, .ds-drawer, .ds-sheet, .ds-pop, .ds-emoji-pop, .ds-cal, .ds-lightbox, .ds-cite-pop, [data-combobox]')) {
+      demoCloseAll(null);
+      $qa('[data-combobox]', el.pvFrame).forEach(c => { const l = c.querySelector('.ds-combo-list'), i = c.querySelector('input'); if (l) l.hidden = true; if (i) i.setAttribute('aria-expanded', 'false'); });
+    }
   });
 }
 function resetPreviewWidgets() {
   if (!el.pvFrame) return;
+  demoCloseDemosForReset();
+  if (ui.elAtlasSnapshots) ui.elAtlasSnapshots.forEach(o => { if (o.el && o.el.isConnected) o.el.innerHTML = o.html; });
   closeAllPreviewPops();
   $qa('[data-dropdown]', el.pvFrame).forEach(dd => {
     const { opts } = ddParts(dd);
