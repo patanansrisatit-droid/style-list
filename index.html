@@ -2052,8 +2052,8 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
 .pv-frame[data-checkout="off"] .pv-links a[data-pv-jump="checkout"] { display: none; }
 
 /* ============================================================
-   Container queries — the specimen is designed to respond to the
-   preview frame, so the viewport switcher shows real breakpoints.
+   Container queries — the specimen responds to the preview frame's
+   own width (preview is always Auto; no viewport switcher).
    ============================================================ */
 @container pv (max-width: 880px) {
   .pv-lab-grid { grid-template-columns: minmax(0, 1fr); }
@@ -2660,6 +2660,93 @@ span.state-sim.ds-btn--sm { min-height: 34px; }
   .el-input-grid--atlas { grid-template-columns: minmax(0, 1fr); }
   .ds-desc { grid-template-columns: minmax(0, 1fr); }
   .ds-sidebar, .ds-bottomnav { width: 100%; }
+}
+
+/* mobile-shell preview lock — mirrors @container pv (max-width: 700px) when the
+   app shell is stacked (viewport 701–999px) but the preview container is >700px.
+   Tablets, landscape phones and desktop-site mobile browsers keep the
+   stacked mobile app shell at ≤999px while the preview can be 700–980px
+   wide. Without this block those widths rendered the desktop specimen
+   (2-column hero/section heads/scrolly/features) squeezed into the phone
+   shell. Desktop (>999px) still gets desktop layout from the container
+   queries above. Keep these copies in sync with the 700px blocks (base,
+   compact height, library, atlas) — `node check.mjs` guards the marker. */
+@media (min-width: 701px) and (max-width: 999px) {
+  @container pv (min-width: 701px) {
+    .pv-hero-grid { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-7); }
+    .hero-copy, .pv-hero-art { width: 100%; max-width: 100%; }
+    .pv-hero-art { max-width: 470px; }
+    .pv-section-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-4); }
+    .pv-section-desc { justify-self: start; }
+    .sc-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .sc-sticky { top: var(--nav-h); z-index: 12; padding-block: var(--space-4) var(--space-3); background: var(--surface); }
+    .sc-figure { height: clamp(228px, 58cqi, 310px); }
+    .sc-card { width: min(56%, 200px); height: 78%; max-height: none; padding: var(--space-4); }
+    .sc-card-icon { max-height: 42px; }
+    .sc-card-title { font-size: 1.22rem; }
+    .sc-card-text { font-size: 0.7rem; line-height: 1.4; }
+    .sc-step { min-height: 46vh; align-items: flex-start; padding-block: var(--space-6); }
+    .sc-step:last-child { min-height: 58vh; }
+    .sc-step .pv-h3 { max-width: min(100%, 18ch); }
+    .pv-footer-top { grid-template-columns: minmax(0, 1fr); }
+
+    .pv-frame[data-nav="center"] .pv-nav-inner { display: flex; }
+    .pv-frame[data-nav="center"] .pv-brand { order: 0; justify-self: auto; }
+    .pv-frame[data-nav="center"] .pv-links { order: 0; justify-self: auto; margin-left: auto; margin-right: var(--space-2); }
+    .pv-frame[data-nav="center"] .pv-nav .ds-btn { order: 0; justify-self: auto; }
+    .pv-frame[data-nav="pill"] .pv-nav-inner { height: calc(100% - 10px); margin-top: 5px; padding-inline: var(--space-3); }
+    .pv-frame[data-nav="minimal"] .pv-nav-note { display: none; }
+
+    .pv-frame[data-hero="bento"] .pv-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .pv-frame[data-hero="bento"] .hero-copy { padding: var(--space-5); }
+    .pv-frame[data-hero="bento"] .pv-hero-art { width: 100%; max-width: 100%; }
+    .pv-frame[data-hero="flip"] .pv-hero-grid { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-7); }
+    .pv-frame[data-hero="flip"] .hero-copy { order: 1; width: 100%; max-width: 100%; }
+    .pv-frame[data-hero="flip"] .pv-hero-art { order: 2; width: 100%; max-width: 470px; }
+    .pv-frame[data-hero="flip"] .pv-specimen { transform: rotate(-1.2deg); }
+    .pv-frame[data-hero="center"] .pv-hero-grid { flex-direction: column; align-items: center; }
+    .pv-frame[data-hero="center"] .pv-hero-art { width: min(100%, 470px); }
+    .pv-frame[data-hero="type"] .pv-h1 { margin-top: var(--space-5); }
+
+    .pv-frame[data-cta="split"] .pv-start .pv-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); text-align: left; }
+    .pv-frame[data-cta="split"] .pv-start .pv-actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+    .pv-frame[data-cta="split"] .pv-start .pv-actions .ds-btn { width: auto; }
+    .pv-frame[data-cta="banner"] .pv-start .pv-wrap { padding: var(--space-6) var(--space-5); }
+    .el-people, .el-input-grid, .el-feedback-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+
+    .feat-row, .feat-showcase { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+    .feat-row--rev .feat-copy, .feat-row--rev .feat-visual { order: initial; }
+    .feat-rows { gap: var(--space-7); }
+    .feat-board { width: min(100%, 520px); margin-inline: auto; }
+    .feat-showcase .feat-board { margin-inline: 0; }
+    .price-compact { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+    .faq-layout, .pv-frame[data-faq="split"] .faq-layout, .pv-frame[data-three~="faq"][data-faq="split"] .faq-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+    .faq-head .pv-h2 { max-width: min(100%, 18ch); }
+    .faq-head .pv-section-desc { max-width: min(100%, 48ch); }
+    .pv-3d--faq { width: min(100%, 420px); margin-inline: auto; }
+
+    .el-atlas-grid { grid-template-columns: minmax(0, 1fr); }
+    .el-demo--wide { grid-column: auto; }
+  }
+  @container pv (min-width: 701px) and (max-height: 540px) {
+    .sc-sticky { padding-block: 7px 5px; }
+    .sc-figure { height: 136px; }
+    .sc-card { width: 108px; height: 114px; padding: 8px 9px; gap: 3px; border-radius: var(--radius-md); }
+    .sc-card-icon { width: 58%; max-height: 22px; margin-inline: auto; }
+    .sc-card-title { font-size: 0.84rem; line-height: 1.05; }
+    .sc-card-text { display: none; }
+    .sc-card-num { font-size: 0.46rem; letter-spacing: 0.04em; }
+    .sc-hud { left: 8px; right: 5px; bottom: 5px; font-size: 0.55rem; }
+    .sc-hud-name { display: inline; }
+    .sc-dot { width: 24px; height: 24px; }
+    .sc-dot i { width: 12px; height: 3px; }
+    .sc-dot[aria-current="step"] i { width: 16px; }
+    .sc-step { min-height: 58cqh; padding-block: 14px; align-items: center; }
+    .sc-step:last-child { min-height: 66cqh; }
+    .sc-step-inner { padding-left: 10px; gap: 8px; }
+    .sc-step-tag { margin-bottom: 5px; font-size: 0.52rem; }
+    .sc-step-text { margin-top: 6px; font-size: 0.82rem; line-height: 1.5; }
+  }
 }
 .app[data-reduced-motion="true"] .pv-frame .ds-skel,
 .app[data-reduced-motion="true"] .pv-frame .ds-dot.is-busy,
@@ -16254,7 +16341,12 @@ function schedulePreviewRefresh() {
 const STEP_NAMES = ['Context', 'Setup', 'Risk'];
 const SPRING_KEYS = ['x', 'y', 'rot', 'scale'];
 function effReduced() { return !!state.motion.reduced || !!ui.osReduced; }
-function stackedNow() { return el.pvFrame.clientWidth <= 700; }
+function shellIsMobile() {
+  try { return window.matchMedia('(max-width: 999px)').matches; } catch (e) { return window.innerWidth <= 999; }
+}
+/* Mirrors preview.css: stacked phone-like specimen when the frame is ≤700px
+   OR whenever the app shell is in its mobile (≤999px) layout. */
+function stackedNow() { return el.pvFrame.clientWidth <= 700 || shellIsMobile(); }
 function compactNow() { return stackedNow() && el.pvFrame.clientHeight <= 540; }
 function cardTargets() {
   const a = ui.activeStep, compact = compactNow(), stacked = stackedNow();
