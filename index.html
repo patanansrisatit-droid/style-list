@@ -1103,6 +1103,19 @@ html.in-miniapp .panel, html.in-miniapp .pv-scroller { -webkit-overflow-scrollin
 }
 .pv-frame[data-theme="dark"] { color-scheme: dark; }
 .pv-frame[data-theme="light"] { color-scheme: light; }
+/* Bulk token/layout changes (Randomize, sliders): skip transitions while the frame
+   is re-themed so every element using a palette var does not start its own transition. */
+.pv-frame.is-instant,
+.pv-frame.is-instant *,
+.pv-frame.is-instant *::before,
+.pv-frame.is-instant *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
+/* Long specimen: skip layout/paint for far offscreen sections (keeps Randomize and
+   control changes from reflowing the whole 99-card Elements gallery). Jump links,
+   step links and the Guided Tour switch `.is-cv-full` / data-touring to reveal all
+   sections for accurate scroll math. */
+.pv-frame .pv-section:not(.pv-hero) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.pv-frame.is-cv-full .pv-section:not(.pv-hero),
+.pv-frame[data-touring="true"] .pv-section:not(.pv-hero) { content-visibility: visible; }
 .pv-frame *, .pv-frame *::before, .pv-frame *::after { box-sizing: border-box; }
 .pv-frame :where(h1, h2, h3, h4, p, figure, blockquote, ol, ul) { margin: 0; }
 .pv-frame :where(ol, ul) { padding: 0; list-style: none; }
@@ -14426,9 +14439,18 @@ function paletteLibraryCategories() {
   return out;
 }
 function paletteMatchesDerived(d) { return !!(d && d.ok) && colorSeedsMatch(state.color, d); }
+const _palDerivedCache = new Map();
+function paletteDerivedCached(text) {
+  const key = String(text || '');
+  if (_palDerivedCache.has(key)) return _palDerivedCache.get(key);
+  const d = deriveColorFromPalette(key);
+  if (_palDerivedCache.size > 64) _palDerivedCache.delete(_palDerivedCache.keys().next().value);
+  _palDerivedCache.set(key, d);
+  return d;
+}
 function paletteLibraryCardHTML(p) {
   const text = p.colors.join(', ');
-  const d = deriveColorFromPalette(text);
+  const d = paletteDerivedCached(text);
   const on = paletteMatchesDerived(d);
   const meta = d.ok ? `${d.mode === 'dark' ? 'Dark' : 'Light'} · N ${d.picked.background} · A ${d.picked.accent} · ${d.count} สี` : '';
   return `<button class="kb-pal${on ? ' is-active' : ''}" type="button" data-use-palette="${escapeHtml(text)}" data-palette-id="${escapeHtml(p.id)}" aria-current="${on ? 'true' : 'false'}" title="${escapeHtml(p.name)} · ${escapeHtml(text)}">
@@ -14448,23 +14470,29 @@ function renderPaletteLibrary() {
   const items = COLOR_PALETTES.filter(p => {
     if (cat !== 'all' && p.category !== cat) return false;
     if (!q) return true;
-    const d = deriveColorFromPalette(p.colors.join(', '));
+    const d = paletteDerivedCached(p.colors.join(', '));
     const hay = kbFilterText([p.name, p.th, p.mood, p.use, p.category, p.source, p.id, p.colors.join(' '), d.ok ? d.picked.background + ' ' + d.picked.accent : '']);
     return words.every(w => hay.includes(w));
   });
   const cnt = $id('paletteCount');
   if (cnt) cnt.textContent = items.length ? `แสดง ${items.length} / ${COLOR_PALETTES.length} พาเลตต์${cat !== 'all' ? ' · ' + cat : ''}${q ? ` · “${q}”` : ''} · แตะการ์ดเพื่อใช้ (คงค่า target ปัจจุบัน)` : 'ไม่พบพาเลตต์ที่ค้นหา — ลองคำอื่นหรือเปลี่ยนหมวด';
   host.innerHTML = items.length ? items.map(paletteLibraryCardHTML).join('') : '<p class="kb-empty">ไม่พบพาเลตต์ที่ค้นหา — ลองคำอื่นหรือเปลี่ยนหมวด</p>';
+  ui.palActiveDirty = true;
   syncPaletteLibraryActive();
 }
 function syncPaletteLibraryActive() {
   if (!el.panel) return;
+  const c = state.color;
+  const key = [c.mode, Math.round(c.neutralHue), Math.round(c.accentHue), c.neutralTint, c.accentChroma].join('|');
+  if (ui.palActiveKey === key && !ui.palActiveDirty) return;
+  ui.palActiveKey = key; ui.palActiveDirty = false;
   $qa('.kb-pal[data-use-palette]', el.panel).forEach(card => {
-    const d = deriveColorFromPalette(card.dataset.usePalette || '');
+    const d = paletteDerivedCached(card.dataset.usePalette || '');
     const on = paletteMatchesDerived(d);
-    card.classList.toggle('is-active', on);
-    card.setAttribute('aria-current', on ? 'true' : 'false');
-    const badge = $q('.kb-pal-on', card); if (badge) badge.hidden = !on;
+    if (card.classList.contains('is-active') !== on) card.classList.toggle('is-active', on);
+    const cur = on ? 'true' : 'false';
+    if (card.getAttribute('aria-current') !== cur) card.setAttribute('aria-current', cur);
+    const badge = $q('.kb-pal-on', card); if (badge && badge.hidden === on) badge.hidden = !on;
   });
 }
 function paletteTokens(pal) {
@@ -14683,17 +14711,14 @@ function threePanelBody() {
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">E</span>การโต้ตอบ (Tilt / Gyro)</h3><span class="sec-note">พาราแลกซ์ตามเมาส์/การเอียง</span></div>
     ${segHTML('three.input', t.input, [['auto', 'Auto'], ['tilt', 'Tilt'], ['gyro', 'Gyro'], ['both', 'Tilt+Gyro']].map(o => ({ value: o[0], label: o[1] })), { label: 'การโต้ตอบ 3D' })}
   </section>
-  <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">F</span>สถานะจริง</h3><span class="sec-note" id="threeStateNote"></span></div>
-    <p class="audit-note" id="threePerfNote"></p>
-    <p class="audit-note" id="threeHint"></p>
-  </section>`;
+  `;
 }
 const PANEL_BODY = { type: typePanelBody, color: colorPanelBody, comp: compPanelBody, motion: motionPanelBody, layout: layoutPanelBody, library: libraryPanelBody, style: stylePanelBody, three: threePanelBody };
 
 /* ---------- Render / sync panel ---------- */
 function renderPanel() {
   el.panel.innerHTML = `<div class="panel-inner">${panelHead()}${PANEL_BODY[state.active]()}</div>`;
+  ui.lockUiKey = ''; ui.palActiveKey = ''; ui.palActiveDirty = true;
   decorateLockControls();
   el.panel.scrollTop = 0;
   syncControls();
@@ -14978,30 +15003,6 @@ function refreshDynamic() {
     const secByKey = k => LIB_SECTIONS.find(x => x.key === k) || { key: k, options: [] };
     if (libSummary) libSummary.innerHTML = `<strong>${lm ? libraryPreset(lm).name : 'ปรับเอง (Custom)'}</strong> · เปิด ${pageSections.length - off.length}/${pageSections.length} sections${off.length ? ` (ปิด: ${off.join(', ')})` : ''} · Elements gallery: ${b.showElements ? 'เปิด' : 'ปิด'}<br>Nav ${labelOf(secByKey('nav'))} · Hero ${labelOf(secByKey('hero'))} · Checkout ${labelOf(secByKey('checkout'))} · Footer ${labelOf(secByKey('footer'))} · ปุ่ม ${b.buttonStyle} · แบดจ์ ${b.badgeStyle} · Motif ${b.pattern} · <span class="lib-three-moved">3D ย้ายไปช่อง 08 · 3D</span>`;
   }
-  const threeHint = $id('threeHint'), threeStateNote = $id('threeStateNote');
-  if (threeHint || threeStateNote) {
-    const t = state.three;
-    const inter = t.input || 'tilt';
-    const D = (typeof window !== 'undefined') ? window.DeviceOrientationEvent : null;
-    const hasSensor = !!D;
-    const needsTap = hasSensor && typeof D.requestPermission === 'function';
-    const gyroTxt = ui.gyroPermission === 'denied'
-      ? (ui.gyroSeen ? 'พร้อมใช้' : 'ไม่พบข้อมูลเซ็นเซอร์ — ใช้ Tilt/แตะลากแทนได้')
-      : (ui.gyroSeen ? 'ทำงานอยู่ (รับค่าการเอียงแล้ว)' : (ui.gyroPermission === 'granted' ? 'รอสัญญาณเซ็นเซอร์…' : (ui.gyroPermission === 'prompt' ? 'ต้องขออนุญาตก่อน' : (needsTap ? 'ยังไม่ขออนุญาต' : (hasSensor ? 'พร้อมใช้ (ถ้าอุปกรณ์มีเซ็นเซอร์)' : 'ไม่พบ DeviceOrientation บนอุปกรณ์นี้')))));
-    const lookTxt = t.look === 'solid' ? 'Solid' : t.look === 'vector' ? 'Vector' : 'Hybrid';
-    const places = _threePlaces(t.place);
-    const placeLabel = _threePlaceLabel(places);
-    const hiddenSlots = places.filter(s => !threeSlotVisible(s, state.blocks));
-    const modeBase = !places.length ? 'ฉาก 3D ปิดอยู่ (ตำแหน่ง = Off)' : (t.dim === '2d' ? `2D Vector (SVG + CSS ล้วน ไม่ใช้ WebGL) · ${placeLabel}` : `3D Live (WebGL) · ${lookTxt} · ${placeLabel}`);
-    const modeTxt = modeBase + (hiddenSlots.length ? ` · ซ่อนอยู่เพราะปิดใน Library: ${_threePlaceLabel(hiddenSlots)}` : '');
-    const showGyroBtn = (inter === 'gyro' || inter === 'both' || (inter === 'auto' && hasSensor)) && !ui.gyroSeen && ui.gyroPermission !== 'denied' && hasSensor;
-    if (threeStateNote) threeStateNote.textContent = !places.length ? 'Off — ปิดฉากอยู่' : (t.dim === '2d' ? `2D Vector · ${places.length}/3 ตำแหน่ง` : `${window.THREE ? 'Three.js r' + THREE.REVISION : 'Three.js ไม่พร้อม'} · ${places.length}/3 ตำแหน่ง`);
-    const modelTxt = places.length ? places.map(sl => `${THREE_SLOT_LABELS[sl]} ${threeModelName((t.models && t.models[sl]) || THREE_MODEL_DEFAULT[sl])}`).join(' · ') : '';
-    const fileCount = threeAllFiles().length;
-    if (threeHint) threeHint.innerHTML = `<strong>${modeTxt}</strong> · วัสดุ: ${lookTxt} · โต้ตอบ: ${inter} · ไจโรสโคป: ${gyroTxt}${showGyroBtn ? ' <button class="btn-mini" type="button" data-action="request-gyro">เปิดใช้ไจโร</button>' : ''}${modelTxt ? `<br><strong>แบบ 3D:</strong> ${escapeHtml(modelTxt)}${fileCount ? ` · ไฟล์อัปโหลด ${fileCount} ไฟล์` : ''}` : ''}<br>Tilt = เอียงตามเมาส์บนคอม หรือแตะ/ลากในพรีวิว · Gyro = เอียงเครื่องตามมือถือ/แท็บเล็ต · Auto = เลือกตามอุปกรณ์ · ปิดอัตโนมัติเมื่อ Reduce motion · ล็อกช่อง 3D นี้เพื่อตรึงค่าไว้ไม่ให้ Randomize / Style Pack เปลี่ยน`;
-  }
-
-  updateThreePerfNote();
   syncThreeModelsUI();
   syncFieldLocks();
 
@@ -15023,6 +15024,12 @@ function refreshDynamic() {
   }
 }
 
+function markPreviewInstant(ms) {
+  const f = el.pvFrame; if (!f) return;
+  f.classList.add('is-instant');
+  window.clearTimeout(ui.instantTimer);
+  ui.instantTimer = window.setTimeout(() => { ui.instantTimer = 0; f.classList.remove('is-instant'); }, ms || 140);
+}
 /* ---------- Apply tokens to preview ---------- */
 /* Fit the hero headline to its container without clipping.
    Some display faces (wide uppercase / heavy styles) produce a longest word
@@ -15030,14 +15037,41 @@ function refreshDynamic() {
    ch-based max-width as a flex item and overflowed the frame. CSS now caps every
    max-width at 100%; this helper additionally scales the font-size down just
    enough for the widest word to fit (never grows), so words never break or clip. */
+function heroFitKey() {
+  const f = el.pvFrame, b = state.blocks, l = state.layout;
+  return [f.clientWidth, f.clientHeight, (document.fonts ? document.fonts.status : ''), JSON.stringify(state.type), b.hero, b.footer, l.style, l.maxWidth, l.cols, l.align, l.spaceUnit, l.density].join('|');
+}
+/* Measurement forces layout, so run it after the browser has painted the new state
+   (double rAF) and coalesce bursts — never synchronously inside an input handler. */
+function scheduleHeroFit() {
+  if (!el.pvFrame || ui.heroFitRaf) return;
+  ui.heroFitRaf = requestAnimationFrame(() => {
+    ui.heroFitRaf = requestAnimationFrame(() => { ui.heroFitRaf = 0; if (ui.previewReady) fitHeroHeadline(); });
+  });
+}
 function fitHeroHeadline(force) {
   const f = el.pvFrame; if (!f) return;
-  const key = [f.clientWidth, f.clientHeight, stateSignatureFrom(state), (document.fonts ? document.fonts.status : '')].join('|');
+  const key = heroFitKey();
   if (!force && ui.fitHeroKey === key) return;
   ui.fitHeroKey = key;
+  // Oversized footer wordmark ("Wickline") — shrink to fit its container so the
+  // 100% nowrap word never widens the scroller on narrow previews.
+  const fw = $q('.pv-footer-word', f);
+  if (fw && fw.offsetParent !== null && fw.parentElement) {
+    if (fw.style && fw.style.fontSize) fw.style.removeProperty('font-size');
+    const base = parseFloat(getComputedStyle(fw).fontSize) || 0;
+    const avail = fw.parentElement.clientWidth - 0.5;
+    const sw = fw.scrollWidth;
+    if (base && avail > 0 && sw > avail + 0.5) {
+      const next = Math.max(16, Math.floor(base * (avail / sw) * 0.98 * 2) / 2);
+      if (next < base) fw.style.fontSize = next + 'px';
+    }
+  }
   const h1 = $q('.pv-hero .pv-h1', f);
   if (h1 && h1.offsetParent !== null) {
-    h1.style.removeProperty('font-size');
+    // Only touch inline font-size when a previous fit set it — removing an absent
+    // property still dirties style/layout and forces a full reflow on every check.
+    if (h1.style && h1.style.fontSize) h1.style.removeProperty('font-size');
     const cs = getComputedStyle(h1);
     const base = parseFloat(cs.fontSize) || 0;
     const avail = h1.clientWidth - 0.5;
@@ -15069,58 +15103,49 @@ function fitHeroHeadline(force) {
       }
     }
   }
-  // Oversized footer wordmark ("Wickline") — shrink to fit its container so the
-  // 100% nowrap word never widens the scroller on narrow previews.
-  const fw = $q('.pv-footer-word', f);
-  if (fw && fw.offsetParent !== null && fw.parentElement) {
-    fw.style.removeProperty('font-size');
-    const base = parseFloat(getComputedStyle(fw).fontSize) || 0;
-    const avail = fw.parentElement.clientWidth - 0.5;
-    const sw = fw.scrollWidth;
-    if (base && avail > 0 && sw > avail + 0.5) {
-      const next = Math.max(16, Math.floor(base * (avail / sw) * 0.98 * 2) / 2);
-      if (next < base) fw.style.fontSize = next + 'px';
-    }
-  }
+
 }
 function applyPreview(pv) {
   if (!pv || !el.pvFrame) return;
-  const vars = pv.vars;
-  Object.keys(vars).forEach(k => el.pvFrame.style.setProperty(k, vars[k]));
-  const f = el.pvFrame;
-  f.dataset.layout = pv.layout.style;
-  f.dataset.align = pv.layout.align;
-  f.dataset.scrolly = state.motion.scrolly;
-  f.dataset.theme = state.color.mode;
-  f.dataset.snap = String(!!pv.layout.snap);
-  f.dataset.progress = String(!!pv.layout.progressOn);
-  f.dataset.smooth = String(state.layout.scroll === 'smooth');
-  f.dataset.reduced = String(!!state.motion.reduced);
-  const b = state.blocks;
-  f.dataset.nav = b.nav;
-  f.dataset.hero = b.hero;
-  f.dataset.proof = b.proof;
-  f.dataset.features = b.features;
-  f.dataset.testimonials = b.testimonials;
-  f.dataset.pricing = b.pricing;
-  f.dataset.checkout = checkoutMode();
-  f.dataset.faq = b.faq;
-  f.dataset.cta = b.cta;
-  f.dataset.footer = b.footer;
-  f.dataset.btnstyle = b.buttonStyle;
-  f.dataset.badge = b.badgeStyle;
-  f.dataset.pattern = b.pattern;
-  f.dataset.elements = b.showElements ? 'on' : 'off';
-  const t3 = state.three;
-  f.dataset.three = _threePlaceAttr(t3.place);
-  f.dataset.threeMode = t3.dim === '2d' ? '2d' : '3d';
-  f.dataset.threeLook = t3.look || 'hybrid';
-  f.dataset.threeInput = t3.input || 'tilt';
-  fitHeroHeadline();
-  el.app.dataset.reducedMotion = state.motion.reduced ? 'true' : 'false';
-  el.pvShell.dataset.viewport = 'auto';
+  const f = el.pvFrame, vars = pv.vars;
+  const last = ui.appliedVars || (ui.appliedVars = {});
+  let changed = false;
+  for (const k in vars) { if (last[k] !== vars[k]) { f.style.setProperty(k, vars[k]); last[k] = vars[k]; changed = true; } }
+  const setData = (key, val) => { const v = String(val); if (f.dataset[key] !== v) { f.dataset[key] = v; changed = true; } };
+  const b = state.blocks, t3 = state.three;
+  setData('layout', pv.layout.style);
+  setData('align', pv.layout.align);
+  setData('scrolly', state.motion.scrolly);
+  setData('theme', state.color.mode);
+  setData('snap', !!pv.layout.snap);
+  setData('progress', !!pv.layout.progressOn);
+  setData('smooth', state.layout.scroll === 'smooth');
+  setData('reduced', !!state.motion.reduced);
+  setData('nav', b.nav);
+  setData('hero', b.hero);
+  setData('proof', b.proof);
+  setData('features', b.features);
+  setData('testimonials', b.testimonials);
+  setData('pricing', b.pricing);
+  setData('checkout', checkoutMode());
+  setData('faq', b.faq);
+  setData('cta', b.cta);
+  setData('footer', b.footer);
+  setData('btnstyle', b.buttonStyle);
+  setData('badge', b.badgeStyle);
+  setData('pattern', b.pattern);
+  setData('elements', b.showElements ? 'on' : 'off');
+  setData('three', _threePlaceAttr(t3.place));
+  setData('threeMode', t3.dim === '2d' ? '2d' : '3d');
+  setData('threeLook', t3.look || 'hybrid');
+  setData('threeInput', t3.input || 'tilt');
+  if (!changed && ui.previewReady) { scheduleThreeSync(pv); schedulePreviewRefresh(); return; }
+  markPreviewInstant();
+  if (el.app.dataset.reducedMotion !== (state.motion.reduced ? 'true' : 'false')) el.app.dataset.reducedMotion = state.motion.reduced ? 'true' : 'false';
+  if (el.pvShell.dataset.viewport !== 'auto') el.pvShell.dataset.viewport = 'auto';
   if (el.pvColumns && el.pvColumns.childElementCount !== pv.layout.cols) el.pvColumns.innerHTML = '<i></i>'.repeat(pv.layout.cols);
-  if (ui.previewReady) syncThree(pv);
+  scheduleHeroFit();
+  if (ui.previewReady) scheduleThreeSync(pv);
   if (ui.tour && ui.tour.active && typeof tourRefreshStops === 'function') {
     tourRefreshStops();
     ui.tour.index = Math.max(0, Math.min(ui.tour.index, ui.tour.stops.length - 1));
@@ -15168,7 +15193,7 @@ function threeTiltTarget() {
 }
 function applyTiltCSS() {
   if (!el.pvFrame) return;
-  const t = threeTiltTarget();
+  const t = threeActiveSlots().length ? threeTiltTarget() : { x: 0, y: 0 };
   el.pvFrame.style.setProperty('--tilt-x', t.x.toFixed(3));
   el.pvFrame.style.setProperty('--tilt-y', t.y.toFixed(3));
 }
@@ -15209,6 +15234,7 @@ function requestGyro(fromGesture) {
 }
 function onThreeOrientation(ev) {
   if (ev.beta == null && ev.gamma == null) return;
+  if (!threeActiveSlots().length) return;
   const beta = Number(ev.beta) || 0, gamma = Number(ev.gamma) || 0;
   let gx = clamp(gamma / 32, -1.25, 1.25);
   let gy = clamp((beta - 42) / 32, -1.25, 1.25);
@@ -15243,7 +15269,7 @@ function initThreeInputs() {
   ui.threeInputsBound = true;
   const f = el.pvFrame;
   const setPointer = ev => {
-    if (effReduced()) return;
+    if (effReduced() || !threeActiveSlots().length) return;
     const inter = state.three.input || 'tilt';
     const wants = inter === 'tilt' || inter === 'auto' || inter === 'both' || (inter === 'gyro' && !ui.gyroSeen);
     if (!wants) return;
@@ -15254,6 +15280,7 @@ function initThreeInputs() {
   };
   f.addEventListener('pointermove', setPointer, { passive: true });
   f.addEventListener('pointerdown', ev => {
+    if (!threeActiveSlots().length) return;
     const inter = state.three.input || 'tilt';
     if ((inter === 'gyro' || inter === 'both') && !ui.gyroSeen) requestGyro(true);
     setPointer(ev);
@@ -15332,19 +15359,7 @@ function updateThreeColors(pv) {
     } catch (e) {}
   }
 }
-function updateThreePerfNote() {
-  const n = $id('threePerfNote'); if (!n) return;
-  const t = ui.three;
-  if (threeDimMode() === '2d') { n.innerHTML = '<strong>โหมด 2D:</strong> SVG + CSS ล้วน · ไม่สร้าง WebGL context'; return; }
-  if (!t || t === false) { n.textContent = window.THREE ? 'WebGL ยังไม่เริ่ม — เปิดตำแหน่ง 3D Live เพื่อสร้าง context' : 'Three.js ไม่พร้อม'; return; }
-  const active = (t.slots || []).map(s => t.views[s]).filter(Boolean);
-  if (!active.length) { n.innerHTML = '<strong>ยังไม่มีฉาก 3D ที่แสดง:</strong> เลือกตำแหน่งในส่วน A หรือเปิดส่วนนั้นใน Library ก่อน'; return; }
-  let tris = 0, pts = 0, lines = 0, parts = 0;
-  active.forEach(v => { const st = v.stats; if (st) { tris += st.tris; pts += st.points; lines += st.lines; parts += st.parts; } });
-  const f = x => Math.round(x).toLocaleString('en-US');
-  n.innerHTML = `<strong>ฉากจริง:</strong> ${active.length} view · ${f(tris)} สามเหลี่ยม · ${f(parts)} ชิ้น · ${f(pts)} จุด · ${f(lines)} เส้น · 1 WebGL context · แสง 4 ดวง · mirror ${THREE_CANVAS_W}×${THREE_CANVAS_H}`;
-}
-const THREE_CANVAS_W = 640, THREE_CANVAS_H = 480;
+const THREE_CANVAS_W = 480, THREE_CANVAS_H = 360;
 function _threeColor(THREE, rgb) { return new THREE.Color(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255); }
 function _threeDispose(root) {
   if (!root || !root.traverse) return;
@@ -15856,10 +15871,14 @@ function ensureThreeViews(slots) {
   const THREE = window.THREE;
   const wanted = {};
   (slots || []).forEach(slot => { wanted[slot] = threeViewKey(slot); });
+  // Keep hidden slots' built views cached (only dispose when that slot's model key changed)
+  // so toggling placement off/on or randomize does not rebuild procedural geometry.
   Object.keys(t.views).forEach(slot => {
     const v = t.views[slot];
-    if (!v || wanted[slot] === undefined || v.key !== wanted[slot]) {
-      if (v) { t.scene.remove(v.root); if (v.dispose) { try { v.dispose(); } catch (e) {} } }
+    if (!v) { delete t.views[slot]; return; }
+    if (wanted[slot] === undefined) { v.root.visible = false; return; }
+    if (v.key !== wanted[slot]) {
+      t.scene.remove(v.root); if (v.dispose) { try { v.dispose(); } catch (e) {} }
       delete t.views[slot];
     }
   });
@@ -15942,7 +15961,8 @@ function stopThreeLoop() {
   if (ui.three && ui.three !== false) ui.three.last = 0;
 }
 function paintThreeMirrors(forceAll) {
-  const t = ui.three; if (!t || t === false || !t.slots || !t.slots.length) return;
+  const t = ui.three; if (!t || t === false || !t.slots || !t.slots.length) return 0;
+  let painted = 0;
   const scroller = el.pvScroller || el.pvFrame;
   const sr = (scroller && scroller.getBoundingClientRect) ? scroller.getBoundingClientRect() : null;
   for (const slot of t.slots) {
@@ -15960,16 +15980,38 @@ function paintThreeMirrors(forceAll) {
     t.renderer.render(t.scene, t.camera);
     m.ctx.clearRect(0, 0, m.canvas.width, m.canvas.height);
     m.ctx.drawImage(t.canvas, 0, 0);
+    painted++;
   }
+  return painted;
 }
 function resizeThree() { paintThreeMirrors(true); }
+function threeSlotsInView() {
+  const t = ui.three;
+  if (!t || t === false || !t.slots || !t.slots.length || !el.pvScroller) return false;
+  const sr = el.pvScroller.getBoundingClientRect();
+  if (!sr.height) return false;
+  return t.slots.some(slot => {
+    const st = t.stages[slot]; if (!st) return false;
+    const r = st.getBoundingClientRect();
+    return r.bottom > sr.top - 80 && r.top < sr.bottom + 80;
+  });
+}
+function syncThreeLoop() {
+  const t = ui.three;
+  if (!t || t === false || !t.slots || !t.slots.length || effReduced() || ui.exportOpen || ui.historyOpen || threeDimMode() === '2d' || !threeSlotsInView()) { stopThreeLoop(); return; }
+  startThreeLoop();
+}
 function startThreeLoop() {
   const t = ui.three; if (!t || ui.threeRaf) return;
+  // Cap WebGL rendering to ~25fps (mobile 60/90/120Hz rAF) and stop when no
+  // active 3D slot is inside the preview viewport (handlePreviewScroll restarts).
   const tick = ts => {
     ui.threeRaf = 0;
     const s = ui.three; if (!s || !s.slots.length) return;
-    const dt = Math.min(0.05, s.last ? (ts - s.last) / 1000 : 0.016); s.last = ts;
-    if (effReduced()) { paintThreeMirrors(true); return; }
+    if (effReduced()) { paintThreeMirrors(false); return; }
+    if (s.nextPaint && ts < s.nextPaint) { ui.threeRaf = requestAnimationFrame(tick); return; }
+    const dt = Math.min(0.05, s.last ? (ts - s.last) / 1000 : 0.04); s.last = ts;
+    s.nextPaint = ts + 40;
     s.time = (s.time || 0) + dt;
     for (const slot of s.slots) { const v = s.views[slot]; if (v && v.update) v.update(dt, s.time); }
     const k = Math.min(1, dt * 3.2);
@@ -15977,14 +16019,27 @@ function startThreeLoop() {
     s.camera.position.x += (tgt.x * 0.5 - s.camera.position.x) * k;
     s.camera.position.y += (-tgt.y * 0.32 - s.camera.position.y) * k;
     s.camera.lookAt(0, 0, 0);
-    paintThreeMirrors(false);
+    const painted = paintThreeMirrors(false);
     applyTiltCSS();
-    ui.threeRaf = requestAnimationFrame(tick);
+    if (painted) ui.threeRaf = requestAnimationFrame(tick);
   };
-  ui.three.last = 0;
+  ui.three.last = 0; ui.three.nextPaint = 0;
   ui.threeRaf = requestAnimationFrame(tick);
 }
-function syncThree(pv) {
+function scheduleThreeSync(pv) {
+  if (!ui.previewReady || !el.pvFrame) return;
+  ui.threePendingPv = pv || ui.pv;
+  if (ui.threeQueued) return;
+  ui.threeQueued = true;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      ui.threeQueued = false;
+      const p = ui.threePendingPv || ui.pv; ui.threePendingPv = null;
+      if (ui.previewReady) syncThree(p);
+    });
+  });
+}
+function syncThree(pv, forceBuild) {
   if (!ui.previewReady || !el.pvFrame) return;
   const b = state.blocks, t3 = state.three;
   const dim = threeDimMode();
@@ -15997,7 +16052,6 @@ function syncThree(pv) {
     stopThreeLoop();
     if (ui.three && ui.three !== false) { ui.three.slots = []; ui.three.sig = ''; }
     updateThreeTags('2d', false);
-    updateThreePerfNote();
     applyTiltCSS();
     return;
   }
@@ -16005,44 +16059,74 @@ function syncThree(pv) {
     stopThreeLoop();
     if (ui.three && ui.three !== false) { ui.three.slots = []; ui.three.sig = ''; }
     updateThreeTags('3d', false);
-    updateThreePerfNote();
     applyTiltCSS();
     return;
   }
+  // Creating the WebGL renderer/procedural geometry costs 40–150ms on mobile.
+  // Keep already-built views cached; when a slot's model is new, build it one
+  // painted frame later (after the design already refreshed) instead of during
+  // the interaction/paint frame.
+  if (dim !== '2d' && !forceBuild && ui.three !== false) {
+    const needsBuild = ui.three === undefined || slots.some(s => !ui.three.views[s] || ui.three.views[s].key !== threeViewKey(s));
+    if (needsBuild) {
+      stopThreeLoop();
+      if (ui.three && ui.three !== false) { ui.three.slots = []; ui.three.sig = ''; }
+      updateThreeTags('3d', false);
+      if (!ui.threeBuildQueued) {
+        ui.threeBuildQueued = true;
+        const run = () => {
+          ui.threeBuildQueued = false; ui.threeBuildTimer = 0;
+          if (ui.previewReady) syncThree(ui.pv, true);
+        };
+        // While the FLIP morph is animating, wait for it to settle before the heavy
+        // WebGL build so it does not hitch mid-transition.
+        if (ui.morphAnims && ui.morphAnims.length) {
+          window.clearTimeout(ui.threeBuildTimer);
+          ui.threeBuildTimer = window.setTimeout(run, 620);
+        } else {
+          requestAnimationFrame(run);
+        }
+      }
+      return;
+    }
+  }
   const t = initThree();
-  if (!t) { stopThreeLoop(); updateThreeTags('3d', true); updateThreePerfNote(); return; }
+  if (!t) { stopThreeLoop(); updateThreeTags('3d', true);  return; }
   stopThreeLoop();
   const avail = slots.filter(s => t.stages[s] && t.mirrors[s]);
-  if (!avail.length) { t.slots = []; t.sig = ''; el.pvFrame.dataset.three = 'off'; updateThreeTags('3d', false); updateThreePerfNote(); return; }
+  if (!avail.length) { t.slots = []; t.sig = ''; el.pvFrame.dataset.three = 'off'; updateThreeTags('3d', false);  return; }
   ensureThreeViews(avail);
   t.slots = avail.filter(s => t.views[s]);
-  if (!t.slots.length) { updateThreeTags('3d', false); updateThreePerfNote(); return; }
+  if (!t.slots.length) { updateThreeTags('3d', false);  return; }
   t.sig = t.slots.join(' ') + '|' + t.slots.map(s => t.views[s].key).join(',');
   updateThreeTags('3d', false);
-  updateThreePerfNote();
   if (ui.exportOpen) { t.slots = []; return; }
-  updateThreeColors(pv);
-  applyThreeLook();
-  const sig = t.sig;
-  // Paint one frame synchronously so every selected slot is correct immediately
-  // (also when prefers-reduced-motion is on or rAF is throttled in the background).
-  paintThreeMirrors(true);
+  const pal = pv && pv.pal;
+  const renderSig = [t.sig, t3.look || 'hybrid', t3.input || 'tilt',
+    pal && pal.accent ? pal.accent.rgbInt.join('.') : '', pal && pal.accent2 ? pal.accent2.rgbInt.join('.') : '',
+    pal && pal.ink ? pal.ink.rgbInt.join('.') : ''].join('|');
+  if (t.renderSig !== renderSig || effReduced()) {
+    t.renderSig = renderSig;
+    updateThreeColors(pv);
+    applyThreeLook();
+    // Paint one frame immediately for the visible slots; offscreen slots wait.
+    paintThreeMirrors(false);
+  }
   if (effReduced()) return;
-  requestAnimationFrame(() => {
-    const cur = ui.three;
-    if (!cur || cur === false || !cur.slots.length || cur.sig !== sig || ui.exportOpen || threeDimMode() === '2d') return;
-    if (effReduced()) { cur.last = 0; paintThreeMirrors(true); }
-    else startThreeLoop();
-  });
+  syncThreeLoop();
 }
 function schedulePreviewRefresh() {
   if (!ui.previewReady) return;
   if (ui.decorQueued) return;
   ui.decorQueued = true;
+  // Wait for the browser to paint the new tokens once before measuring scroll/decor;
+  // reading layout in the first rAF forced an extra synchronous layout (60–200ms).
   requestAnimationFrame(() => {
-    ui.decorQueued = false;
-    if (!ui.previewReady) return;
-    handlePreviewScroll();
+    requestAnimationFrame(() => {
+      ui.decorQueued = false;
+      if (!ui.previewReady) return;
+      handlePreviewScroll();
+    });
   });
 }
 
@@ -16158,8 +16242,18 @@ function computeActiveStep() {
   });
   return best;
 }
+function scrollyNearViewport(pad) {
+  const sc = el.pvScroller, sec = el.pvMethod;
+  if (!sc || !sec) return false;
+  const sr = sc.getBoundingClientRect(), r = sec.getBoundingClientRect();
+  const extra = pad == null ? 180 : pad;
+  return r.bottom > sr.top - extra && r.top < sr.bottom + extra;
+}
 function refreshScrollyLayout(animate) {
   if (!ui.previewReady || !ui.springs) return;
+  // Skip measuring scrollytelling internals while the section is far offscreen /
+  // content-visibility-skipped — reading those rects forced a 40–200ms layout.
+  if (!scrollyNearViewport(260)) return;
   const idx = computeActiveStep();
   setActiveStep(idx, { instant: !animate || effReduced() });
   updateDecor();
@@ -16199,12 +16293,17 @@ function updateDecor() {
 }
 function handlePreviewScroll() {
   if (!ui.previewReady) return;
-  const max = Math.max(1, el.pvScroller.scrollHeight - el.pvScroller.clientHeight);
-  const prog = clamp(el.pvScroller.scrollTop / max, 0, 1);
-  el.pvFrame.style.setProperty('--pv-progress', prog.toFixed(4));
-  const idx = computeActiveStep();
-  if (idx !== ui.activeStep) setActiveStep(idx);
-  updateDecor();
+  const sc = el.pvScroller;
+  const max = Math.max(1, sc.scrollHeight - sc.clientHeight);
+  const prog = clamp(sc.scrollTop / max, 0, 1);
+  const pg = prog.toFixed(4);
+  if (ui.lastProgress !== pg) { ui.lastProgress = pg; el.pvFrame.style.setProperty('--pv-progress', pg); }
+  if (scrollyNearViewport(220)) {
+    const idx = computeActiveStep();
+    if (idx !== ui.activeStep) setActiveStep(idx);
+    updateDecor();
+  }
+  if (typeof syncThreeLoop === 'function') syncThreeLoop();
 }
 function queuePreviewScroll() {
   if (ui.scrollQueued) return;
@@ -16231,37 +16330,77 @@ function handlePvJump(trigger) {
   }
   const focusId = node.id === 'pv-lab' ? 'pvEmail' : trigger.dataset.pvFocus;
   const focusNode = focusId ? $id(focusId) : node;
+  const sc = el.pvScroller;
+  const holdCv = dest !== 'top' && !el.pvFrame.classList.contains('is-cv-full') && el.pvFrame.dataset.touring !== 'true';
+  if (holdCv) el.pvFrame.classList.add('is-cv-full');
   let y = 0;
   if (dest !== 'top') {
-    const scRect = el.pvScroller.getBoundingClientRect(), nr = node.getBoundingClientRect();
-    y = el.pvScroller.scrollTop + (nr.top - scRect.top) - (dest === 'lab' ? 78 : 76);
+    const scRect = sc.getBoundingClientRect(), nr = node.getBoundingClientRect();
+    y = sc.scrollTop + (nr.top - scRect.top) - (dest === 'lab' ? 78 : 76);
   }
-  y = clamp(y, 0, Math.max(0, el.pvScroller.scrollHeight - el.pvScroller.clientHeight));
+  y = clamp(y, 0, Math.max(0, sc.scrollHeight - sc.clientHeight));
   const smooth = state.layout.scroll === 'smooth' && !effReduced();
   window.clearTimeout(ui.jumpTimer);
   const focusNow = () => { if (focusNode && focusNode.focus) { try { focusNode.focus({ preventScroll: true }); } catch (e) { focusNode.focus(); } } };
   if (dest === 'top') focusNow();
-  el.pvScroller.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
-  if (smooth) {
-    ui.jumpTimer = window.setTimeout(() => { focusNow(); handlePreviewScroll(); }, 500);
-  } else {
+  sc.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+  if (!smooth) {
+    if (holdCv) cvReleaseAlign(node);
     focusNow();
     requestAnimationFrame(handlePreviewScroll);
+    return;
   }
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    window.clearTimeout(ui.jumpTimer);
+    if (holdCv) cvReleaseAlign(node);
+    focusNow(); handlePreviewScroll();
+  };
+  if (holdCv) { try { sc.addEventListener('scrollend', finish, { once: true }); } catch (e) {} }
+  ui.jumpTimer = window.setTimeout(finish, 900);
+}
+function cvReleaseAlign(node) {
+  const f = el.pvFrame; if (!f || !f.classList.contains('is-cv-full')) return;
+  const sc = el.pvScroller;
+  let before = null;
+  try { before = node && node.getBoundingClientRect ? node.getBoundingClientRect().top : null; } catch (e) {}
+  f.classList.remove('is-cv-full');
+  if (before == null || !sc) return;
+  try {
+    const after = node.getBoundingClientRect().top, delta = after - before;
+    if (Math.abs(delta) > 0.5) sc.scrollTop = clamp(sc.scrollTop + delta, 0, Math.max(0, sc.scrollHeight - sc.clientHeight));
+  } catch (e) {}
 }
 function goToStep(i, opts = {}) {
   i = clamp(Math.round(i), 0, ui.stepEls.length - 1);
   const step = ui.stepEls[i]; if (!step) return;
-  const vh = el.pvScroller.clientHeight, scRect = el.pvScroller.getBoundingClientRect(), r = step.getBoundingClientRect();
+  const sc = el.pvScroller;
+  const holdCv = !el.pvFrame.classList.contains('is-cv-full') && el.pvFrame.dataset.touring !== 'true';
+  if (holdCv) el.pvFrame.classList.add('is-cv-full');
+  const vh = sc.clientHeight, scRect = sc.getBoundingClientRect(), r = step.getBoundingClientRect();
   const stacked = stackedNow(), compact = compactNow();
   const line = stacked ? (compact ? 0.63 : 0.6) : 0.55;
-  let top = el.pvScroller.scrollTop + (r.top + r.height * 0.5) - (scRect.top + vh * line);
-  top = clamp(top, 0, Math.max(0, el.pvScroller.scrollHeight - el.pvScroller.clientHeight));
+  let top = sc.scrollTop + (r.top + r.height * 0.5) - (scRect.top + vh * line);
+  top = clamp(top, 0, Math.max(0, sc.scrollHeight - sc.clientHeight));
   const smooth = state.layout.scroll === 'smooth' && !effReduced();
   if (opts.focusStep) { step.tabIndex = -1; try { step.focus({ preventScroll: true }); } catch (e) { step.focus(); } }
-  el.pvScroller.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
-  if (smooth) window.setTimeout(handlePreviewScroll, 520);
-  else requestAnimationFrame(handlePreviewScroll);
+  sc.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+  if (!smooth) {
+    if (holdCv) cvReleaseAlign(step);
+    requestAnimationFrame(handlePreviewScroll);
+    return;
+  }
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    window.clearTimeout(ui.stepJumpTimer);
+    if (holdCv) cvReleaseAlign(step);
+    handlePreviewScroll();
+  };
+  try { sc.addEventListener('scrollend', finish, { once: true }); } catch (e) {}
+  window.clearTimeout(ui.stepJumpTimer);
+  ui.stepJumpTimer = window.setTimeout(finish, 900);
 }
 function clearPreviewError() {
   if (!el.pvEmailMsg) return;
@@ -17594,8 +17733,11 @@ function applyLongPressLock(hit) {
   }
   toggleFieldLock(paths);
 }
-function syncFieldLocks() {
+function syncFieldLocks(force) {
   if (!el.panel) return;
+  const lockSig = [state.active, stateSignatureFrom(state), state.motion.reduced ? 1 : 0, JSON.stringify(state.fieldLocks || {})].join('|');
+  if (!force && ui.lockUiKey === lockSig) return;
+  ui.lockUiKey = lockSig;
   $qa('.is-field-locked', el.panel).forEach(n => n.classList.remove('is-field-locked'));
   $qa('[data-field-locked]', el.panel).forEach(n => n.removeAttribute('data-field-locked'));
   $qa('.is-locked-choice', el.panel).forEach(n => n.classList.remove('is-locked-choice'));
@@ -17605,17 +17747,24 @@ function syncFieldLocks() {
     const on = paths.every(p => fieldLocked(p));
     const base = btn.dataset.lockLabel || paths.map(p => FIELD_LOCK_LABELS[p] || p).join(' + ');
     const disp = paths.map(p => fieldLockValueLabel(p)).filter(Boolean).join(' · ');
-    btn.setAttribute('aria-pressed', String(on));
-    btn.classList.toggle('is-on', on);
-    btn.innerHTML = icon(on ? 'lock' : 'unlock');
-    btn.title = (on ? 'ปลดล็อก ' : 'ล็อก ') + base + (disp ? ` (${disp})` : '') + ' — สุ่มครั้งถัดไปจะคงค่านี้';
-    btn.setAttribute('aria-label', (on ? 'ปลดล็อก ' : 'ล็อก ') + base + (disp ? ': ' + disp : ''));
+    const onStr = String(on);
+    if (btn.dataset.lockOn !== onStr) {
+      btn.dataset.lockOn = onStr;
+      btn.setAttribute('aria-pressed', onStr);
+      btn.classList.toggle('is-on', on);
+      btn.innerHTML = icon(on ? 'lock' : 'unlock');
+    }
+    const title = (on ? 'ปลดล็อก ' : 'ล็อก ') + base + (disp ? ` (${disp})` : '') + ' — สุ่มครั้งถัดไปจะคงค่านี้';
+    if (btn.title !== title) btn.title = title;
+    const aria = (on ? 'ปลดล็อก ' : 'ล็อก ') + base + (disp ? ': ' + disp : '');
+    if (btn.getAttribute('aria-label') !== aria) btn.setAttribute('aria-label', aria);
   });
   $qa('[data-lock-scope]', el.panel).forEach(scope => {
     const paths = String(scope.dataset.lockScope || '').split(' ').filter(p => FIELD_LOCK_PATHS.includes(p));
     const on = paths.length > 0 && paths.every(p => fieldLocked(p));
     scope.classList.toggle('is-field-locked', on);
-    if (on) scope.setAttribute('data-field-locked', paths.join(' ')); else scope.removeAttribute('data-field-locked');
+    if (on) { const ds = paths.join(' '); if (scope.dataset.fieldLocked !== ds) scope.setAttribute('data-field-locked', ds); }
+    else if (scope.hasAttribute('data-field-locked')) scope.removeAttribute('data-field-locked');
   });
   $qa('.seg-btn', el.panel).forEach(btn => {
     let on = false;
@@ -17715,7 +17864,7 @@ function runPaletteImport(value) {
   renderPaletteLibrary();
   renderPaletteInputPreview();
   kickSprings();
-  requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
+  requestAnimationFrame(() => { handlePreviewScroll(); });
   hapticTap('success');
   showToast(`ใช้พาเลตต์ ${res.count} สี · ${state.color.mode === 'dark' ? 'Dark' : 'Light'}${Object.keys(lockSnap).length ? ' · คงค่าที่ล็อกไว้' : ''}`, 2200);
   return true;
@@ -17741,7 +17890,7 @@ function pickImagePaletteRole(role, index) {
   kickSprings(); hapticTap('selection');
   const c = next.clusters[index];
   showToast(`${role === 'neutral' ? 'Neutral' : 'Accent'} ← ${c.hex} · hue ${role === 'neutral' ? next.neutralHue : next.accentHue}° · ${next.mode === 'dark' ? 'Dark' : 'Light'}`, 1900);
-  requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
+  requestAnimationFrame(() => { handlePreviewScroll(); });
   return true;
 }
 function reapplyImagePalette() {
@@ -17755,7 +17904,7 @@ function reapplyImagePalette() {
   renderPaletteLibrary(); renderPaletteInputPreview();
   kickSprings(); hapticTap('success');
   showToast(`ใช้ค่าจากภาพอีกครั้ง · ${data.result.mode === 'dark' ? 'Dark' : 'Light'} · N ${data.result.neutralHex} · A ${data.result.accentHex}`, 1900);
-  requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
+  requestAnimationFrame(() => { handlePreviewScroll(); });
   return true;
 }
 
@@ -17808,7 +17957,7 @@ async function handlePaletteImageBlob(blob, name) {
     renderImagePaletteResult();
     kickSprings();
     hapticTap('success');
-    requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); renderImagePaletteResult(); });
+    requestAnimationFrame(() => { handlePreviewScroll(); renderImagePaletteResult(); });
     showToast(`ถอดพาเลตต์จากภาพแล้ว · ${res.mode === 'dark' ? 'Dark' : 'Light'} · N ${res.neutralHex} · A ${res.accentHex}`, 2200);
     return true;
   } catch (err) {
@@ -17868,7 +18017,7 @@ async function handleThreeFileUpload(file, slot) {
     afterControlChange(true);
     refreshThreeModelsHost();
     kickSprings(); hapticTap('success');
-    requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
+    requestAnimationFrame(() => { handlePreviewScroll(); });
     showToast(`${THREE_SLOT_LABELS[slot]} ← ${asset.name.slice(0, 18)} · ${parsed.format.toUpperCase()}${persisted ? '' : ' · เซสชันนี้'}`, 2300);
   } catch (err) {
     showToast('อ่านไฟล์ 3D ไม่สำเร็จ — ลองไฟล์อื่น', 2600); hapticTap('warning');
@@ -17932,7 +18081,7 @@ function bindPanelEvents() {
       const id = colorHarmonyActive(state.color); if (!id) return;
       const res = applyColorHarmony(id, { toggle: true }); if (!res) return;
       afterControlChange(true); kickSprings(); hapticTap('selection');
-      requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
+      requestAnimationFrame(() => { handlePreviewScroll(); });
       const hInfo = COLOR_HARMONIES.find(x => x.id === id);
       showToast(`สลับทิศ ${hInfo.label} → ${signedDeg(res.offset > 180 ? res.offset - 360 : res.offset)}`, 1600);
       return;
@@ -17962,7 +18111,7 @@ function bindPanelEvents() {
       state.three.models[slot] = mid;
       afterControlChange(true);
       kickSprings(); hapticTap('selection');
-      requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
+      requestAnimationFrame(() => { handlePreviewScroll(); });
       return;
     }
     const uploadBtn = e.target.closest('[data-three-upload]');
@@ -17991,7 +18140,7 @@ function bindPanelEvents() {
       if (added && THREE_PLACES.includes(v) && !threeSlotVisible(v, state.blocks)) {
         showToast(`เปิดส่วน ${THREE_PLACE_LABELS[v]} ใน Library ก่อน ฉากจึงจะแสดง`, 2400);
       }
-      requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
+      requestAnimationFrame(() => { handlePreviewScroll(); });
       return;
     }
     const dimCard = e.target.closest('[data-three-dim]');
@@ -17999,12 +18148,10 @@ function bindPanelEvents() {
       const v = dimCard.dataset.threeDim;
       if ((v === '2d' || v === '3d') && state.three.dim !== v) {
         state.three.dim = v; afterControlChange(true); kickSprings(); hapticTap('selection');
-        requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
+        requestAnimationFrame(() => { handlePreviewScroll(); });
       }
       return;
     }
-    const gyroBtn = e.target.closest('[data-action="request-gyro"]');
-    if (gyroBtn) { requestGyro(true).then(ok => { if (ok) showToast('เปิดใช้ไจโรแล้ว · เอียงเครื่องเพื่อขยับฉาก', 2000); else if (ui.gyroPermission === 'denied') showToast('อุปกรณ์ไม่รองรับไจโร — ใช้ Tilt แทน', 2400); }); return; }
     const styleFam = e.target.closest('[data-style-family]');
     if (styleFam) {
       ui.styleFamily = styleFam.dataset.styleFamily;
@@ -18031,7 +18178,7 @@ function bindPanelEvents() {
       applyPreset(dim, id);
       afterControlChange(true);
       hapticTap('selection');
-      if (dim === 'motion') { kickSprings(); requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); }); }
+      if (dim === 'motion') { kickSprings(); requestAnimationFrame(() => { handlePreviewScroll(); }); }
       else { requestAnimationFrame(() => { refreshScrollyLayout(false); handlePreviewScroll(); }); }
       return;
     }
@@ -18043,7 +18190,7 @@ function bindPanelEvents() {
       afterControlChange(true);
       kickSprings();
       hapticTap('selection');
-      requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
+      requestAnimationFrame(() => { handlePreviewScroll(); });
       showToast(`จับคู่สี ${h.label} · accent ${state.color.accentHue}° · chroma ${state.color.accentChroma}${applied && applied.alt ? ' · สลับทิศ' : ''}`, 1800);
       return;
     }
@@ -18298,9 +18445,19 @@ function tourCancelMotion() {
 function tourStop(silent) {
   const t = ui.tour; if (!t.active) return;
   tourCancelMotion();
+  const stopNode = t.stops[t.index] && t.stops[t.index].node;
+  let before = null;
+  try { before = stopNode ? stopNode.getBoundingClientRect().top : null; } catch (e) {}
   t.active = false; t.playing = false; t.index = 0;
   if (el.tourHud) el.tourHud.hidden = true;
   if (el.pvFrame) el.pvFrame.dataset.touring = 'false';
+  // Keep the section the user was viewing in place when CV skips expand/collapse.
+  if (before != null && el.pvScroller) {
+    try {
+      const delta = stopNode.getBoundingClientRect().top - before;
+      if (Math.abs(delta) > 0.5) el.pvScroller.scrollTop = clamp(el.pvScroller.scrollTop + delta, 0, Math.max(0, el.pvScroller.scrollHeight - el.pvScroller.clientHeight));
+    } catch (e) {}
+  }
   if (el.tourBtn) { el.tourBtn.setAttribute('aria-pressed', 'false'); el.tourBtn.setAttribute('aria-label', 'เริ่มโหมดทัวร์ชมพรีวิว'); el.tourBtn.title = 'Tour — เลื่อนชมทีละส่วนแบบช้า ๆ อัตโนมัติ'; }
   if (!silent) { try { el.tourBtn.focus({ preventScroll: true }); } catch (e) {} announce('จบโหมดทัวร์'); }
 }
@@ -18364,11 +18521,12 @@ function tourStart() {
   const t = ui.tour; if (!el.pvScroller) return;
   closeAllPreviewPops();
   t.active = true; t.index = 0;
+  // Reveal content-visibility-skipped sections before measuring stops (CV stays off during tour).
+  el.pvFrame.dataset.touring = 'true';
   tourRefreshStops();
-  if (!t.stops.length) { t.active = false; showToast('ไม่มีส่วนให้ทัวร์', 1800); return; }
+  if (!t.stops.length) { t.active = false; el.pvFrame.dataset.touring = 'false'; showToast('ไม่มีส่วนให้ทัวร์', 1800); return; }
   t.playing = !effReduced();
   if (el.tourHud) el.tourHud.hidden = false;
-  el.pvFrame.dataset.touring = 'true';
   tourGo(0, false);
   hapticTap('selection');
   announce(t.playing ? 'เริ่มโหมดทัวร์ — เลื่อนชมทีละส่วนอัตโนมัติ' : 'เริ่มโหมดทัวร์ — ใช้ปุ่มถัดไปหรือปุ่มเล่นเพื่อชม');
@@ -18531,6 +18689,9 @@ function rollIndependentModules(prior, unlocked) {
   }
   return false;
 }
+/* Morph feedback enabled (set to false to apply the new design instantly with no
+   FLIP/palette tween; button spin / stage flash + haptics stay either way). */
+const RANDOM_MORPH_ENABLED = true;
 function randomize() {
   const unlocked = packWritableUnlockedPaths();
   if (!unlocked.length) {
@@ -18560,12 +18721,11 @@ function randomize() {
   const applyRandom = () => {
     afterControlChange(true);
     kickSprings();
-    updateDecor();
-    handlePreviewScroll();
-    requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); });
+    // applyPreview() already queued one coalesced rAF refresh for scroll/decor/3D;
+    // avoid forcing layout synchronously here (was ~70–210ms after a roll).
   };
-  if (!effReduced() && !ui.pay.open && !ui.exportOpen) playRandomMorph(applyRandom);
-  else applyRandom();
+  if (RANDOM_MORPH_ENABLED && !effReduced() && !ui.pay.open && !ui.exportOpen) playRandomMorph(applyRandom);
+  else { _morphCleanup(); applyRandom(); }
   hapticTap('medium');
   return true;
 }
@@ -18665,10 +18825,19 @@ function _morphColorRgb(raw) {
 function _morphTargets() {
   const f = el.pvFrame, sc = el.pvScroller; if (!f || !sc) return [];
   const sr = sc.getBoundingClientRect();
+  // Only inspect sections currently near the preview viewport. Reading geometry of
+  // targets inside content-visibility-skipped sections forced huge layouts (≈450ms).
+  const near = new Set();
+  f.querySelectorAll('.pv-nav, .pv-section, .pv-footer').forEach(sec => {
+    const r = sec.getBoundingClientRect();
+    if (r.bottom >= sr.top - 36 && r.top <= sr.bottom + 36) near.add(sec);
+  });
   const out = [], seen = new Set();
   f.querySelectorAll(MORPH_TARGET_SEL).forEach(n => {
     if (seen.has(n) || n.closest('.pv-pay, .pv-pay-toast')) return;
     seen.add(n);
+    const sec = n.closest('.pv-nav, .pv-section, .pv-footer');
+    if (sec && !near.has(sec)) return;
     if (n.offsetParent === null) return;
     const r = n.getBoundingClientRect();
     if (r.width < 10 || r.height < 10) return;
@@ -18863,7 +19032,7 @@ function restoreHistory(id) {
   kickSprings();
   saveState();
   hapticTap('success');
-  requestAnimationFrame(() => { updateDecor(); handlePreviewScroll(); renderHistoryList(); });
+  requestAnimationFrame(() => { handlePreviewScroll(); renderHistoryList(); });
   if (el.histBtn) { try { el.histBtn.focus({ preventScroll: true }); } catch (e) {} }
   showToast(`ย้อนกลับค่าสุ่ม #${String(idx + 1).padStart(2, '0')} แล้ว`, 1700);
   announce(`คืนค่าจากประวัติการสุ่มรายการที่ ${idx + 1} แล้ว`);
