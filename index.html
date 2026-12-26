@@ -569,14 +569,6 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 .img-reapply:hover { border-color: var(--u-accent); color: var(--u-accent); background: var(--u-panel-2); }
 .img-palette .ctl-hint { margin-top: 7px; }
 .palette-ex:focus-visible { outline-width: 2px; outline-offset: 1px; }
-.font-vault { display: flex; flex-direction: column; gap: 5px; }
-.font-row { display: flex; flex-direction: column; gap: 2px; padding: 8px 9px; border: 1px solid var(--u-line); border-radius: 9px; background: var(--u-panel); }
-.font-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
-.font-name { overflow: hidden; color: var(--u-text); font-family: "Bricolage Grotesque", "Noto Sans Thai", sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
-.font-src { flex: none; color: var(--u-accent); font-family: var(--u-mono); font-size: 0.52rem; font-weight: 500; letter-spacing: 0.03em; line-height: 1.3; white-space: nowrap; }
-.font-role { color: var(--u-muted); font-size: 0.66rem; line-height: 1.45; }
-.font-axes { color: var(--u-faint); font-family: var(--u-mono); font-size: 0.55rem; line-height: 1.5; overflow-wrap: anywhere; }
-
 /* ---------- Knowledge Library (Style Atlas, palettes, colour principles, component atlas) ---------- */
 .kb-tools { margin: 10px 0 0; }
 .kb-search { width: 100%; min-height: 38px; padding: 0 11px; border: 1px solid var(--u-line-strong); border-radius: 9px; background: var(--u-bg); color: var(--u-text); font-family: var(--u-font); font-size: 0.74rem; line-height: 1.2; }
@@ -589,38 +581,8 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 .kb-chip[aria-pressed="true"] { border-color: var(--u-accent); background: var(--u-accent); color: var(--u-accent-ink); font-weight: 600; }
 .kb-chip[aria-pressed="true"] i { color: var(--u-accent-ink); opacity: 0.7; }
 .kb-chip:focus-visible { outline-width: 2px; outline-offset: 1px; }
-.kb-list { display: flex; flex-direction: column; gap: 6px; margin-top: 9px; }
-.kb-item { overflow: hidden; border: 1px solid var(--u-line); border-radius: 10px; background: var(--u-panel); }
-.kb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 8px 10px; border: 0; background: transparent; color: var(--u-text); font-family: var(--u-font); text-align: left; cursor: pointer; }
-.kb-head:hover { background: var(--u-panel-2); }
-.kb-head:focus-visible { outline-width: 2px; outline-offset: -2px; }
-.kb-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.kb-name { color: var(--u-text); font-size: 0.74rem; font-weight: 600; line-height: 1.35; }
-.kb-name em { color: var(--u-muted); font-style: normal; font-weight: 400; font-size: 0.66rem; }
-.kb-sub { color: var(--u-muted); font-family: var(--u-mono); font-size: 0.54rem; line-height: 1.45; letter-spacing: 0.015em; }
-.kb-tail { flex: none; display: inline-flex; align-items: center; gap: 6px; }
-.kb-live { padding: 2px 6px; border: 1px solid rgba(142, 217, 192, 0.4); border-radius: 999px; background: rgba(142, 217, 192, 0.09); color: var(--u-ok); font-family: var(--u-mono); font-size: 0.5rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.3; text-transform: uppercase; white-space: nowrap; }
-.kb-caret { width: 7px; height: 7px; margin-top: -3px; border-right: 1.6px solid var(--u-muted); border-bottom: 1.6px solid var(--u-muted); transform: rotate(45deg); transition: transform 0.18s var(--u-ease), margin 0.18s; }
-.kb-head[aria-expanded="true"] .kb-caret { margin-top: 3px; transform: rotate(225deg); }
-.kb-body { padding: 0 10px 10px; border-top: 1px solid var(--u-line); }
-.kb-body[hidden] { display: none; }
-.kb-look { margin: 9px 0 0; color: var(--u-text); font-size: 0.7rem; line-height: 1.55; }
-.kb-kw { margin: 6px 0 0; color: var(--u-muted); font-family: var(--u-mono); font-size: 0.58rem; line-height: 1.55; overflow-wrap: anywhere; }
-.kb-kw b, .kb-warn b { margin-right: 5px; color: var(--u-accent); font-family: var(--u-mono); font-size: 0.52rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-.kb-warn { margin: 7px 0 0; padding: 6px 8px; border-left: 2px solid var(--u-danger); border-radius: 0 7px 7px 0; background: rgba(255, 154, 136, 0.07); color: var(--u-muted); font-size: 0.66rem; line-height: 1.5; }
-.kb-src { margin: 6px 0 0; color: var(--u-faint); font-family: var(--u-mono); font-size: 0.52rem; line-height: 1.5; overflow-wrap: anywhere; }
-.kb-steps { margin: 7px 0 0; padding: 0 0 0 16px; color: var(--u-muted); font-size: 0.68rem; line-height: 1.55; }
-.kb-steps li + li { margin-top: 3px; }
-.kb-apply { margin-top: 8px; }
 .kb-more { display: flex; width: 100%; margin-top: 2px; }
 .kb-empty { margin: 8px 0 0; padding: 10px; border: 1px dashed var(--u-line); border-radius: 9px; color: var(--u-muted); font-size: 0.68rem; text-align: center; }
-.kb-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
-.kb-tag { display: inline-flex; max-width: 100%; padding: 3px 7px; border: 1px solid var(--u-line); border-radius: 6px; background: var(--u-bg); color: var(--u-muted); font-family: var(--u-mono); font-size: 0.55rem; line-height: 1.35; }
-.kb-axis + .kb-axis, .kb-combo + .kb-combo { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--u-line); }
-.kb-axis-head, .kb-combo-head { margin: 0; color: var(--u-text); font-size: 0.68rem; line-height: 1.45; }
-.kb-combo-head b { font-weight: 600; }
-.kb-axis-head span { float: right; color: var(--u-faint); font-family: var(--u-mono); font-size: 0.55rem; }
-.kb-combo .kb-look { margin-top: 2px; }
 .kb-pal-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 9px; }
 .kb-pal { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 8px; border: 1px solid var(--u-line); border-radius: 10px; background: var(--u-panel); color: var(--u-text); text-align: left; cursor: pointer; transition: border-color 0.16s, background-color 0.16s, transform 0.16s; }
 .kb-pal:hover { border-color: var(--u-line-strong); background: var(--u-panel-2); }
@@ -637,8 +599,6 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 .kb-pal-cat i { color: var(--u-faint); font-style: normal; font-weight: 500; letter-spacing: 0.01em; text-transform: none; overflow-wrap: anywhere; }
 
 /* ---------- Style Packs (07 · Styles) ---------- */
-.style-intro { margin: 0 0 10px; color: var(--u-muted); font-size: 0.72rem; line-height: 1.55; }
-.style-intro strong { color: var(--u-text); font-weight: 600; }
 .style-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .style-card { min-height: 106px; gap: 2px; padding: 9px 10px 10px; }
 .style-swatches { display: flex; gap: 3px; width: 100%; margin-bottom: 5px; }
@@ -646,35 +606,6 @@ body.is-resizing-panel .panel-resize { cursor: row-resize; }
 .style-family { display: block; margin-top: 3px; padding-right: 12px; color: var(--u-muted); font-family: var(--u-mono); font-size: 0.52rem; font-weight: 500; letter-spacing: 0.045em; line-height: 1.35; text-transform: uppercase; }
 .style-card.is-active .style-family { color: var(--u-accent); }
 .style-more { grid-column: 1 / -1; }
-.style-sheet { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid var(--u-line); border-radius: 12px; background: var(--u-panel); }
-.style-sheet-top { display: flex; flex-direction: column; gap: 4px; }
-.style-kicker { margin: 0; color: var(--u-accent); font-family: var(--u-mono); font-size: 0.57rem; font-weight: 600; letter-spacing: 0.07em; line-height: 1.4; text-transform: uppercase; }
-.style-name { margin: 0; color: var(--u-text); font-family: "Bricolage Grotesque", "Noto Sans Thai", sans-serif; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; }
-.style-name span { color: var(--u-muted); font-family: "Noto Sans Thai", "Bricolage Grotesque", sans-serif; font-size: 0.76rem; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
-.style-art { margin: 3px 0 0; color: var(--u-text); font-size: 0.74rem; line-height: 1.55; }
-.style-src { margin: 2px 0 0; color: var(--u-muted); font-family: var(--u-mono); font-size: 0.54rem; line-height: 1.5; overflow-wrap: anywhere; }
-.style-custom-note { margin: 0; padding: 7px 9px; border: 1px solid rgba(245, 196, 81, 0.38); border-radius: 8px; background: rgba(245, 196, 81, 0.08); color: var(--u-accent); font-size: 0.67rem; line-height: 1.5; }
-.style-block h5 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--u-text); font-size: 0.72rem; font-weight: 600; line-height: 1.3; }
-.style-block h5::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--u-accent); }
-.style-principles { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; }
-.style-principles li { position: relative; padding-left: 14px; color: var(--u-muted); font-size: 0.71rem; line-height: 1.55; }
-.style-principles li::before { content: "›"; position: absolute; left: 2px; top: 0; color: var(--u-accent); font-weight: 700; }
-.style-avoid { margin: 0; padding: 7px 9px; border-left: 2px solid var(--u-danger); border-radius: 0 8px 8px 0; background: rgba(255, 154, 136, 0.07); color: var(--u-muted); font-size: 0.69rem; line-height: 1.55; }
-.style-prompt { display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; border: 1px dashed var(--u-line-strong); border-radius: 9px; background: var(--u-bg); }
-.style-prompt code { flex: 1; min-width: 0; color: var(--u-text); font-family: var(--u-mono); font-size: 0.63rem; line-height: 1.55; overflow-wrap: anywhere; }
-.mini-copy { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 8px; border: 1px solid var(--u-line); border-radius: 7px; background: var(--u-panel); color: var(--u-text); font-family: var(--u-font); font-size: 0.64rem; font-weight: 500; white-space: nowrap; transition: border-color 0.16s, color 0.16s, background-color 0.16s; }
-.mini-copy:hover { border-color: var(--u-accent); color: var(--u-accent); }
-.mini-copy .ico { width: 12px; height: 12px; }
-.style-tokenline { margin: 0; color: var(--u-muted); font-family: var(--u-mono); font-size: 0.57rem; line-height: 1.6; overflow-wrap: anywhere; }
-.style-tokenline b { color: var(--u-text); font-weight: 500; }
-.style-empty { padding: 12px; border: 1px dashed var(--u-line-strong); border-radius: 12px; color: var(--u-muted); font-size: 0.72rem; line-height: 1.6; }
-.style-empty strong { color: var(--u-text); font-weight: 600; }
-
-/* Component readout */
-.coverage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.coverage-item { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid var(--u-line); border-radius: 8px; background: var(--u-panel); color: var(--u-muted); font-size: 0.68rem; line-height: 1.3; white-space: nowrap; }
-.coverage-item .ico { width: 12px; height: 12px; color: var(--u-accent); stroke-width: 2.5; }
-
 /* Motion readouts */
 .spring-card { margin-top: 12px; padding: 11px 12px 10px; border: 1px solid var(--u-line); border-radius: 12px; background: var(--u-panel); }
 .motion-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
@@ -4616,7 +4547,7 @@ const DIM_META = {
   motion:  { no: '04', rail: 'Motion',  title: 'Physics & Scroll',th: 'สปริงจริง กราฟตอบสนอง และ Scrollytelling', short: 'แอนิเมชัน' },
   layout:  { no: '05', rail: 'Layout',  title: 'Layout & Scroll', th: 'Spacing System · กริด · ประสบการณ์การเลื่อน', short: 'เลย์เอาต์' },
   library: { no: '06', rail: 'Library', title: 'Section Library', th: 'บล็อกของหน้าเว็บ · อิลิเมนต์ · Motif · Three.js 3D', short: 'คลังบล็อก', icon: 'layers' },
-  style:   { no: '07', rail: 'Styles',  title: 'Style Packs',    th: 'ชุด Art Direction จาก Life-OS Knowledge · โทนสี · ตัวอักษร · หลักการออกแบบ', short: 'สไตล์', icon: 'style' },
+  style:   { no: '07', rail: 'Styles',  title: 'Style Packs',    th: 'ชุด Art Direction จาก Life-OS Knowledge · โทนสี · ตัวอักษร', short: 'สไตล์', icon: 'style' },
   three:   { no: '08', rail: '3D',      title: '3D & Render',    th: 'Three.js 3D / 2D Vector · วัสดุ · Gyro & Tilt parallax · ล็อกได้ทีละอิลิเมนต์', short: '3D', icon: 'cube' }
 };
 
@@ -13529,7 +13460,7 @@ let state = loadState();
 let el = {};
 const ui = {
   pv: null, previewReady: false, springs: null, cards: [], stepEls: [], dots: [], randMode: 'modules', randModeOpen: false, randModeReturnFocus: null,
-  atlasFamily: 'all', guideCat: 'all', compGroup: 'all', paletteCat: 'all', atlasShowAll: false, compShowAll: false, imagePalette: null, imageBusy: false,
+  paletteCat: 'all', imagePalette: null, imageBusy: false,
   styleQuery: '', styleFamily: 'all', styleShowAll: false,
   pay: { open: false, stage: 'form', plan: 'practitioner', billing: 'one-time', receipt: null }, payTimer: 0, payToastTimer: 0, payToken: 0, payReturnFocus: null, checkoutBound: false, threeEphemeralFiles: new Map(), threeParseCache: new Map(), threeFileBusy: false, threeUploadSlot: 'hero', morphSeq: 0, morphTimer: 0, morphRaf: 0, morphAnims: [], longPressFired: false, auto: { on: false, interval: 2, timer: 0 }, history: [], historyOpen: false, historyLastFocus: null, morphOrigins: [], panelH: 0, panelDrag: null,
   activeStep: 0, springRaf: 0, springLast: 0, scrollQueued: false, decorQueued: false,
@@ -14057,7 +13988,7 @@ function panelHead() {
     </div>
     <h2 class="panel-title" id="panelTitle">${m.title}</h2>
     <p class="panel-sub">${m.th}</p>
-    <p class="panel-holdhint">ล็อกได้ทีละอิลิเมนต์/ตัวเลือก: แตะไอคอนกุญแจข้างตัวเลือกนั้น หรือกดค้าง 0.8 วิที่ตัวเลือก (Alt+Enter) — สุ่ม/Style Pack จะข้ามเฉพาะค่าที่ล็อก · กดค้างที่ปุ่มสุ่มเพื่อเลือกโหมด</p>
+    <p class="panel-holdhint">ล็อกทีละอิลิเมนต์: แตะกุญแจหรือกดค้าง 0.8 วิ · กดค้างที่ปุ่มสุ่มเพื่อเลือกโหมด</p>
     <p class="panel-locknote" id="panelLockNote" hidden></p>
   </header>`;
 }
@@ -14094,13 +14025,6 @@ function typePanelBody() {
     <p class="axis-empty" id="axisEmpty" hidden></p>
     ${rangeHTML('type.tracking', 'ระยะตัวอักษรหัวเรื่อง (Tracking)', { min: -0.05, max: 0.02, step: 0.001, fmt: 'em', hint: p.trackingHint })}
     ${switchHTML('sw-upper', 'type.uppercase', 'ตัวพิมพ์ใหญ่หัวเรื่อง', 'text-transform: uppercase · ข้อความเดิมสำหรับ screen reader', s.uppercase)}
-  </section>
-  <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">D</span>Font Vault</h3><span class="sec-note">${FONT_VAULT.length} ครอบครัว · ฝังในไฟล์</span></div>
-    <div class="font-vault">
-      ${FONT_VAULT.map(f => `<div class="font-row"><div class="font-row-head"><span class="font-name">${f.family}</span><span class="font-src">${f.source}</span></div><span class="font-role">${f.role} · ${f.th}</span><span class="font-axes">${f.axes}</span></div>`).join('')}
-    </div>
-    <p class="audit-note">เพิ่มฟอนต์ใหม่: วาง <code>.woff2</code> ใน <code>fonts/woff/</code> → เพิ่มใน <code>fonts/meta.json</code> → รัน <code>python3 scripts/build_fonts.py</code> → เพิ่มคู่ใน <code>TYPE_PRESETS</code> / <code>FONT_VAULT</code> → <code>python3 build.py</code> (คู่มือใน <code>EXTENDING.md</code>)</p>
   </section>`;
 }
 
@@ -14159,7 +14083,6 @@ function colorPanelBody() {
     <div class="seg seg--wrap" role="radiogroup" aria-label="รูปแบบการจับคู่สีจากเฉดสีกลาง">
       ${COLOR_HARMONIES.map(h => `<button class="seg-btn" type="button" role="radio" aria-checked="false" tabindex="-1" data-harmony="${h.id}" title="${h.title}">${h.label}</button>`).join('')}
     </div>
-    <p class="ctl-hint">Mono = เฉดเดียวกับ Neutral · Analogous = ±32° · Complement = 180° · Split = 150°/210° · Triad = 120°/240° · Tetrad = 0°/60°/180°/300° · Square = 0°/90°/180°/270° — แตะแล้วระบบตั้ง Accent hue = Neutral + มุมของแบบนั้นพร้อม chroma ประจำแบบ (ยังปรับเองต่อได้)</p>
     <div id="harmonySwatches" class="harmony-wrap"></div>
   </section>
   <section class="p-sec">
@@ -14169,7 +14092,7 @@ function colorPanelBody() {
       <input type="file" id="paletteImageInput" accept="image/*" hidden>
       <button class="img-drop" id="imgDrop" type="button" aria-describedby="imgDropHint">
         <span class="img-drop-ico" aria-hidden="true">${icon('image')}</span>
-        <span class="img-drop-copy"><strong>ลากภาพมาวาง · คลิกเลือกรูป · หรือกด Ctrl+V</strong><span id="imgDropHint">ระบบถอดสีเด่นของภาพเป็นกลุ่ม OKLab แล้วเลือก Neutral (โทนพื้นที่ใช้มากสุด/low-chroma สุด) กับ Accent (สีสดสุด) ให้อัตโนมัติ — หลังจากนั้นแตะ N / A บนสีใดก็ได้เพื่อสลับบทบาทได้เอง</span></span>
+        <span class="img-drop-copy"><strong>ลากภาพมาวาง · คลิกเลือกรูป · หรือกด Ctrl+V</strong><span id="imgDropHint">แตะ N / A บนสีใดก็ได้เพื่อสลับ Neutral / Accent · ภาพถูกย่อ ≤144px ในเครื่อง ไม่มีการอัปโหลด</span></span>
       </button>
       <div class="img-result" id="imgResult" hidden>
         <div class="img-result-head">
@@ -14193,7 +14116,7 @@ function colorPanelBody() {
         <button class="btn-mini" type="button" data-action="import-palette">ใช้พาเลตต์</button>
       </div>
       <div id="paletteInputPreview" class="pal-preview" aria-live="polite"></div>
-      <p class="ctl-hint" id="paletteImportHint">วาง HEX 2–8 สี คั่นด้วยช่องว่าง/คอมมา/ขึ้นบรรทัด (#RGB, #RGBA, #RRGGBB, #RRGGBBAA หรือไม่มี # ก็ได้) — สีแรกกำหนด Light/Dark, สีอมสีน้อยสุดเป็น Neutral, สีสดสุดเป็น Accent แล้วระบบ fit WCAG ตามเป้าหมายให้อัตโนมัติ · กด Enter หรือปุ่มใช้พาเลตต์ · ตัวอย่างด้านล่างกดใส่ได้เลย</p>
+      <p class="ctl-hint" id="paletteImportHint">วาง HEX 2–8 สี (#RGB, #RRGGBB, #RRGGBBAA หรือไม่มี # ก็ได้) · สีแรก = พื้นหลัง · Enter หรือปุ่มใช้พาเลตต์</p>
       <div class="palette-examples" aria-label="ตัวอย่างพาเลตต์">
         <button class="palette-ex" type="button" data-palette-example="#F3F1EB, #FF3217, #080808">Warm paper + Signal red</button>
         <button class="palette-ex" type="button" data-palette-example="#080808, #EFFF00, #F3F1EB">Obsidian + Acid yellow</button>
@@ -14219,18 +14142,6 @@ function colorPanelBody() {
     </div>
     <p class="ctl-hint" id="paletteCount"></p>
     <div class="kb-pal-grid" id="paletteList" role="group" aria-label="คลังพาเลตต์"></div>
-    <p class="audit-note">แหล่งที่มา: Life-OS Frontend-Terminology §7 (hex anchors) · Pantone Color of the Year 2016–2026 · Pantone 2026 Colour Palettes · Pantone Fall/Winter 2026–27 · ชุด studio ของ Selector — ใช้สีแรกของแต่ละพาเลตต์เป็นพื้นหลัง (Light/Dark) แล้วระบบเลือก Neutral/Accent และ fit WCAG ให้อัตโนมัติ</p>
-  </section>
-  <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">I</span>หลักการเลือกสี (Color Principles)</h3><span class="sec-note">${COLOR_GUIDES.length} หลักการ</span></div>
-    <div class="kb-tools"><input class="kb-search" id="guideSearch" type="text" placeholder="ค้นหา เช่น 60-30-10, APCA, OKLCH, colorblind…" autocomplete="off" spellcheck="false" aria-label="ค้นหาหลักการเลือกสี"></div>
-    <div class="kb-chips" role="group" aria-label="หมวดหลักการเลือกสี">
-      <button class="kb-chip" type="button" data-guide-cat="all" aria-pressed="${(ui.guideCat || 'all') === 'all'}">ทั้งหมด</button>
-      ${COLOR_GUIDE_CATS.map(c => `<button class="kb-chip" type="button" data-guide-cat="${c.id}" aria-pressed="${c.id === (ui.guideCat || 'all')}">${escapeHtml(c.label)}</button>`).join('')}
-    </div>
-    <p class="ctl-hint" id="guideCount"></p>
-    <div id="guideList" class="kb-list"></div>
-    <p class="audit-note">แหล่งที่มา: NN/g · Chrome Modern Web Guidance · WCAG 2.2 · APCA · accessibility.build (OKLCH 2026) · InspireCA 2026 · UIThings · Pantone · Life-OS §7/§12/§13/§16</p>
   </section>`;
 }
 
@@ -14260,13 +14171,6 @@ function compPanelBody() {
     ${segHTML('comp.depth', s.depth, [{ value: 'flat', label: 'Flat' }, { value: 'soft', label: 'Soft' }, { value: 'offset', label: 'Offset' }], { labelledby: 'compDepthLabel' })}
     ${switchHTML('sw-pill', 'comp.pill', 'ปุ่มทรงแคปซูล (Pill controls)', 'ใช้ radius 999px กับปุ่ม แบดจ์ และช่องกรอก', s.pill)}
     <p class="mini-note" id="compSummary"></p>
-  </section>
-  <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">C</span>State coverage</h3><span class="sec-note">8/8 พร้อมใช้</span></div>
-    <div class="coverage">
-      ${['Default', 'Hover', 'Focus-visible', 'Pressed', 'Disabled', 'Loading', 'Invalid', 'Success'].map(x => `<span class="coverage-item">${icon('check')}${x}</span>`).join('')}
-    </div>
-    <p class="audit-note">ทุกสถานะใช้โทเคนชุดเดียวกัน — ดู State matrix แบบสดในพรีวิว และกด Tab ผ่านทุก control ได้ครบโดยไม่ต้องใช้เมาส์</p>
   </section>`;
 }
 
@@ -14324,7 +14228,6 @@ function motionPanelBody() {
       }).join('')}
     </div>
     ${switchHTML('sw-reduced', 'motion.reduced', 'ลดการเคลื่อนไหว (Reduced motion)', 'ปิดสปริงและแอนิเมชันในพรีวิว — export มี @media prefers-reduced-motion ให้เสมอ', s.reduced)}
-    <p class="audit-note">ค่าสปริงชุดเดียวกันถูกใช้ทั้งกับปุ่ม/สวิตช์ในพรีวิว, การ์ด Scrollytelling และ easing <code>linear()</code> ในโค้ดที่ Export</p>
   </section>`;
 }
 
@@ -14417,7 +14320,6 @@ function libraryPanelBody() {
         ${segHTML('blocks.' + sec.key, s[sec.key], sec.options.map(o => ({ value: o[0], label: o[1] })), { label: sec.label })}
       </div>`).join('')}
     </div>
-    <p class="audit-note">ฉาก <strong>Three.js 3D / 2D Vector</strong> · วัสดุ · Gyro/Tilt และล็อกทีละอิลิเมนต์ของมัน ย้ายไปเป็นช่อง <strong>08 · 3D</strong> แยกต่างหากแล้ว — Library (06) เหลือหน้าที่คุมเฉพาะโครงหน้าและอิลิเมนต์</p>
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">C</span>Element style</h3><span class="sec-note">3 มิติของอิลิเมนต์</span></div>
@@ -14432,19 +14334,6 @@ function libraryPanelBody() {
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">D</span>สรุปหน้าเว็บ</h3><span class="sec-note" id="libRecipe">Editorial Landing</span></div>
     <p class="mini-note" id="libSummary"></p>
-    <p class="audit-note">ทุกบล็อกใช้โทเคนชุดเดียวกันจาก 5 มิติแรก — เปลี่ยน Typography, Color, Components, Motion หรือ Layout แล้วหน้าเว็บทั้งหน้าจะขยับตาม และถูกส่งออกเป็นโค้ดในแท็บ Export</p>
-  </section>
-  <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">E</span>Component Atlas</h3><span class="sec-note">${COMPONENT_ATLAS.length} elements · live ${COMPONENT_ATLAS.filter(c => c.live).length}</span></div>
-    <p class="audit-note">รายการ element ที่ design system สมัยใหม่มีครบ — ทั้ง <strong>99/99 live 100%</strong> มีให้ดู/ใช้งานจริงในพรีวิวแล้ว (04 / Elements: การ์ด Component Atlas แบบโต้ตอบครบทุกตัว) โดยไม่ใช้ widget สำเร็จรูปจาก OS</p>
-    <div class="kb-tools"><input class="kb-search" id="compSearch" type="text" placeholder="ค้นหา เช่น table, command palette, tooltip, AI prompt…" autocomplete="off" spellcheck="false" aria-label="ค้นหา component"></div>
-    <div class="kb-chips" role="group" aria-label="หมวด component">
-      <button class="kb-chip" type="button" data-comp-group="all" aria-pressed="${(ui.compGroup || 'all') === 'all'}">ทั้งหมด</button>
-      ${COMPONENT_GROUPS.map(g => `<button class="kb-chip" type="button" data-comp-group="${g.id}" aria-pressed="${g.id === (ui.compGroup || 'all')}">${escapeHtml(g.label)}</button>`).join('')}
-    </div>
-    <p class="ctl-hint" id="compCount"></p>
-    <div id="compAtlasList" class="kb-list"></div>
-    <p class="audit-note">แหล่งที่มา: OpenDesigner component catalog (65+ canonical components) · Material Design 3 · Apple HIG · Carbon · Primer · shadcn/ui · WAI-ARIA APG · UI Trends 2026</p>
   </section>`;
 }
 
@@ -14502,75 +14391,18 @@ function renderStylePackGrid() {
 }
 function stylePanelBody() {
   const livePacks = STYLE_PACKS.length;
-  const curated = STYLE_PACKS.filter(p => !/Atlas live pack/.test(p.source || '')).length;
-  const famChips = [{ id: 'all', label: 'ทั้งหมด' }].concat(STYLE_ATLAS_FAMILIES);
-  const famCount = id => id === 'all' ? STYLE_ATLAS.length : STYLE_ATLAS.filter(a => a.family === id).length;
   return `
   <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">A</span>ชุดสไตล์สด (Art Direction)</h3><span class="sec-note">${livePacks} ชุดใช้ได้ · ครอบคลุม ${STYLE_ATLAS.length}/${STYLE_ATLAS.length} สไตล์</span></div>
-    <p class="style-intro">${curated} ชุดคัดสรร + ${livePacks - curated} <strong>Atlas live packs</strong> ที่ประกอบจากความรู้ใน Style Atlas (Frontend Workbook §4–§16, Design &amp; Creative, งานวิจัย 2026) — ทุกสไตล์ใน Atlas กดใช้ได้ทันที เลือกการ์ดเพื่อลงค่ากับทุกอิลิเมนต์ที่ไม่ได้ล็อก (ค่าที่ล็อกไว้จะคงเดิม) แล้วปรับต่อได้อิสระ</p>
+    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">A</span>ชุดสไตล์สด</h3><span class="sec-note">${livePacks} ชุดใช้ได้ · ครอบคลุม ${STYLE_ATLAS.length}/${STYLE_ATLAS.length} สไตล์</span></div>
     <div class="kb-tools"><input class="kb-search" id="styleSearch" type="text" value="${escapeHtml(ui.styleQuery || '')}" placeholder="ค้นหาชุดสไตล์ เช่น swiss, glass, thai, pixel, kawaii, 2026…" autocomplete="off" spellcheck="false" aria-label="ค้นหาชุดสไตล์"></div>
     <div class="kb-chips" role="group" aria-label="กรองตระกูลชุดสไตล์">
       ${STYLE_PACK_FAMS.map(f => `<button class="kb-chip" type="button" data-style-family="${f.id}" aria-pressed="${f.id === (ui.styleFamily || 'all')}">${f.id === 'all' ? 'ทั้งหมด' : escapeHtml(f.label)} <i>${styleFamCount(f.id)}</i></button>`).join('')}
     </div>
     <p class="ctl-hint" id="styleCount"></p>
-    <div class="style-grid" id="styleGrid" role="group" aria-label="เลือกชุดสไตล์จาก Life-OS Knowledge"></div>
-  </section>
-  <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">B</span>หลักการของสไตล์</h3><span class="sec-note" id="styleFamily"></span></div>
-    <div id="styleDetail"></div>
-  </section>
-  <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">C</span>Style Atlas</h3><span class="sec-note">${STYLE_ATLAS.length} สไตล์ · 9 ตระกูล + 2026 Trend Watch</span></div>
-    <p class="audit-note">แคตตาล็อกสไตล์จาก <strong>Frontend Workbook §13.1–§13.8</strong> (${STYLE_ATLAS.filter(a => a.family !== 'trends').length} สไตล์) + <strong>2026 Trend Watch</strong> (${STYLE_ATLAS.filter(a => a.family === 'trends').length} รายการจากงานวิจัย) — ครบทั้ง ${STYLE_ATLAS.length} สไตล์มี Style Pack ใช้งานได้ทันที (${curated} ชุดคัดสรร + ${livePacks - curated} Atlas live packs) กด “ใช้สไตล์” เพื่อลงค่าเฉพาะอิลิเมนต์ที่ไม่ได้ล็อก</p>
-    <div class="kb-tools"><input class="kb-search" id="atlasSearch" type="text" placeholder="ค้นหา เช่น swiss, glass, thai, pixel, 2026…" autocomplete="off" spellcheck="false" aria-label="ค้นหาสไตล์ใน Atlas"></div>
-    <div class="kb-chips" role="group" aria-label="กรองตระกูลสไตล์">
-      ${famChips.map(f => `<button class="kb-chip" type="button" data-atlas-family="${f.id}" aria-pressed="${f.id === (ui.atlasFamily || 'all')}">${escapeHtml(f.label)} <i>${famCount(f.id)}</i></button>`).join('')}
-    </div>
-    <p class="ctl-hint" id="atlasCount"></p>
-    <div id="atlasList" class="kb-list"></div>
-  </section>
-  <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">D</span>วิธีใช้กับงานจริง</h3><span class="sec-note">Macro · Randomize · Export</span></div>
-    <p class="audit-note">Styles เป็นมาโครของ 7 ช่องการออกแบบ (6 หลัก + 3D): Randomize จะเลือกสไตล์ใหม่แล้วลงค่าเฉพาะ<strong>อิลิเมนต์ที่ไม่ได้ล็อก</strong> ส่วนค่าที่คุณล็อกไว้จะคงเดิม · กดการ์ดสไตล์หรือ “ใช้สไตล์” ก็จะลงค่าเฉพาะอิลิเมนต์ที่ไม่ได้ล็อกเช่นกัน — ไปล็อกตัวเลือกที่ชอบทีละอิลิเมนต์ในช่องนั้น ๆ ก่อนเลือกการ์ด</p>
-    <p class="audit-note">คำสั่ง prompt ใช้กฎ “ชื่อสไตล์ + 2–3 องค์ประกอบที่มองเห็น” และปิดท้ายด้วย Avoid เสมอ — ดูวิธีผสมและแกนคิดด้านล่าง</p>
-  </section>
-  <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">E</span>เครื่องมือคิดสไตล์</h3><span class="sec-note">Axes · Combos · Name Index</span></div>
-    <div class="kb-list">
-      <div class="kb-item">
-        <button class="kb-head" type="button" aria-expanded="false" aria-controls="kbCombos"><span class="kb-main"><span class="kb-name">สูตรผสมสไตล์ <em>${STYLE_COMBOS.length} ชุด</em></span><span class="kb-sub">1 ชื่อหลัก + 1 เสริม + ระบุน้ำหนักคำ</span></span><span class="kb-tail"><span class="kb-caret" aria-hidden="true"></span></span></button>
-        <div class="kb-body" id="kbCombos" hidden>${styleCombosHTML()}</div>
-      </div>
-      <div class="kb-item">
-        <button class="kb-head" type="button" aria-expanded="false" aria-controls="kbAxes"><span class="kb-main"><span class="kb-name">10 แกนออกแบบ <em>${STYLE_AXES.reduce((n, a) => n + a.choices.length, 0)} คำ</em></span><span class="kb-sub">Stylogeny 150 design choices — เลือก 2–4 แกน × 1–2 คำ มาสร้างสไตล์ใหม่</span></span><span class="kb-tail"><span class="kb-caret" aria-hidden="true"></span></span></button>
-        <div class="kb-body" id="kbAxes" hidden>${styleAxesHTML()}</div>
-      </div>
-      <div class="kb-item">
-        <button class="kb-head" type="button" aria-expanded="false" aria-controls="kbNames"><span class="kb-main"><span class="kb-name">รายชื่อสไตล์เพิ่มเติม <em>artstyles.pro ${STYLE_NAME_INDEX.artstyles.length} · Design Style Book ${STYLE_NAME_INDEX.designStyleBook.length}</em></span><span class="kb-sub">รายชื่อจากภาคผนวก A–B ของ Frontend Workbook (สาย illustration / graphic)</span></span><span class="kb-tail"><span class="kb-caret" aria-hidden="true"></span></span></button>
-        <div class="kb-body" id="kbNames" hidden><p class="kb-src">รายชื่อล้วน ๆ สำหรับเป็นคลังคำค้น (ยังไม่มีคำอธิบายรายตัวในสมุดงานต้นฉบับ) — ใช้ร่วมกับแกนด้านบนเพื่อสร้าง prompt</p><div class="kb-tags">${styleNameIndexHTML()}</div></div>
-      </div>
-    </div>
-    <p class="audit-note">แหล่งข้อมูล: <code>~/Life-OS/30_Resources/Knowledge/Frontend-Terminology.md</code> (Frontend Workbook v0.2: §4–§16 · 132 สไตล์ 9 ตระกูล · 10 แกน · §15 การผสม · ภาคผนวก A 103 ชื่อ · B 81 ชื่อ) · <code>Design-and-Creative.md</code> · งานวิจัย 2026: Adobe Express, Gleamstudio, filtercoffee.dev, daisyUI, MPD Australia, Mockflow, tesoap, Brainy Papers, Pantone COTY 2026 (Cloud Dancer) &amp; Fall 2026/27, Stylogeny, Design Style Book, artstyles.pro, tesslio/design-styles, BestSaaSWebDesigns</p>
+    <div class="style-grid" id="styleGrid" role="group" aria-label="เลือกชุดสไตล์"></div>
   </section>`;
 }
-function styleCombosHTML() {
-  return STYLE_COMBOS.map(c => `<div class="kb-combo"><p class="kb-combo-head"><b>${escapeHtml(c.a)}</b> + <b>${escapeHtml(c.b)}</b></p><p class="kb-look">${escapeHtml(c.result)}</p><p class="kb-kw"><b>Recipe</b> ${escapeHtml(c.recipe)}</p><p class="kb-src">${escapeHtml(c.source)}</p></div>`).join('');
-}
-function styleAxesHTML() {
-  return STYLE_AXES.map(a => `<div class="kb-axis"><p class="kb-axis-head"><b>${escapeHtml(a.name)}</b> · ${escapeHtml(a.th)} <span>${a.choices.length}</span></p><div class="kb-tags">${a.choices.map(c => `<span class="kb-tag">${escapeHtml(c)}</span>`).join('')}</div></div>`).join('');
-}
-function styleNameIndexHTML() {
-  const seen = new Set(STYLE_ATLAS.map(a => a.name.toLowerCase().replace(/\s+/g, ' ').trim()));
-  const out = [];
-  const add = (name, src) => { const k = name.toLowerCase().replace(/\s+/g, ' ').trim(); if (!k || seen.has(k)) return; seen.add(k); out.push({ name, src }); };
-  STYLE_NAME_INDEX.artstyles.forEach(n => add(n, 'artstyles.pro'));
-  STYLE_NAME_INDEX.designStyleBook.forEach(n => add(n, 'Design Style Book'));
-  return out.map(e => `<span class="kb-tag" title="${escapeHtml(e.src)}">${escapeHtml(e.name)}</span>`).join('');
-}
 
-/* ---------- Knowledge helpers: Style Atlas / Color guides / Component Atlas ---------- */
-function kbFamLabel(id) { const f = STYLE_ATLAS_FAMILIES.find(x => x.id === id); return f ? f.label : id; }
 function kbFilterText(parts) { return parts.filter(Boolean).join(' ').toLowerCase(); }
 function clearImagePalette() {
   ui.imagePalette = null;
@@ -14757,88 +14589,6 @@ function renderPaletteInputPreview() {
   const inp = $id('paletteInput');
   host.innerHTML = paletteInputPreviewHTML(inp ? inp.value : '');
 }
-function renderStyleAtlasList() {
-  const host = $id('atlasList'); if (!host) return;
-  const q = (($id('atlasSearch') || {}).value || '').trim().toLowerCase();
-  const fam = ui.atlasFamily || 'all';
-  const items = STYLE_ATLAS.filter(a => {
-    if (fam !== 'all' && a.family !== fam) return false;
-    if (!q) return true;
-    return kbFilterText([a.name, a.look, a.keywords, a.era, a.caution, a.source, kbFamLabel(a.family)]).includes(q);
-  }).sort((a, b) => {
-    if (!q) return 0;
-    const an = a.name.toLowerCase(), bn = b.name.toLowerCase();
-    const ap = an.startsWith(q), bp = bn.startsWith(q);
-    if (ap !== bp) return ap ? -1 : 1;
-    const ai = an.includes(q), bi = bn.includes(q);
-    return ai === bi ? 0 : ai ? -1 : 1;
-  });
-  const trimmed = !q && fam === 'all' && !ui.atlasShowAll && items.length > 24;
-  const shown = trimmed ? items.slice(0, 24) : items;
-  const count = $id('atlasCount'); if (count) count.textContent = `แสดง ${shown.length} / ${STYLE_ATLAS.length} สไตล์${fam !== 'all' ? ' · ' + kbFamLabel(fam) : ''}${trimmed ? ' · พิมพ์ค้นหาหรือเลือกตระกูลเพื่อดูทั้งหมด' : ''}`;
-  host.innerHTML = items.length ? shown.map(a => {
-    const pack = a.pack ? stylePack(a.pack) : null;
-    return `<div class="kb-item atlas-item" data-atlas-id="${a.id}">
-      <button class="kb-head atlas-head" type="button" aria-expanded="false" aria-controls="atlas-${a.id}">
-        <span class="kb-main"><span class="kb-name">${escapeHtml(a.name)}</span><span class="kb-sub">${a.era ? escapeHtml(a.era) + ' · ' : ''}${escapeHtml(kbFamLabel(a.family))}</span></span>
-        <span class="kb-tail">${pack ? '<span class="kb-live">ใช้ได้</span>' : ''}<span class="kb-caret" aria-hidden="true"></span></span>
-      </button>
-      <div class="kb-body" id="atlas-${a.id}" hidden>
-        <p class="kb-look">${escapeHtml(a.look)}</p>
-        <p class="kb-kw"><b>Keywords</b> ${escapeHtml(a.keywords)}</p>
-        ${a.caution ? `<p class="kb-warn"><b>ระวัง</b> ${escapeHtml(a.caution)}</p>` : ''}
-        <p class="kb-src">${escapeHtml(a.source)}${pack ? ` · Style Pack: ${escapeHtml(pack.name)}` : ''}</p>
-        ${pack ? `<button class="btn-mini kb-apply" type="button" data-apply-pack="${pack.id}">ใช้สไตล์ ${escapeHtml(pack.name)} (คงค่าที่ล็อกไว้)</button>` : ''}
-      </div>
-    </div>`;
-  }).join('') + (trimmed ? `<button class="btn-mini kb-more" type="button" data-atlas-more>แสดงทั้งหมด ${items.length} สไตล์</button>` : '') : '<p class="kb-empty">ไม่พบสไตล์ที่ค้นหา — ลองคำอื่นหรือเปลี่ยนตระกูล</p>';
-}
-function renderColorGuides() {
-  const host = $id('guideList'); if (!host) return;
-  const q = (($id('guideSearch') || {}).value || '').trim().toLowerCase();
-  const cat = ui.guideCat || 'all';
-  const items = COLOR_GUIDES.filter(g => (cat === 'all' || g.cat === cat) && (!q || kbFilterText([g.title, g.th, g.summary, g.how.join(' '), g.avoid, g.source, (COLOR_GUIDE_CATS.find(c => c.id === g.cat) || {}).label]).includes(q)));
-  const gCount = $id('guideCount');
-  if (gCount) gCount.textContent = items.length ? `แสดง ${items.length} / ${COLOR_GUIDES.length} หลักการ${cat !== 'all' ? ' · ' + ((COLOR_GUIDE_CATS.find(c => c.id === cat) || {}).label || cat) : ''}${q ? ` · “${q}”` : ''}` : 'ไม่พบหลักการที่ค้นหา — ลองคำอื่นหรือเปลี่ยนหมวด';
-  host.innerHTML = items.length ? items.map(g => `<div class="kb-item">
-    <button class="kb-head" type="button" aria-expanded="false" aria-controls="guide-${g.id}">
-      <span class="kb-main"><span class="kb-name">${escapeHtml(g.title)} <em>${escapeHtml(g.th)}</em></span><span class="kb-sub">${escapeHtml((COLOR_GUIDE_CATS.find(c => c.id === g.cat) || {}).label || g.cat)}</span></span>
-      <span class="kb-tail"><span class="kb-caret" aria-hidden="true"></span></span>
-    </button>
-    <div class="kb-body" id="guide-${g.id}" hidden>
-      <p class="kb-look">${escapeHtml(g.summary)}</p>
-      <ul class="kb-steps">${g.how.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
-      <p class="kb-warn"><b>เลี่ยง</b> ${escapeHtml(g.avoid)}</p>
-      <p class="kb-src">${escapeHtml(g.source)}</p>
-    </div>
-  </div>`).join('') : '<p class="kb-empty">ไม่พบหลักการที่ค้นหา — ลองคำอื่นหรือเปลี่ยนหมวด</p>';
-}
-function renderCompAtlasList() {
-  const host = $id('compAtlasList'); if (!host) return;
-  const q = (($id('compSearch') || {}).value || '').trim().toLowerCase();
-  const grp = ui.compGroup || 'all';
-  const items = COMPONENT_ATLAS.filter(c => (grp === 'all' || c.group === grp) && (!q || kbFilterText([c.name, c.th, c.summary, c.states, c.source, c.group, (COMPONENT_GROUPS.find(g => g.id === c.group) || {}).label]).includes(q)));
-  const trimmed = false;
-  const shown = items;
-  const cnt = $id('compCount'); if (cnt) cnt.textContent = `แสดง ${shown.length} / ${COMPONENT_ATLAS.length} elements · live ${COMPONENT_ATLAS.filter(c => c.live).length}/${COMPONENT_ATLAS.length} (100%)`;
-  host.innerHTML = items.length ? shown.map(c => `<div class="kb-item">
-    <button class="kb-head" type="button" aria-expanded="false" aria-controls="comp-${c.id}">
-      <span class="kb-main"><span class="kb-name">${escapeHtml(c.name)} <em>${escapeHtml(c.th)}</em></span><span class="kb-sub">${escapeHtml((COMPONENT_GROUPS.find(g => g.id === c.group) || {}).label || c.group)}</span></span>
-      <span class="kb-tail">${c.live ? '<span class="kb-live">live</span>' : ''}<span class="kb-caret" aria-hidden="true"></span></span>
-    </button>
-    <div class="kb-body" id="comp-${c.id}" hidden>
-      <p class="kb-look">${escapeHtml(c.summary)}</p>
-      <p class="kb-kw"><b>States</b> ${escapeHtml(c.states)}</p>
-      <p class="kb-src">${escapeHtml(c.source)}</p>
-    </div>
-  </div>`).join('') + (trimmed ? `<button class="btn-mini kb-more" type="button" data-comp-more>แสดงทั้งหมด ${items.length} elements</button>` : '') : '<p class="kb-empty">ไม่พบ element ที่ค้นหา — ลองคำอื่นหรือเปลี่ยนหมวด</p>';
-}
-function toggleKbItem(btn) {
-  const body = $id(btn.getAttribute('aria-controls')); if (!body) return;
-  const open = btn.getAttribute('aria-expanded') === 'true';
-  btn.setAttribute('aria-expanded', String(!open)); body.hidden = open;
-}
-
 /* ---------- Panel: 3D & Render (08) ---------- */
 const THREE_SLOT_LABELS = { hero: 'Hero', faq: 'FAQ', cta: 'CTA' };
 function threeAllFiles() {
@@ -14908,14 +14658,14 @@ function threePanelBody() {
       <span class="three-place-count" id="threePlaceCount"></span>
       <button class="btn-mini three-place-off" type="button" data-three-place="off">ปิดทั้งหมด (Off)</button>
     </div>
-    <p class="ctl-hint">เลือกได้หลายตำแหน่งพร้อมกัน เช่น Hero + FAQ + CTA — กดซ้ำที่การ์ดเพื่อเอาออก · ฉาก 2D Vector และ 3D Live ใช้รายการตำแหน่งร่วมกัน · ตำแหน่งที่ส่วนนั้นปิดอยู่ใน Library จะซ่อนอัตโนมัติ</p>
+    <p class="ctl-hint">เลือกได้หลายตำแหน่ง · กดซ้ำเพื่อเอาออก · ตำแหน่งที่ส่วนนั้นปิดใน Library จะถูกซ่อน</p>
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">B</span>แบบ 3D ต่อตำแหน่ง</h3><span class="sec-note">${THREE_MODELS.length} แบบ${threeAllFiles().length ? ' + ' + threeAllFiles().length + ' ไฟล์' : ' + ไฟล์ 3D'}</span></div>
     <div class="three-models" id="threeModels"><div id="threeModelsHost">${threeModelsHostHTML()}</div>
       <input type="file" id="threeFileInput" accept="${THREE_FILE_ACCEPT}" hidden>
     </div>
-    <p class="ctl-hint">แต่ละตำแหน่งเลือกแบบ 3D คนละแบบได้ — Hero, FAQ, CTA แสดงโมเดลต่างกันได้พร้อมกัน · ทั้ง ${THREE_MODELS.length} แบบเป็น procedural รายละเอียดสูง (ดูคำอธิบายใต้แถวแบบ) ใช้ Phong + แสง 4 ดวง + ฝุ่นดาวร่วมกัน · ปุ่ม “ไฟล์” นำเข้าโมเดลจริง: <strong>GLB · GLTF (ฝังข้อมูล) · OBJ · STL · PLY</strong> ประมวลผลในเครื่อง ไม่มีการอัปโหลด · ไฟล์ ≤ ${Math.round(THREE_FILE_PERSIST_MAX / 1000)} KB ถูกบันทึกใน state, ไฟล์ใหญ่ใช้ได้เฉพาะเซสชันนี้ · สูงสุด 90,000 สามเหลี่ยม</p>
+    <p class="ctl-hint">เลือกแบบ/ไฟล์แยกแต่ละตำแหน่ง · GLB · GLTF (ฝังข้อมูล) · OBJ · STL · PLY ประมวลผลในเครื่อง · ไฟล์ ≤ ${Math.round(THREE_FILE_PERSIST_MAX / 1000)} KB บันทึกใน state · สูงสุด 90,000 สามเหลี่ยม</p>
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">C</span>โหมดภาพ (2D / 3D)</h3><span class="sec-note">Vector หรือ WebGL</span></div>
@@ -14928,19 +14678,15 @@ function threePanelBody() {
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">D</span>วัสดุ (Look)</h3><span class="sec-note">${t.dim === '2d' ? '2D แสดงผลแบบ Vector เสมอ' : 'รูปร่างภายในฉาก 3D'}</span></div>
     ${segHTML('three.look', t.look, [['hybrid', 'Hybrid'], ['vector', 'Vector'], ['solid', 'Solid']].map(o => ({ value: o[0], label: o[1] })), { label: 'วัสดุ 3D' })}
-    <p class="ctl-hint">Hybrid = wireframe + แกนโปร่ง + วงโคจร + จุดดาว · Vector = เส้นเวกเตอร์ + จุด (ซ่อนแกนทึบ) · Solid = แกนทึบสี accent (ซ่อน wire/points)</p>
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">E</span>การโต้ตอบ (Tilt / Gyro)</h3><span class="sec-note">พาราแลกซ์ตามเมาส์/การเอียง</span></div>
     ${segHTML('three.input', t.input, [['auto', 'Auto'], ['tilt', 'Tilt'], ['gyro', 'Gyro'], ['both', 'Tilt+Gyro']].map(o => ({ value: o[0], label: o[1] })), { label: 'การโต้ตอบ 3D' })}
-    <p class="ctl-hint">Tilt = ขยับเมาส์/แตะลากในพรีวิว · Gyro = เอียงเครื่อง (มี fallback เป็น Tilt) · Auto = เลือกตามอุปกรณ์ · Both = ผสมทั้งสอง · ทำงานกับทั้งฉาก 2D และ 3D</p>
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">F</span>สถานะจริง</h3><span class="sec-note" id="threeStateNote"></span></div>
     <p class="audit-note" id="threePerfNote"></p>
     <p class="audit-note" id="threeHint"></p>
-    <p class="audit-note">ช่องนี้แยกจาก Library (06) โดยสมบูรณ์: ล็อก <strong>3D</strong> (ปุ่มด้านบนหรือไอคอนบนแท็บบนมือถือ) แล้ว Randomize และ Style Pack จะไม่เปลี่ยนทั้งตำแหน่ง โหมด 2D/3D วัสดุ และการโต้ตอบ — การล็อก Library จะไม่ยุ่งกับฉาก 3D และการปลดล็อก Library ก็ไม่ทำให้ 3D เปลี่ยนตาม</p>
-    <p class="audit-note">เลือกตำแหน่งได้หลายช่องพร้อมกัน (Hero + FAQ + CTA) และแต่ละช่องมีแบบ 3D / ไฟล์ของตัวเอง — ใช้ WebGL context เดียว แสง 4 ดวง (Ambient + 3 Directional รวม rim สี accent) วัสดุ Phong เงาแหลมสำหรับของแข็ง, Basic สำหรับเส้น/จุด และเส้นตาราง · เรนเดอร์เฉพาะช่องที่เลือกและอยู่ในจอแล้วสะท้อนลง mirror canvas 640×480 ของช่องนั้น (ช่องนอกจอข้ามการวาด) และหยุด render เมื่อเปิด Export หรือ Reduce motion · โหมด 2D Vector ไม่สร้าง WebGL context เลย</p>
   </section>`;
 }
 const PANEL_BODY = { type: typePanelBody, color: colorPanelBody, comp: compPanelBody, motion: motionPanelBody, layout: layoutPanelBody, library: libraryPanelBody, style: stylePanelBody, three: threePanelBody };
@@ -14953,9 +14699,8 @@ function renderPanel() {
   syncControls();
   refreshDynamic();
   applyPreview(ui.pv);
-  if (state.active === 'style') { renderStylePackGrid(); renderStyleAtlasList(); }
-  else if (state.active === 'color') { renderPaletteLibrary(); renderColorGuides(); renderImagePaletteResult(); renderPaletteInputPreview(); }
-  else if (state.active === 'library') renderCompAtlasList();
+  if (state.active === 'style') renderStylePackGrid();
+  else if (state.active === 'color') { renderPaletteLibrary(); renderImagePaletteResult(); renderPaletteInputPreview(); }
 }
 
 function fmtRangeValue(path, rangeEl) {
@@ -15261,40 +15006,6 @@ function refreshDynamic() {
   syncFieldLocks();
 
   // Style Packs readout (reference pack stays visible even after manual tweaks)
-  const styleDetail = $id('styleDetail'), styleFamily = $id('styleFamily');
-  if (styleDetail) {
-    const pack = stylePack(state.style.preset);
-    if (!pack) {
-      if (styleFamily) styleFamily.textContent = 'ยังไม่เลือก';
-      styleDetail.innerHTML = `<div class="style-empty"><strong>ยังไม่ได้เลือกสไตล์</strong><br>เลือกการ์ดด้านบนเพื่อใช้ Art Direction ทั้งชุดกับ 6 มิติ (Type, Color, Parts, Motion, Layout, Library) หรือจะปรับแต่ละอิลิเมนต์เองก็ได้ — เมื่อเลือกแล้ว การ์ดจะติดสว่างตราบใดที่ค่าของสไตล์ยังตรงกับทุกอิลิเมนต์</div>`;
-    } else {
-      const isActive = activePresetFor('style') === pack.id;
-      if (styleFamily) styleFamily.textContent = `${pack.family} · ${pack.tone}`;
-      styleDetail.innerHTML = `<div class="style-sheet">
-        <div class="style-sheet-top">
-          <p class="style-kicker">${pack.family} · ${pack.color.mode} ${pack.color.target >= 7 ? 'AAA' : 'AA'} · ${pack.tone}</p>
-          <h4 class="style-name">${pack.name} <span>· ${pack.th}</span></h4>
-          <p class="style-art">${pack.artDirection}</p>
-          <p class="style-src">${pack.source}</p>
-        </div>
-        ${isActive ? '' : `<p class="style-custom-note">ค่าปัจจุบันถูกปรับหรือมีบางมิติถูกล็อกไว้ — กดการ์ด “${pack.name}” ด้านบนเพื่อใช้สไตล์เต็มทั้งชุดอีกครั้ง</p>`}
-        <div class="style-block">
-          <h5>หลักการออกแบบ</h5>
-          <ul class="style-principles">${pack.principles.map(p => `<li>${p}</li>`).join('')}</ul>
-        </div>
-        <div class="style-block">
-          <h5>คำสั่งสำหรับ AI (Prompt keywords)</h5>
-          <div class="style-prompt"><code>${pack.keywords}</code><button class="mini-copy" type="button" data-copy-style="${pack.id}" aria-label="คัดลอก prompt ของสไตล์ ${pack.name}">${icon('copy')}<span>คัดลอก</span></button></div>
-        </div>
-        <div class="style-block">
-          <h5>หลีกเลี่ยง (Avoid)</h5>
-          <p class="style-avoid">${pack.avoid}</p>
-        </div>
-        <p class="style-tokenline"><b>ค่าที่สไตล์นี้ตั้งให้:</b> Type ${pack.type.preset} ${pack.type.base}px × ${(+pack.type.ratio).toFixed(3)} · Color ${pack.color.mode} ${pack.color.target}:1 · Components ${pack.comp.depth} R${pack.comp.radius} · Motion k${pack.motion.stiffness}/c${pack.motion.damping}/m${pack.motion.mass} · Layout ${pack.layout.style} · Library ${pack.blocks.nav}/${pack.blocks.hero}/${pack.blocks.footer}</p>
-      </div>`;
-    }
-  }
-
   // Layout readouts
   const lo = $id('layoutReadout');
   if (lo) lo.textContent = `${pv.layout.maxWidth}px · ${pv.layout.cols} คอลัมน์`;
@@ -18236,8 +17947,6 @@ function bindPanelEvents() {
       $qa('[data-palette-cat]', el.panel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.paletteCat === ui.paletteCat)));
       renderPaletteLibrary(); hapticTap('selection'); return;
     }
-    const copyStyle = e.target.closest('[data-copy-style]');
-    if (copyStyle) { copyStylePrompt(copyStyle.dataset.copyStyle); return; }
     const imgDrop = e.target.closest('#imgDrop');
     if (imgDrop) { pickPaletteImage(); return; }
     const imgClear = e.target.closest('[data-action="clear-image"]');
@@ -18304,32 +18013,6 @@ function bindPanelEvents() {
     }
     const styleMore = e.target.closest('[data-style-more]');
     if (styleMore) { ui.styleShowAll = true; renderStylePackGrid(); return; }
-    const atlasFam = e.target.closest('[data-atlas-family]');
-    if (atlasFam) {
-      ui.atlasFamily = atlasFam.dataset.atlasFamily;
-      $qa('[data-atlas-family]', el.panel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.atlasFamily === ui.atlasFamily)));
-      renderStyleAtlasList(); hapticTap('selection'); return;
-    }
-    const guideCat = e.target.closest('[data-guide-cat]');
-    if (guideCat) {
-      ui.guideCat = guideCat.dataset.guideCat;
-      $qa('[data-guide-cat]', el.panel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.guideCat === ui.guideCat)));
-      renderColorGuides(); hapticTap('selection'); return;
-    }
-    const compGroup = e.target.closest('[data-comp-group]');
-    if (compGroup) {
-      ui.compGroup = compGroup.dataset.compGroup;
-      $qa('[data-comp-group]', el.panel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.compGroup === ui.compGroup)));
-      renderCompAtlasList(); hapticTap('selection'); return;
-    }
-    const atlasMore = e.target.closest('[data-atlas-more]');
-    if (atlasMore) { ui.atlasShowAll = true; renderStyleAtlasList(); return; }
-    const compMore = e.target.closest('[data-comp-more]');
-    if (compMore) { ui.compShowAll = true; renderCompAtlasList(); return; }
-    const kbHead = e.target.closest('.kb-head');
-    if (kbHead) { toggleKbItem(kbHead); return; }
-    const applyPack = e.target.closest('[data-apply-pack]');
-    if (applyPack) { useStylePack(applyPack.dataset.applyPack); return; }
     const usePalette = e.target.closest('[data-use-palette]');
     if (usePalette) {
       const palDef = COLOR_PALETTES.find(p => p.colors.join(', ') === usePalette.dataset.usePalette);
@@ -18392,9 +18075,6 @@ function bindPanelEvents() {
   el.panel.addEventListener('input', e => {
     if (e.target && e.target.id === 'typeSearch') { filterTypePairs(); return; }
     if (e.target && e.target.id === 'styleSearch') { ui.styleQuery = e.target.value; renderStylePackGrid(); return; }
-    if (e.target && e.target.id === 'atlasSearch') { renderStyleAtlasList(); return; }
-    if (e.target && e.target.id === 'guideSearch') { renderColorGuides(); return; }
-    if (e.target && e.target.id === 'compSearch') { renderCompAtlasList(); return; }
     if (e.target && e.target.id === 'paletteSearch') { renderPaletteLibrary(); return; }
     if (e.target && e.target.id === 'paletteInput') { renderPaletteInputPreview(); return; }
     const inp = e.target.closest('[data-path]');
@@ -19352,39 +19032,6 @@ async function copyActiveExport() {
     showToast('เลือกโค้ดทั้งหมดแล้ว — กด Ctrl/Cmd+C', 2800);
   }
   try { el.copyBtn.focus({ preventScroll: true }); } catch (e) {}
-}
-function stylePromptText(pack) {
-  const tp = typePreset(pack.type.preset);
-  return [
-    `Art direction: ${pack.artDirection}`,
-    `Visual identity: ${pack.keywords}`,
-    `Palette: ${pack.color.mode} · neutral hue ${pack.color.neutralHue}° / accent hue ${pack.color.accentHue}° / accent chroma ${pack.color.accentChroma} · WCAG ${pack.color.target >= 7 ? 'AAA' : 'AA'} ${pack.color.target}:1`,
-    `Typography: ${tp.pair} · ${pack.type.base}px base · ratio ${(+pack.type.ratio).toFixed(3)} (${ratioName(pack.type.ratio)}) · ${pack.type.uppercase ? 'uppercase display' : 'sentence-case display'}`,
-    `Layout: ${pack.layout.style} canvas · ${pack.layout.maxWidth}px · ${pack.layout.align} aligned · spacing base ${pack.layout.spaceUnit}px × ${pack.layout.density}`,
-    `Components: ${pack.comp.depth} depth · ${pack.comp.radius}px radius · ${pack.comp.border}px border${pack.comp.pill ? ' · pill controls' : ''}`,
-    `Motion: k=${pack.motion.stiffness}, c=${pack.motion.damping}, m=${pack.motion.mass} · scrolly ${pack.motion.scrolly}`,
-    `Avoid: ${pack.avoid}`,
-    `Source: Life-OS Knowledge · ${pack.source}`
-  ].join('\n');
-}
-async function copyStylePrompt(id) {
-  const pack = stylePack(id); if (!pack) return;
-  const text = stylePromptText(pack);
-  let ok = await nativeCopy(text);
-  if (!ok) ok = legacyCopy(text);
-  if (!ok) {
-    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) { ok = false; }
-  }
-  if (ok) { hapticTap('light'); showToast('คัดลอก prompt แล้ว', 1500); return; }
-  try {
-    const btn = document.querySelector(`[data-copy-style="${id}"]`);
-    const codeEl = btn && btn.closest('.style-prompt') ? btn.closest('.style-prompt').querySelector('code') : null;
-    if (codeEl) {
-      const range = document.createRange(); range.selectNodeContents(codeEl);
-      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-    }
-  } catch (e) {}
-  showToast('เลือกข้อความทั้งหมดแล้วกด Ctrl/Cmd+C', 2600);
 }
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
